@@ -7,6 +7,9 @@ type ButtonProps = {
   children: React.ReactNode;
 };
 
+const BORDERED = 'bg-transparent border-2';
+const TRANSPARENT = 'bg-transparent border-0';
+
 const VARIANT_CLASSES = {
   contained: {
     primary: 'bg-primary text-secondary',
@@ -14,14 +17,14 @@ const VARIANT_CLASSES = {
     tertiary: 'bg-tertiary text-white ',
   },
   outlined: {
-    primary: 'bg-transparent border-2 border-[#FCD130] text-[#FCD130] ',
-    secondary: 'bg-transparent border-2 border-[#173158] text-[#FCD130] ',
-    tertiary: 'bg-transparent border-2 border-[#0A1C38] text-[#FCD130] ',
+    primary: `${BORDERED} border-primary text-primary `,
+    secondary: `${BORDERED} border-secondary text-primary `,
+    tertiary: `${BORDERED} border-tertiary text-primary `,
   },
   text: {
-    primary: 'bg-transparent border-0 text-[#FCD130] ',
-    secondary: 'bg-transparent border-0 text-[#173158]',
-    tertiary: 'bg-transparent border-0 text-[#0A1C38] ',
+    primary: `${TRANSPARENT} text-primary `,
+    secondary: `${TRANSPARENT} text-secondary `,
+    tertiary: `${TRANSPARENT} text-tertiary `,
   },
 };
 
@@ -35,7 +38,11 @@ const BASE_CLASSES = `flex flex-row items-center justify-center
 
 const Button = ({ variant = 'contained', color = 'primary', onClick, children }: ButtonProps) => {
   return (
-    <button onClick={onClick} className={`${BASE_CLASSES} ${VARIANT_CLASSES[variant][color]}`}>
+    <button
+      onClick={onClick}
+      type="button"
+      className={`${BASE_CLASSES} ${VARIANT_CLASSES[variant][color]}`}
+    >
       {children}
     </button>
   );

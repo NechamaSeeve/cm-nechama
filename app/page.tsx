@@ -33,7 +33,6 @@ export default function Home() {
       <Button variant="text" color="tertiary">
         Login
       </Button>
-      <button className="bg-primary text-secondary px-4 py-2 rounded">Test</button>
     </div>
   );
 }
