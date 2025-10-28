@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@600&display=swap');
-@import 'tailwindcss/preflight';
+@import 'tailwindcss';
 
 :root {
   --background: #ffffff;
@@ -16,6 +16,10 @@
   --color-secondary: #173158;
   --color-tertiary: #0a1c38;
   --color-white: #ffffff;
+  --color-linkM: #7184ab;
+  --color-error: #ff0000;
+  --color-success: #3be100;
+  --color-footer: #081831;
 }
 
 @media (prefers-color-scheme: dark) {

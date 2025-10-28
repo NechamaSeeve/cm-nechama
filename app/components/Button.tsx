@@ -9,25 +9,31 @@ type ButtonProps = {
 };
 
 const baseClasses = `
-  flex flex-row items-center justify-center
-  w-[120px] h-[51px]
-  px-[40px] py-[16px]
-  gap-[10px]
-  rounded-[4px]
-  font-barlow font-semibold text-[16px] leading-[100%] tracking-[0px]
+ flex items-center justify-center
+  
+  gap-2.5
+  rounded-md
+  font-barlow font-semibold text-base leading-none
   transition-all duration-300 ease-out`;
 
 const BUTTON_VARIANTS = cva(baseClasses, {
   variants: {
     variant: {
-      contained: '',
-      outlined: 'bg-transparent border-2',
-      text: 'bg-transparent border-0',
+      contained: 'px-10 py-4 w-30 h-[51px]',
+      outlined: 'px-10 py-4 w-30 h-[51px] bg-transparent border-2',
+      text: 'px-10 py-4 w-30 h-[51px] bg-transparent border-0',
+      link: `
+        inline-flex items-center
+        text-linkM
+        cursor-pointer
+        gap-0
+      `,
     },
     color: {
       primary: '',
       secondary: '',
       tertiary: '',
+      linkM: '',
     },
   },
   compoundVariants: [
@@ -40,6 +46,8 @@ const BUTTON_VARIANTS = cva(baseClasses, {
     { variant: 'text', color: 'primary', className: 'text-primary' },
     { variant: 'text', color: 'secondary', className: 'text-secondary' },
     { variant: 'text', color: 'tertiary', className: 'text-tertiary' },
+    { variant: 'link', color: 'linkM', className: 'text-linkM' },
+    { variant: 'link', color: 'primary', className: 'text-primary' },
   ],
   defaultVariants: {
     variant: 'contained',
@@ -54,4 +62,5 @@ const Button = ({ variant, color, onClick, children }: ButtonProps) => {
     </button>
   );
 };
+export const buttonClasses = BUTTON_VARIANTS;
 export default Button;
