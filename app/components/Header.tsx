@@ -6,60 +6,37 @@ import Link from './Link';
 
 const Header = () => {
   return (
-    <header
-      className=" w-full h-24 flex flex-row justify-between items-center px-10 mx-auto
-                       bg-tertiary/80 backdrop-blur-[32px] text-white"
-    >
-      <div className="relative ml-10 my-[33.88px] w-[60.59px] h-[26.24px]">
-        <div className="absolute left-0 top-0 w-[60.59px] h-[28.24px]">
+    <header className="w-full flex flex-wrap justify-between items-center px-4 md:px-10 py-4 md:py-6 bg-tertiary/80 backdrop-blur-[32px] text-white">
+      <div className="flex items-center gap-3">
+        <div className="relative w-16 h-8">
           <Image src="/logo.png" alt="Logo" fill className="object-contain" />
         </div>
-        <div
-          className="absolute text-white"
-          style={{ left: '75.56px', top: '4.12px', width: '141px', height: '22px' }}
-        >
-          <p className="font-[Barlow] font-normal text-[18px] leading-[100%] tracking-[0.3px]">
-            CampaignMeister
-          </p>
-        </div>
+
+        <p className="font-[Barlow] font-normal text-lg md:text-xl leading-[100%] tracking-wide text-white truncate md:truncate-none">
+          CampaignMeister
+        </p>
       </div>
 
-      <div className="flex items-center w-[579px] h-[51px] gap-[30px] pt-[13.5px] pb-[13.5px] ml-[821px]">
-        <div className="w-[119px] h-[22px] flex items-center">
-          <Link
-            href="/"
-            color="linkM"
-            className="block w-full h-full font-[Barlow] font-semibold text-[16px] leading-[22px] whitespace-nowrap"
-          >
-            Art of optimising
-          </Link>
-        </div>
+      <nav className="hidden sm:flex flex-wrap md:flex-nowrap items-center gap-3 md:gap-8 mt-3 md:mt-0">
+        <Link href="/" color="linkM" className="font-[Barlow] font-semibold text-base leading-6 ">
+          Art of optimising
+        </Link>
 
-        <div className="w-[86px] h-[22px] flex items-center">
-          <Link
-            href="/"
-            color="linkM"
-            className="block w-full h-full font-[Barlow] font-semibold text-[16px] leading-[22px] whitespace-nowrap"
-          >
-            Three Steps
-          </Link>
-        </div>
+        <Link href="/" color="linkM" className="font-[Barlow] font-semibold text-base leading-6 ">
+          Three Steps
+        </Link>
 
-        <div className="w-[134px] h-[22px] flex items-center ">
-          <Link
-            href="/"
-            color="linkM"
-            className="block w-full h-full font-[Barlow] font-semibold text-[16px] leading-[22px] whitespace-nowrap"
-          >
-            Start optimisg now
-          </Link>
-        </div>
-
-        <div>
-          <Button variant="contained" color="secondary">
-            Login
-          </Button>
-        </div>
+        <Link href="/" color="linkM" className="font-[Barlow] font-semibold text-base leading-6 ">
+          Start optimising now
+        </Link>
+        <Button variant="contained" color="secondary">
+          Login
+        </Button>
+      </nav>
+      <div className="sm:hidden mt-3">
+        <Button variant="contained" color="secondary">
+          Login
+        </Button>
       </div>
     </header>
   );

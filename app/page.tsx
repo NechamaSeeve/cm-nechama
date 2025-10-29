@@ -1,59 +1,38 @@
 'use client';
 import React, { useState } from 'react';
-import TextInput from './components/TextInput';
-import Link from './components/Link';
-import Button from './components/Button';
 
-export default function TestInputPage() {
+import TextInput from './components/TextInput';
+
+const TextInputTest = () => {
   const [value, setValue] = useState('');
-  const [error, setError] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [variant, setVariant] = useState<'default' | 'success' | 'error'>('default');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const input = e.target.value;
-    setValue(input);
+    const newValue = e.target.value;
+    setValue(newValue);
 
-    // Simple validation: type "hello" for success
-    if (input === 'hello') {
-      setSuccess(true);
-      setError(false);
-    } else if (input.length > 0) {
-      setError(true);
-      setSuccess(false);
+    // simple validation logic
+    if (newValue === '') {
+      setVariant('default');
+    } else if (newValue === 'hello') {
+      setVariant('success'); // correct value
     } else {
-      setError(false);
-      setSuccess(false);
+      setVariant('error'); // incorrect value
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-200">
+    <div className="flex flex-col gap-4 p-10 bg-gray-50 min-h-screen">
+      <h1 className="text-xl font-bold mb-4">TextInput Validation Test</h1>
+
       <TextInput
-        placeholder="Enter text..."
+        placeholder="Type 'hello' to pass"
         value={value}
         onChange={handleChange}
-        error={error}
-        success={success}
+        variant={variant}
       />
-      <Link href="/Home" variant="link" color="linkM">
-        Link
-      </Link>
-      <Link href="/home" variant="link" color="primary">
-        Home
-      </Link>
-
-      <Button variant="contained" color="primary">
-        Submit
-      </Button>
-      <Button variant="outlined" color="secondary">
-        Cancel
-      </Button>
-      <Link href="/about" variant="link" color="primary">
-        About Us
-      </Link>
-      <Link href="/about" variant="link" color="linkM">
-        About
-      </Link>
     </div>
   );
-}
+};
+
+export default TextInputTest;
