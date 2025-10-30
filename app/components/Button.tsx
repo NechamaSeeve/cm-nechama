@@ -10,7 +10,6 @@ type ButtonProps = {
 
 const baseClasses = `
  flex items-center justify-center
-  
   gap-2.5
   rounded-md
   font-barlow font-semibold text-base leading-none

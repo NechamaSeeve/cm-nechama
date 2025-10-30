@@ -1,18 +1,12 @@
-import Image from 'next/image';
 import Link from './Link';
+import Logo from './Logo';
 
 const Footer = () => {
   return (
     <footer className="w-full bg-footer px-10 py-8 flex flex-col gap-10">
       <div className="flex flex-wrap items-start justify-start gap-10 lg:gap-36">
         <div className="flex flex-wrap items-center gap-4 max-w-2xl">
-          <div className="relative w-14 h-6 shrink-0">
-            <Image src="/logo.png" alt="Logo" fill className="object-contain" />
-          </div>
-
-          <span className="font-[Barlow] font-normal text-base leading-[19px] tracking-wide text-white shrink-0">
-            CampaignMeister
-          </span>
+          <Logo size="sm" />
 
           <div className="h-6 border-l-2 border-secondary shrink-0" />
 

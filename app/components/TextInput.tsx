@@ -34,8 +34,9 @@ bg-white/70 hover:bg-white focus:outline-none
 
 const TextInput = ({ placeholder, value, onChange, className, variant }: TextInputProps) => {
   const [isFocused, setIsFocused] = useState(false);
+  const isEmpty = value === undefined || value === '';
   return (
-    <div className="relative w-[246px] h-[51px]">
+    <div className={twMerge('relative h-[51px] w-full max-w-[246px]', className)}>
       <input
         type="text"
         placeholder={isFocused ? '' : placeholder}
@@ -43,10 +44,15 @@ const TextInput = ({ placeholder, value, onChange, className, variant }: TextInp
         onChange={onChange}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
-        className={twMerge(inputClasses({ variant }), className, 'pr-10')}
+        className={twMerge(
+          inputClasses({ variant }),
+          className,
+          'pr-10',
+          !isEmpty ? 'bg-white' : ''
+        )}
       />
       {variant === 'success' && (
-        <CheckIcon className="absolute w-6 h-6 top-3.5 right-3 opacity-100" />
+        <CheckIcon className="absolute w-6 h-6 top-3.5 right-3 opacity-100 text-success" />
       )}
 
       {variant === 'error' && <XIcon className="absolute w-6 h-6 top-3.5 right-3 opacity-100" />}
