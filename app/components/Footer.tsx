@@ -3,20 +3,27 @@ import Logo from './Logo';
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-footer px-10 py-8 flex flex-col gap-10">
-      <div className="flex flex-wrap items-start justify-start gap-10 lg:gap-36">
-        <div className="flex flex-wrap items-center gap-4 max-w-2xl">
+    <footer className="w-full bg-footer px-10 py-6 md:px-10 md:py-8 md:flex flex-col gap-10">
+      <div className="flex flex-col md:flex-row flex-wrap items-start justify-start md:gap-10 lg:gap-36">
+        <div className="flex flex-col  md:flex-row flex-wrap  md: text-left items-center gap-4 max-w-2xl">
           <Logo size="sm" />
 
-          <div className="h-6 border-l-2 border-secondary shrink-0" />
+          <div
+            className=" border-secondary shrink-0
+                w-full h-0   border-t-2   
+                md:h-6 md:w-0 md:border-l-2 md:border-t-0"
+          />
 
           <p className="text-xs font-medium font-[Barlow] text-white flex-1 min-w-[250px]">
-            Boost your campaign performance with over 25% by fixing your campaign data
+            <span className="block md:hidden">The art of Campaign Optimisation</span>
+            <span className="hidden md:block">
+              Boost your campaign performance with over 25% by fixing your campaign data
+            </span>
           </p>
         </div>
 
         <div className="flex flex-wrap gap-10 min-w-[500px]">
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col items-start gap-4">
             <span className="text-xl font-normal font-[Barlow] text-white leading-tight">
               Navigation
             </span>
@@ -83,7 +90,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="flex justify-start items-center">
+      <div className="flex flex-col md:flex-row justify-center md:justify-start items-center text-center md:text-left mt-4 gap-2">
         <p className="text-xs font-medium font-[Barlow] leading-tight text-white">
           © 2022, CampaignMeister is a product of{' '}
           <span className="font-semibold underline text-primary">Human Data Associates</span>

@@ -3,24 +3,26 @@ import Button from '../components/Button';
 import TextInput from '../components/TextInput';
 import Checkbox from '../components/CheckBox';
 import Link from '../components/Link';
+
 const JoinWaitingListForm = () => {
   const [value, setValue] = useState('');
   const [variant, setVariant] = useState<'default' | 'success' | 'error'>('default');
   const [checked, setChecked] = useState(false);
+
   return (
     <form className="flex flex-col gap-4 p-5 rounded-2xl bg-secondary  backdrop-blur-sm shadow-md w-full max-w-126 h-51.25">
-      <h2 className="w-full .text-2xl text-white font-barlow font-medium leading-[140%] tracking-[0px]">
+      <h2 className="w-full text-2xl text-white font-barlow font-medium leading-[140%] tracking-[0px]">
         <span className="text-primary">Join</span> waiting list for access
       </h2>
-      <div className="flex justify-between items-center gap-4 w-full">
+      <div className="flex justify-between items-center gap-4 w-full max-w-full">
         <TextInput
           placeholder="Enter Email"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          className="w-83.25"
+          className="flex-1 min-w-0 max-w-[333px]"
         />
 
-        <Button variant="contained" color="primary" onClick={() => alert('Joined Waiting List!')}>
+        <Button variant="contained" color="primary" onClick={() => {}}>
           Join
         </Button>
       </div>

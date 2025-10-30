@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import CheckBox from './components/CheckBox';
 import TextInput from './components/TextInput';
 import JoinWaitingListForm from './collection/JoinWaitingListForm';
+import ThankYouModal from './collection/ThankYouModal';
 
 const TextInputTest = () => {
   const [value, setValue] = useState('');
@@ -31,7 +32,7 @@ const TextInputTest = () => {
   };
 
   return (
-    <div className="flex flex-col gap-4 p-10 bg-linkM min-h-screen">
+    <div className="flex flex-col gap-4 p-10 bg-tertiary  min-h-screen">
       <h1 className="text-xl font-bold mb-4">TextInput Validation Test</h1>
 
       <TextInput
@@ -48,6 +49,7 @@ const TextInputTest = () => {
         variant={variant}
       />
       <JoinWaitingListForm />
+      <ThankYouModal />
     </div>
   );
 };
