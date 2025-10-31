@@ -9,7 +9,7 @@ type HeaderProps = {
 const Header = ({ isAuthenticated }: HeaderProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <header className="w-full flex flex-wrap justify-between items-center px-4 md:px-10 py-4 md:py-6 bg-tertiary/80 backdrop-blur-[32px] text-white">
+    <header className="w-full flex flex-wrap justify-between items-center px-4 md:px-10 py-4 md:py-6 bg-tertiary backdrop-blur-[32px] text-white">
       <div className="flex items-center gap-3">
         <Logo size="md" />
       </div>
@@ -79,6 +79,7 @@ const Header = ({ isAuthenticated }: HeaderProps) => {
           </Link>
         </div>
       )}
+      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-secondary opacity-100"></div>
     </header>
   );
 };

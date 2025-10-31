@@ -1,0 +1,41 @@
+'use client';
+import React, { useState } from 'react';
+import Image from 'next/image';
+
+import JoinWaitingListForm from './JoinWaitingListForm';
+import ThankYouModal from './ThankYouModal';
+
+const Hero = () => {
+  return (
+    <div className="flex flex-col lg:flex-row justify-between gap-6 py-6 bg-tertiary">
+      <div className="flex flex-1 flex-col max-w-[501px] gap-4 opacity-100">
+        <p className="font-barlow text-2xl lg:text-[32px]  font-medium text-white leading-[100%] tracking-[0px]">
+          <span className="text-primary">The ugly truth: Your campaign data are a mess.</span> By
+          fixing it, you can improve your campaign performance with over 25%.
+        </p>
+        <p className="font-barlow text-xl font-normal text-white leading-[140%] tracking-[0px]">
+          Optimising campaigns is hard, especially if you lack trustworthy data. Unfortunately this
+          is the case for more than 65% of the companies.
+          <br />
+          <br />
+          Boost your performance by fixing your data across all channels, brands and agencies.
+        </p>
+
+        <JoinWaitingListForm />
+      </div>
+
+      <div className="flex-1 flex justify-end items-center opacity-100 order-first lg:order-last">
+        <Image
+          src="/HeroImage.png"
+          alt="Hero Image"
+          width={740}
+          height={498}
+          className="w-full  max-w-[740px]  h-auto"
+          priority
+        />
+      </div>
+    </div>
+  );
+};
+
+export default Hero;
