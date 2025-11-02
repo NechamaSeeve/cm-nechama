@@ -32,46 +32,59 @@ const BoostPerformance = () => {
           agencies.
         </p>
       </div>
-      <div className="relative w-full bg-secondary opacity-100  pb-20 flex flex-col gap-5 rounded-b-lg">
-        <div className="hidden lg:block  w-[280px] h-[120px] opacity-100  flex-col justify-between items-start mx-auto mt-10">
-          <h2 className="font-barlow font-medium text-2xl leading-[140%] tracking-[0px] text-primary items-start text-left">
+      <div className="relative w-full bg-secondary opacity-100 pb-8 flex flex-col items-center gap-2 rounded-b-lg">
+        <div className="hidden lg:flex flex-col items-start justify-between text-left mt-10 max-w-70 w-[25%] gap-5">
+          <h2 className="font-barlow font-medium text-2xl leading-[140%] text-primary">
             Smart Start
           </h2>
-          <h2 className="font-barlow font-normal text-base leading-[140%] tracking-[0px] text-white text-left">
+          <h2 className="font-barlow font-normal text-base leading-[140%] text-white">
             Use all your historic data to predict your Campaign Success Probability so you can
             optimise on it upfront.
           </h2>
         </div>
-        <div className="hidden lg:block absolute bottom-15 left-0 w-[280px] h-[142px] ml-40 opacity-100  flex-col justify-between items-start  ">
-          <h2 className="font-barlow font-medium text-2xl leading-[140%] tracking-[0px] text-primary text-left">
-            Smart Learning
-          </h2>
-          <h2 className="font-barlow font-normal text-base leading-[140%] tracking-[0px] text-white text-left">
-            Gain advanced insights by combining campaign attribution, marketing mix modeling and
-            learnings from validated experiments.
-          </h2>
-        </div>
-        <div className="hidden lg:block absolute bottom-15 right-0 w-[280px] h-[120px] mr-40 opacity-100  flex-col justify-between items-start">
-          <h2 className="font-barlow font-medium text-2xl leading-[140%] tracking-[0px] text-primary text-left">
-            Smart Flight
-          </h2>
-          <h2 className="font-barlow font-normal text-base leading-[140%] tracking-[0px] text-white text-left">
-            Compare campaign tactics across all channels in real-time and proceed with your winning
-            tactics.
-          </h2>
-        </div>
 
-        <div className="w-full flex justify-center items-center px-4">
+        <div className="w-full flex justify-center items-center px-4 mt-2">
           <Image
             src="/Asset_diagramno-text-.png"
             alt="Boost Performance Image"
             width={551.35}
             height={551.35}
-            className="w-full max-w-[90%] lg:max-w-[551px] h-auto object-contain"
+            className="
+        w-full
+        sm:max-w-134
+        md:max-w-xl
+        lg:max-w-164
+        xl:max-w-176
+
+        h-auto
+        object-contain
+      "
           />
         </div>
 
-        <div className="block lg:hidden w-full px-4">
+        <div className="hidden lg:flex justify-between items-start w-[85%] lg:-mt-30  mb-20">
+          <div className="flex flex-col justify-between items-start max-w-70 w-[28%] gap-5 -mt-5.5 ">
+            <h2 className="font-barlow font-medium text-2xl leading-[140%] text-primary text-left h-full ">
+              Smart Learning
+            </h2>
+            <h2 className="font-barlow font-normal text-base leading-[140%] text-white text-left mt-auto">
+              Gain advanced insights by combining campaign attribution, marketing mix modeling and
+              learnings from validated experiments.
+            </h2>
+          </div>
+
+          <div className="flex flex-col justify-between items-start max-w-70 w-[28%] text-left gap-5">
+            <h2 className="font-barlow font-medium text-2xl leading-[140%] text-primary h-full">
+              Smart Flight
+            </h2>
+            <h2 className="font-barlow font-normal text-base leading-[140%] text-white mt-auto">
+              Compare campaign tactics across all channels in real-time and proceed with your
+              winning tactics.
+            </h2>
+          </div>
+        </div>
+
+        <div className="block lg:hidden  w-full px-4">
           <div className="flex flex-col gap-5">
             <div className="flex flex-col gap-5 px-5 py-4 rounded-lg flex-1">
               <IconStart />
