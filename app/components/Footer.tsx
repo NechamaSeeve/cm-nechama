@@ -22,36 +22,36 @@ const Footer = () => {
           </p>
         </div>
 
-        <div className="flex flex-col items-start gap-8  md:w-auto  md:mx-0 mt-12 md:mt-0 ">
-          <span className="text-xl font-normal font-[Barlow] text-white leading-tight ">
+        <div className="flex flex-col items-start gap-8 md:w-auto  md:mx-0 mt-12 md:mt-0 ">
+          <span className="text-xl font-normal font-Barlow text-white leading-tight ">
             Navigation
           </span>
 
           <div className="flex flex-col items-start gap-4">
             <Link
               href="/introduction"
-              className="text-base font-semibold font-[Barlow] leading-relaxed"
+              className="text-base font-semibold font-Barlow leading-relaxed"
               color="linkM"
             >
               Introduction
             </Link>
             <Link
               href="/campaign-optimisation-engine"
-              className="text-base font-semibold font-[Barlow] leading-relaxed text-right"
+              className="text-base font-semibold font-Barlow leading-relaxed text-right"
               color="linkM"
             >
               Campaign Optimisation Engine
             </Link>
             <Link
               href="/implement-in-three-steps"
-              className="text-base font-semibold font-[Barlow] leading-relaxed"
+              className="text-base font-semibold font-Barlow leading-relaxed"
               color="linkM"
             >
               Implement in three steps
             </Link>
             <Link
               href="/campaignmeisters-building-blocks"
-              className="text-base font-semibold font-[Barlow] leading-relaxed"
+              className="text-base font-semibold font-Barlow leading-relaxed"
               color="linkM"
             >
               CampaignMeisters building blocks
@@ -60,11 +60,11 @@ const Footer = () => {
         </div>
 
         <div className="flex flex-col items-start gap-4 mt-12 md:mt-0">
-          <span className="text-xl font-normal font-[Barlow] text-white">Legal</span>
+          <span className="text-xl font-normal font-Barlow text-white mb-4">Legal</span>
 
           <Link
             href="/privacy-policy"
-            className="font-[Barlow] font-semibold text-base leading-relaxed"
+            className="font-Barlow font-semibold text-base leading-relaxed"
             color="linkM"
           >
             Privacy Policy
@@ -80,7 +80,7 @@ const Footer = () => {
 
           <Link
             href="/terms-and-conditions"
-            className="font-[Barlow] font-semibold text-base leading-relaxed"
+            className="font-Barlow font-semibold text-base leading-relaxed"
             color="linkM"
           >
             Terms & Conditions
@@ -89,7 +89,7 @@ const Footer = () => {
       </div>
 
       <div className="flex flex-col md:flex-row justify-center md:justify-start items-center text-center md:text-left mt-4 gap-2">
-        <p className="text-xs font-medium font-[Barlow] leading-tight text-white">
+        <p className="text-xs font-medium font-Barlow leading-tight text-white">
           © 2022, CampaignMeister is a product of{' '}
           <span className="font-semibold underline text-primary">Human Data Associates</span>
         </p>

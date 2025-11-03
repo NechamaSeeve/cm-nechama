@@ -25,12 +25,23 @@ const Hero = () => {
       </div>
 
       <div className="flex-1 flex justify-end items-center opacity-100 order-first lg:order-last">
+        <div
+          className="absolute z-0 pointer-events-none top-[50%] left-[50%] lg:top-[70%] lg:left-[70%]"
+          style={{
+            width: '100%',
+            height: '70%',
+            transform: 'translate(-50%, -50%) rotate(-5deg)',
+            background:
+              'radial-gradient(50% 50% at 50% 50%, rgba(31, 63, 112, 0.8) 0%, rgba(28, 47, 76, 0) 100%)',
+          }}
+        ></div>
+
         <Image
           src="/HeroImage.png"
           alt="Hero Image"
           width={740}
           height={498}
-          className="w-full  max-w-[740px]  h-auto"
+          className="w-full max-w-[740px] h-auto relative z-10"
           priority
         />
       </div>

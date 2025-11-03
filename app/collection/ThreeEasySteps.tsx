@@ -4,7 +4,6 @@ import Step3 from 'icons/ILL step3.svg';
 import Icon1 from 'icons/StepNumber1.svg';
 import Icon2 from 'icons/StepNumber2.svg';
 import Icon3 from 'icons/StepNumber3.svg';
-import { Icon } from 'lucide-react';
 const ThreeEasySteps = () => {
   return (
     <>
