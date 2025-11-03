@@ -7,7 +7,7 @@ import IconStart from 'icons/ICON_MOBILE_Smart_Start.svg';
 const BoostPerformance = () => {
   return (
     <>
-      <div className="w-full h-[198px] bg-secondary opacity-100 pt-20 pr-10 pb-20 pl-10 rounded-t-lg flex gap-5 mx-auto mt-20 ">
+      <div className="w-full h-[198px] bg-secondary items-center opacity-100 pt-20 pr-10 pb-20 pl-10 rounded-t-lg flex gap-5 mx-auto mt-20 ">
         <h1 className="font-barlow font-medium text-[32px] leading-[100%] tracking-[0px] text-center text-white mx-auto">
           How to <span className="text-primary"> boost your performance</span> with flawless data
         </h1>

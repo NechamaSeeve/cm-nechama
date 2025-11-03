@@ -1,0 +1,24 @@
+import JoinWaitingListForm from './JoinWaitingListForm';
+import Image from 'next/image';
+
+const CallToAction = () => {
+  return (
+    <div className="w-full relative flex flex-col justify-center items-center gap-10 opacity-100  pb-20">
+      <Image
+        src="/Data.png"
+        alt="Data Background"
+        width={88.47}
+        height={373.24}
+        className="object-contain absolute -top-32 "
+      />
+
+      <h1 className="font-barlow font-medium text-primary text-[32px] text-center leading-[100%] tracking-[0px] ">
+        Start <span className="text-white">optimising</span> now
+      </h1>
+
+      <JoinWaitingListForm />
+    </div>
+  );
+};
+
+export default CallToAction;

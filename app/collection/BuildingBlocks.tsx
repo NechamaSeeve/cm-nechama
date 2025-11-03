@@ -15,8 +15,8 @@ const BuildingBlocks = () => {
         </h1>
       </div>
 
-      <div className="flex flex-col md:flex-row w-full bg-secondary h-auto   gap-10 md:gap-20 px-6 md:px-[60px] py-10  opacity-100 rounded-b-2xl mx-auto mt-1">
-        <div className="flex flex-wrap justify-between gap-y-20">
+      <div className="flex flex-col md:flex-row w-full bg-secondary h-auto  gap-10 md:gap-20 px-6 md:px-[60px] py-10  opacity-100 rounded-b-2xl mx-auto mt-1">
+        <div className="flex flex-wrap justify-between gap-y-20 mt-20 mb-20 ">
           <div className="flex flex-row items-start gap-5 w-full md:w-[560px] h-[110px]">
             <SmartCampaigns className=" shrink-0" />
 
@@ -24,7 +24,7 @@ const BuildingBlocks = () => {
               <h2 className="font-[Barlow] font-semibold text-base leading-[140%] text-primary mb-6">
                 Smart Campaigns
               </h2>
-              <h2 className="font-[Barlow] font-normal text-sm leading-[140%] text-white">
+              <h2 className="font-[Barlow] font-normal text-base leading-[140%] text-white">
                 Easily set up structured campaigns with clear goals and objectives. Ensure flawless
                 measurement of all campaign tactics using our automated UTM tags.
               </h2>
@@ -37,7 +37,7 @@ const BuildingBlocks = () => {
               <h2 className="font-[Barlow] font-semibold text-base leading-[140%] text-primary mb-6">
                 Full Funnel
               </h2>
-              <h2 className="font-[Barlow] font-normal text-sm leading-[140%] text-white">
+              <h2 className="font-[Barlow] font-normal text-base leading-[140%] text-white">
                 Manage all your campaigns across all channels, brands and countries while spanning
                 the full customer journey.
               </h2>
@@ -51,7 +51,7 @@ const BuildingBlocks = () => {
               <h2 className="font-[Barlow] font-semibold text-base leading-[140%] text-primary mb-6">
                 Smart Insights
               </h2>
-              <h2 className="font-[Barlow] font-normal text-sm leading-[140%] text-white">
+              <h2 className="font-[Barlow] font-normal text-base leading-[140%] text-white">
                 We create smart insights by combining campaign attribution, marketing mix modeling
                 and validated experiments to improve your campaign optimisation with over 25%.
               </h2>
@@ -65,7 +65,7 @@ const BuildingBlocks = () => {
               <h2 className="font-[Barlow] font-semibold text-base leading-[140%] text-primary mb-6">
                 Campaign Governance
               </h2>
-              <h2 className="font-[Barlow] font-normal text-sm leading-[140%] text-white">
+              <h2 className="font-[Barlow] font-normal text-base leading-[140%] text-white">
                 Ensure proper naming conventions across all campaigns, maintain clear definitions of
                 dimensions and metrics and keep track of all changes: what, when and by whom.
               </h2>
@@ -79,7 +79,7 @@ const BuildingBlocks = () => {
               <h2 className="font-[Barlow] font-semibold text-base leading-[140%] text-primary mb-6">
                 Smart Data
               </h2>
-              <h2 className="font-[Barlow] font-normal text-sm leading-[140%] text-white">
+              <h2 className="font-[Barlow] font-normal text-base leading-[140%] text-white">
                 We monitor all datasources on matters such as data freshness and schema changes. Our
                 anomaly detection algorithms will warn you ahead of any unexpected trend change.
               </h2>
@@ -92,7 +92,7 @@ const BuildingBlocks = () => {
               <h2 className="font-[Barlow] font-semibold text-base leading-[140%] text-primary mb-6">
                 Work Together
               </h2>
-              <h2 className="font-[Barlow] font-normal text-sm leading-[140%] text-white">
+              <h2 className="font-[Barlow] font-normal text-base leading-[140%] text-white">
                 Collaborate with all your agencies across all campaigns, brands and countries.
                 Create campaigns together, share files, chat in real time replacing hundreds Excel
                 sheets.
