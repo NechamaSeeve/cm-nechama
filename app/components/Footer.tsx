@@ -5,7 +5,7 @@ const Footer = () => {
   return (
     <footer className="w-full bg-footer px-6 py-10 flex flex-col gap-[60px] md:px-10 md:py-8 md:gap-10 ">
       <div className="flex flex-col md:flex-row flex-wrap items-start justify-start md:gap-10 lg:gap-36">
-        <div className="flex flex-col items-start md:flex-row flex-wrap  md: text-left  gap-4 max-w-2xl">
+        <div className="flex flex-col items-start  md:flex-row flex-wrap  md:text-left  gap-4 max-w-2xl">
           <Logo size="sm" />
 
           <div
@@ -14,9 +14,9 @@ const Footer = () => {
              md:h-6 md:w-0 md:border-l-2 md:border-t-0"
           />
 
-          <p className="text-xs font-medium font-[Barlow] text-white flex-1 min-w-[250px]">
+          <p className="text-xs font-medium font-Barlow  text-white flex-1 min-w-[250px]">
             <span className="block md:hidden">The art of Campaign Optimisation</span>
-            <span className="hidden md:block">
+            <span className="hidden md:block mt-1.5 ">
               Boost your campaign performance with over 25% by fixing your campaign data
             </span>
           </p>

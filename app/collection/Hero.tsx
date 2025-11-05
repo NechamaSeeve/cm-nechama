@@ -4,16 +4,17 @@ import Image from 'next/image';
 
 import JoinWaitingListForm from './JoinWaitingListForm';
 import ThankYouModal from './ThankYouModal';
+import { FullscreenIcon } from 'lucide-react';
 
 const Hero = () => {
   return (
-    <div className="flex flex-col lg:flex-row justify-between gap-6 py-6 bg-tertiary">
-      <div className="flex flex-1 flex-col max-w-[501px] gap-4 opacity-100">
-        <p className="font-barlow text-2xl lg:text-[32px]  font-medium text-white leading-[100%] tracking-[0px]">
+    <div className="flex flex-col max-w-[1440px] relative mx-auto lg:flex-row justify-between gap-6  bg-tertiary ">
+      <div className="flex flex-1 flex-col max-w-[501px] gap-10 opacity-100 z-10 ">
+        <p className=" pr-[50px] md:pr-0 md:pt-10 font-Barlow text-[32px] font-medium text-white leading-none tracking-[0px]">
           <span className="text-primary">The ugly truth: Your campaign data are a mess.</span> By
           fixing it, you can improve your campaign performance with over 25%.
         </p>
-        <p className="font-barlow text-xl font-normal text-white leading-[140%] tracking-[0px]">
+        <p className="pr-15 md:pr-0 font-Barlow text-xl font-normal text-white leading-1.4 tracking-[0px]">
           Optimising campaigns is hard, especially if you lack trustworthy data. Unfortunately this
           is the case for more than 65% of the companies.
           <br />
@@ -24,18 +25,19 @@ const Hero = () => {
         <JoinWaitingListForm />
       </div>
 
-      <div className="flex-1 flex justify-end items-center opacity-100 order-first lg:order-last">
+      <div className="relative flex-1 flex justify-end items-center opacity-100 order-first lg:order-last">
         <div
-          className="absolute z-0 pointer-events-none top-[50%] left-[50%] lg:top-[70%] lg:left-[70%]"
+          className="absolute z-0 pointer-events-none"
           style={{
             width: '100%',
-            height: '70%',
-            transform: 'translate(-50%, -50%) rotate(-5deg)',
+            height: '60%',
+            top: '85%',
+            left: '50%',
+            transform: 'translate(-50%, -50%) rotate(-1deg)',
             background:
-              'radial-gradient(50% 50% at 50% 50%, rgba(31, 63, 112, 0.8) 0%, rgba(28, 47, 76, 0) 100%)',
+              'radial-gradient(50% 50% at 50% 50%, rgba(31,63,112,0.8) 0%, rgba(28,47,76,0) 100%)',
           }}
         ></div>
-
         <Image
           src="/HeroImage.png"
           alt="Hero Image"

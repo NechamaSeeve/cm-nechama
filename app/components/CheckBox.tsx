@@ -29,7 +29,7 @@ const checkboxClasses = cva(
 );
 
 const Checkbox = ({ label, variant = 'default', checked, onChange }: CheckboxProps) => {
-  const isClickable = variant === 'success';
+  //   const isClickable = variant === 'success';
   const isError = variant === 'error';
   return (
     <label className="flex items-center gap-2.5  cursor-pointer">
@@ -40,7 +40,7 @@ const Checkbox = ({ label, variant = 'default', checked, onChange }: CheckboxPro
           isError ? 'cursor-not-allowed hover:border-error' : 'cursor-pointer'
         )}
         onClick={() => {
-          if (isClickable) onChange(!checked);
+          if (!isError) onChange(!checked);
         }}
       >
         {checked && <Check />}

@@ -15,7 +15,7 @@ type TextInputProps = {
 const inputClasses = cva(
   `
 w-full h-full p-4 rounded
-font-barlow font-semibold text-base leading-none
+font-Barlow font-semibold text-base leading-none
 placeholder:font-normal placeholder:text-base placeholder-linkM
 transition-all transition-colors duration-300 ease-out
 bg-white/70 hover:bg-white focus:outline-none

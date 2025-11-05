@@ -7,11 +7,12 @@ import Link from '../components/Link';
 const JoinWaitingListForm = () => {
   const [value, setValue] = useState('');
   const [variant, setVariant] = useState<'default' | 'success' | 'error'>('default');
-  const [checked, setChecked] = useState(false);
+  const [check1, setChecked1] = useState(false);
+  const [check2, setChecked2] = useState(false);
 
   return (
-    <form className="flex flex-col gap-4 p-5 rounded-2xl bg-secondary  backdrop-blur-sm shadow-md w-full max-w-126 h-51.25">
-      <h2 className="w-full text-2xl text-white font-barlow font-medium leading-[140%] tracking-[0px]">
+    <form className="flex flex-col gap-4 p-5 rounded-2xl bg-secondary  backdrop-blur-sm shadow-md w-full max-w-126 ">
+      <h2 className="w-full text-2xl text-white font-Barlow font-medium leading-[140%] tracking-[0px]">
         <span className="text-primary">Join</span> waiting list for access
       </h2>
       <div className="flex justify-between items-center gap-4 w-full max-w-full">
@@ -28,12 +29,12 @@ const JoinWaitingListForm = () => {
       </div>
       <Checkbox
         label={
-          <span className=" font-barlow font-normal text-xs leading-[140%] align-middle tracking-[0px] text-white">
+          <span className="font-Barlow font-normal text-xs leading-[140%] align-middle tracking-[0px] text-white">
             I agree to the{' '}
             <Link
               href="/terms"
               color="primary"
-              className="  underline font-barlow font normal text-xs leading relaxed  tracking-[0px] leading-[140%]"
+              className="underline font-Barlow font-normal text-xs leading-relaxed tracking-[0px] "
             >
               Terms & Conditions
             </Link>{' '}
@@ -41,23 +42,23 @@ const JoinWaitingListForm = () => {
             <Link
               href="/privacy"
               color="primary"
-              className="underline font-barlow font normal text-xs leading relaxed   tracking-[0px] leading-[140%]"
+              className="underline font-Barlow font normal text-xs leading relaxed   tracking-[0px] "
             >
               Privacy Policy
             </Link>
           </span>
         }
-        checked={checked}
-        onChange={(newChecked) => setChecked(newChecked)}
+        checked={check1}
+        onChange={() => setChecked1(!check1)}
       />
       <Checkbox
         label={
-          <span className=" font-barlow font-normal text-xs leading-[140%] align-middle tracking-[0px] text-white">
+          <span className=" font-Barlow font-normal text-xs leading-[140%] align-middle tracking-[0px] text-white">
             I want to subsribe to the newsletter
           </span>
         }
-        checked={checked}
-        onChange={(newChecked) => setChecked(newChecked)}
+        checked={check2}
+        onChange={() => setChecked2(!check2)}
       />
     </form>
   );

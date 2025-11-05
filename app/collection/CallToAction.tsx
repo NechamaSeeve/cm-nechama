@@ -12,7 +12,7 @@ const CallToAction = () => {
         className="object-contain absolute -top-32 "
       />
 
-      <h1 className="font-barlow font-medium text-primary text-[32px] text-center leading-[100%] tracking-[0px] ">
+      <h1 className="font-Barlow font-medium text-primary text-[32px] text-center leading-[100%] tracking-[0px] ">
         Start <span className="text-white">optimising</span> now
       </h1>
 
