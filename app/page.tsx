@@ -8,7 +8,7 @@ import CallToAction from './collection/CallToAction';
 
 const Page = () => {
   return (
-    <div className="bg-tertiary px-4 md:px-10 ">
+    <div className="bg-tertiary px-4 md:px-10 overflow-x-hidden ">
       <Hero />
       <BoostPerformance />
       <BuildingBlocks />

@@ -7,7 +7,7 @@ import IconStart from 'icons/ICON_MOBILE_Smart_Start.svg';
 const BoostPerformance = () => {
   return (
     <>
-      <div className="w-full max-w-[1440px]  bg-secondary items-center opacity-100 py-10  md:py-20 md:px-10   rounded-t-lg flex gap-5 mx-auto mt-10 md:mt-20 ">
+      <div className="w-full max-w-[1440px]  bg-secondary items-center opacity-100 py-10 px-10 md:py-20 md:px-10   rounded-t-lg flex gap-5 mx-auto mt-10 md:mt-20 ">
         <h1 className="font-Barlow font-medium text-[32px] leading-[100%] tracking-[0px] text-center text-white mx-auto">
           How to <span className="text-primary"> boost your performance</span> with flawless data
         </h1>
@@ -32,7 +32,7 @@ const BoostPerformance = () => {
           agencies.
         </p>
       </div>
-      <div className="relative max-w-[1440px] mx-auto w-full bg-secondary opacity-100 gap-5 pt-10 flex flex-col items-center rounded-b-lg">
+      <div className="relative max-w-[1440px] mx-auto w-full bg-secondary opacity-100 gap-5 lg:pt-10 flex flex-col items-center rounded-b-lg">
         <div className="hidden lg:flex flex-col items-start justify-between text-left max-w-70 w-[25%] gap-5">
           <h2 className="font-Barlow font-medium text-2xl leading-[140%] text-primary">
             Smart Start
@@ -74,7 +74,7 @@ const BoostPerformance = () => {
           </div>
         </div>
 
-        <div className="block lg:hidden pb-10 w-full px-4">
+        <div className="block lg:hidden pb-10 w-full pt-5 px-4">
           <div className="flex flex-col gap-10">
             <div className="flex flex-col gap-5  rounded-lg flex-1">
               <IconStart />
