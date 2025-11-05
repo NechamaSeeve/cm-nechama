@@ -10,7 +10,7 @@ const ThreeEasySteps = () => {
     {
       step: <Step1 />,
       icon: <Icon1 />,
-      title: 'Organise',
+      title: 'Organize',
       subtitle: 'Set up all your campaigns in one tool replacing hundreds of Excel Sheets',
       description:
         'Create Smart Campaigns with clear goals, objectives and tactics across all brands, channels and agencies. Import all historic campaigns and learn about your performance drivers immediately.',
@@ -18,7 +18,7 @@ const ThreeEasySteps = () => {
     {
       step: <Step2 className="h-[199px]" />,
       icon: <Icon2 />,
-      title: 'Analyse',
+      title: 'Analyze',
       subtitle: 'Use validated data to see performance in customisable dashboards',
       description:
         'We combine all relevant data sources and ensure data quality through automated tests. Be informed upfront to any trend change through our automated anomaly detection.',
@@ -26,7 +26,7 @@ const ThreeEasySteps = () => {
     {
       step: <Step3 />,
       icon: <Icon3 />,
-      title: 'Optimise',
+      title: 'Optimize',
       subtitle: 'Improve your campaign performance with 25% through Smart Insights',
       description:
         'Our Smart Insights Engine will combine historic campaign performance, marketing mix modeling and validated learnings to give you a clear holistic understanding in marketing performance and incrementality.',
