@@ -18,9 +18,9 @@ const baseClasses = `
 const BUTTON_VARIANTS = cva(baseClasses, {
   variants: {
     variant: {
-      contained: 'px-10 py-4 w-30 h-[51px]',
-      outlined: 'px-10 py-4 w-30 h-[51px] bg-transparent border-2',
-      text: 'px-10 py-4 w-30 h-[51px] bg-transparent border-0',
+      contained: 'px-10 py-4  h-[51px]',
+      outlined: 'px-10 py-4  h-[51px] bg-transparent border-2',
+      text: 'px-10 py-4  h-[51px] bg-transparent border-0',
       link: `
         inline-flex items-center
         text-linkM

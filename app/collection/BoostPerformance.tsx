@@ -3,15 +3,19 @@ import Image from 'next/image';
 import IconFlight from 'icons/ICON_MOBILE_Smart_Flight.svg';
 import IconLearning from 'icons/ICON_MOBILE_Smart_Learning.svg';
 import IconStart from 'icons/ICON_MOBILE_Smart_Start.svg';
+import Card from '../components/Card';
 
 const BoostPerformance = () => {
   return (
     <>
-      <div className="w-full max-w-[1440px]  bg-secondary items-center opacity-100 py-10 px-10 md:py-20 md:px-10   rounded-t-lg flex gap-5 mx-auto mt-10 md:mt-20 ">
-        <h1 className="font-Barlow font-medium text-[32px] leading-[100%] tracking-[0px] text-center text-white mx-auto">
-          How to <span className="text-primary"> boost your performance</span> with flawless data
+      <Card
+        variant="heading"
+        className="rounded-t-lg flex flex-col gap-5 mx-auto mt-10 md:mt-20 max-w-[1440px] w-full items-center"
+      >
+        <h1 className="font-Barlow font-medium text-[32px] text-center text-white">
+          How to <span className="text-primary">boost your performance</span> with flawless data
         </h1>
-      </div>
+      </Card>
 
       <div className="w-full max-w-[1440px] bg-secondary opacity-100 pt-10 pb-10 flex flex-col gap-1 mx-auto mt-1">
         <p className="font-Barlow font-normal text-xl leading-[140%] tracking-[0px] text-white px-5 mx-auto max-w-3xl block sm:hidden">

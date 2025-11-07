@@ -1,6 +1,7 @@
 import { buttonClasses } from './Button';
 import NextLink from 'next/link';
 import React from 'react';
+import { twMerge } from 'tailwind-merge';
 
 type LinkProps = {
   variant?: 'contained' | 'outlined' | 'text' | 'link';
@@ -11,7 +12,7 @@ type LinkProps = {
 };
 
 const Link = ({ href, className, variant = 'link', color, children }: LinkProps) => {
-  const combinedClasses = `${buttonClasses({ variant, color })} ${className || ''}`;
+  const combinedClasses = twMerge(buttonClasses({ variant, color }), className);
   return (
     <NextLink href={href} className={combinedClasses}>
       {children}

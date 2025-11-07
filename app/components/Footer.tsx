@@ -3,9 +3,9 @@ import Logo from './Logo';
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-footer px-6 py-10 flex flex-col gap-[60px] md:px-10 md:py-8 md:gap-10 overflow-x-hidden">
+    <footer className="w-full bg-footer p-10 flex flex-col  md:px-10 md:py-8 md:gap-10 overflow-x-hidden -mt-px">
       <div className="w-full max-w-[1440px] mx-auto ">
-        <div className="flex flex-col md:flex-row flex-wrap items-start justify-start md:gap-10 lg:gap-36">
+        <div className="flex flex-col md:flex-row flex-wrap items-start justify-start gap-[60px] md:gap-10 lg:gap-36">
           <div className="flex flex-col items-start  md:flex-row flex-wrap  md:text-left  gap-4 max-w-2xl">
             <Logo size="sm" />
 
@@ -23,12 +23,12 @@ const Footer = () => {
             </p>
           </div>
 
-          <div className="flex flex-col items-start gap-8 md:w-auto  md:mx-0 mt-12 md:mt-0 ">
+          <div className="flex flex-col items-start  gap-8 md:w-auto  md:mx-0  md:mt-0 ">
             <span className="text-xl font-normal font-Barlow text-white leading-tight ">
               Navigation
             </span>
 
-            <div className="flex flex-col items-start gap-4">
+            <div className="hidden md:flex flex-col items-start gap-4">
               <Link
                 href="/introduction"
                 className="text-base font-semibold font-Barlow leading-relaxed"
@@ -58,10 +58,33 @@ const Footer = () => {
                 CampaignMeisters building blocks
               </Link>
             </div>
+            <div className="flex flex-col items-start gap-4 md:hidden">
+              <Link
+                href="/introduction"
+                className="text-base font-semibold font-Barlow leading-relaxed"
+                color="linkM"
+              >
+                The art of optimizing
+              </Link>
+              <Link
+                href="/introduction"
+                className="text-base font-semibold font-Barlow leading-relaxed"
+                color="linkM"
+              >
+                Boost your campaigns
+              </Link>
+              <Link
+                href="/introduction"
+                className="text-base font-semibold font-Barlow leading-relaxed"
+                color="linkM"
+              >
+                Start optimizing now
+              </Link>
+            </div>
           </div>
 
-          <div className="flex flex-col items-start gap-4 mt-12 md:mt-0">
-            <span className="text-xl font-normal font-Barlow text-white mb-4">Legal</span>
+          <div className="flex flex-col items-start gap-4  md:mt-0 ">
+            <span className="text-xl font-normal font-Barlow text-white pb-4">Legal</span>
 
             <Link
               href="/privacy-policy"
@@ -88,9 +111,16 @@ const Footer = () => {
             </Link>
           </div>
         </div>
+        <div className=" flex  md:justify-start  pt-[60px] ">
+          <p className="text-xs font-medium font-Barlow leading-tight text-white  block md:hidden ">
+            CampaignMeister is a product of
+            <br />
+            <span className="font-semibold underline text-primary">Human Data Associates</span>
+            <br />
+            <br />© 2022
+          </p>
 
-        <div className="flex flex-col md:flex-row justify-center md:justify-start items-center text-center md:text-left mt-4 gap-2">
-          <p className="text-xs font-medium font-Barlow leading-tight text-white">
+          <p className="text-xs font-medium font-Barlow leading-tight text-white hidden md:block">
             © 2022, CampaignMeister is a product of{' '}
             <span className="font-semibold underline text-primary">Human Data Associates</span>
           </p>

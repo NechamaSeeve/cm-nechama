@@ -12,7 +12,7 @@ type CheckboxProps = {
 
 const checkboxClasses = cva(
   `
-  w-5 h-5 rounded-md border-2 transition-all transition-colors duration-300 ease-out
+  w-8 h-8 md:w-5 md:h-5 rounded-md border-2 transition-all transition-colors duration-300 ease-out
   flex items-center justify-center
   hover:border-primary
   `,

@@ -6,7 +6,6 @@ import Link from '../components/Link';
 
 const JoinWaitingListForm = () => {
   const [value, setValue] = useState('');
-  const [variant, setVariant] = useState<'default' | 'success' | 'error'>('default');
   const [check1, setChecked1] = useState(false);
   const [check2, setChecked2] = useState(false);
 

@@ -1,4 +1,6 @@
 import React from 'react';
+import { twMerge } from 'tailwind-merge';
+import { cva } from 'class-variance-authority';
 
 type CardProps = {
   variant?: 'section' | 'card' | 'heading' | 'form';
@@ -6,17 +8,18 @@ type CardProps = {
   children: React.ReactNode;
 };
 
-const variantStyles: Record<string, string> = {
-  section: 'px-10 py-16',
-  card: '',
-  heading: 'px-6 py-4 md:px-10 md:py-6',
-  form: 'px-8 py-10 border border-white/20',
-};
+const cardVariants = cva('bg-secondary opacity-100', {
+  variants: {
+    variant: {
+      heading: 'py-10 px-5 md:px-10 md:py-20',
+      card: '',
+      section: 'px-6 py-4 md:px-10 md:py-6',
+      form: 'px-8 py-10 border border-white/20',
+    },
+  },
+});
 
-const Card = ({ variant = 'card', className = '', children }: CardProps) => {
-  const base = 'bg-secondary  opacity-100';
-  const classes = `${base} ${variantStyles[variant] ?? ''} ${className}`.trim();
-
-  return <div className={classes}>{children}</div>;
+const Card = ({ variant, className = '', children }: CardProps) => {
+  return <div className={twMerge(cardVariants({ variant }), className)}>{children} </div>;
 };
 export default Card;

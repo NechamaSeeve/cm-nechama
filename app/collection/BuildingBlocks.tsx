@@ -6,10 +6,14 @@ import SmartData from 'icons/ smart data.svg';
 import Collaborative from 'icons/Property 1=ICO collaborative.svg';
 
 import CompaignGovernance from 'icons/Property 1=ICO campaign governance.svg';
+import Card from '../components/Card';
 const BuildingBlocks = () => {
   return (
     <>
-      <div className="w-full max-w-[1440px] bg-secondary opacity-100 py-10 px-5 md:py-20 md:px-10 rounded-t-lg flex flex-col gap-5 mx-auto mt-10 md:mt-20">
+      <Card
+        variant="heading"
+        className="rounded-t-lg flex flex-col gap-5 mx-auto mt-10 md:mt-20 max-w-[1440px] w-full items-center"
+      >
         <h1 className="hidden md:block font-Barlow font-medium text-[32px]  leading-[100%] tracking-[0px] text-center text-white mx-auto">
           The <span className="text-primary">Building Blocks</span> of CampaignMeister
         </h1>
@@ -17,7 +21,7 @@ const BuildingBlocks = () => {
         <h1 className="block md:hidden font-Barlow font-medium text-[32px] leading-[100%] tracking-[0px] text-center text-white mx-auto">
           Why <span className="text-primary">use</span> CampaignMeister ?
         </h1>
-      </div>
+      </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-2 max-w-[1440px] w-full bg-secondary h-auto gap-x-30 gap-y-20 px-5 pt-6 pb-10 md:px-[60px] md:py-20 opacity-100 rounded-b-2xl mx-auto mt-1">
         <div className="flex flex-row items-start gap-5">

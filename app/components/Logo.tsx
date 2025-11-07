@@ -11,7 +11,7 @@ const Logo = ({ size = 'md' }: LogoProps) => {
   return (
     <div className="flex gap-2 md:gap-4 justify-between items-center">
       <div className={`relative ${dimensions}`}>
-        <Image src="/logo.png" alt="Logo" fill className="object-contain" />
+        <Image src="/Logo.png" alt="Logo" fill className="object-contain" />
       </div>
       <p
         className={`font-[Barlow] font-normal ${textSize} tracking-wide text-white truncate md:truncate-none`}
