@@ -6,8 +6,13 @@ const Footer = () => {
     <footer className="w-full bg-footer p-10 flex flex-col  md:px-10 md:py-8 md:gap-10 overflow-x-hidden -mt-px">
       <div className="w-full max-w-[1440px] mx-auto ">
         <div className="flex flex-col md:flex-row flex-wrap items-start justify-start gap-[60px] md:gap-10 lg:gap-36">
-          <div className="flex flex-col items-start  md:flex-row flex-wrap  md:text-left  gap-4 max-w-2xl">
-            <Logo size="sm" />
+          <div
+            className="flex flex-col items-start  md:flex-row flex-wrap  md:text-left  gap-4 max-w-2xl"
+            style={{ alignItems: 'center' }}
+          >
+            <Link href="/" aria-label="CampaignMeister Logo">
+              <Logo size="sm" />
+            </Link>
 
             <div
               className="border-secondary shrink-0
@@ -17,7 +22,7 @@ const Footer = () => {
 
             <p className="text-xs font-medium font-Barlow  text-white flex-1 min-w-[250px]">
               <span className="block md:hidden">The art of Campaign Optimisation</span>
-              <span className="hidden md:block mt-1.5 ">
+              <span className="hidden md:block  ">
                 Boost your campaign performance with over 25% by fixing your campaign data
               </span>
             </p>
@@ -111,7 +116,7 @@ const Footer = () => {
             </Link>
           </div>
         </div>
-        <div className=" flex  md:justify-start  pt-[60px] ">
+        <div className=" flex  md:justify-start  mt-[60px] ">
           <p className="text-xs font-medium font-Barlow leading-tight text-white  block md:hidden ">
             CampaignMeister is a product of
             <br />

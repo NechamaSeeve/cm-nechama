@@ -29,22 +29,27 @@ const checkboxClasses = cva(
 );
 
 const Checkbox = ({ label, variant = 'default', checked, onChange }: CheckboxProps) => {
-  //   const isClickable = variant === 'success';
   const isError = variant === 'error';
   return (
-    <label className="flex items-center gap-2.5  cursor-pointer">
+    <label className="flex items-center gap-2.5">
+      <input
+        type="checkbox"
+        checked={checked}
+        disabled={isError}
+        onChange={(e) => onChange(e.target.checked)}
+        className="sr-only"
+      />
+
       <div
         className={twMerge(
           checkboxClasses({ variant }),
           checked ? 'bg-primary border-primary' : '',
           isError ? 'cursor-not-allowed hover:border-error' : 'cursor-pointer'
         )}
-        onClick={() => {
-          if (!isError) onChange(!checked);
-        }}
       >
         {checked && <Check />}
       </div>
+
       {label}
     </label>
   );

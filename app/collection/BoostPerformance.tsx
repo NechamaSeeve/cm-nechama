@@ -24,7 +24,7 @@ const BoostPerformance = () => {
           performance.
         </p>
 
-        <p className="font-Barlow font-normal text-xl leading-[140%] tracking-[0px] text-white  ml-3 lg:mx-auto max-w-3xl hidden sm:block">
+        <p className="font-Barlow font-normal text-xl  leading-[140%] tracking-[0px] text-white px-5 mx-auto lg:px-0 max-w-3xl hidden sm:block">
           Optimizing campaigns is hard, especially across all your channels, brands and agencies.
           Campaign-Meister ensures you and your team have all the insights to boost your campaign
           performance.
@@ -78,7 +78,7 @@ const BoostPerformance = () => {
           </div>
         </div>
 
-        <div className="block lg:hidden pb-10 w-full pt-5 px-4">
+        <div className="block lg:hidden  w-full px-5 pt-6 pb-10">
           <div className="flex flex-col gap-10">
             <div className="flex flex-col gap-5  rounded-lg flex-1">
               <IconStart />
