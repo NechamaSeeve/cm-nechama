@@ -1,9 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@600&display=swap');
 @import 'tailwindcss';
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+}
+.font-Barlow {
+  font-family: var(--font-barlow), Arial, Helvetica, sans-serif;
 }
 
 @theme inline {
@@ -11,7 +13,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-Barlow: 'Barlow', Arial, Helvetica, sans-serif;
+
   --color-primary: #fcd130;
   --color-secondary: #173158;
   --color-tertiary: #0a1c38;

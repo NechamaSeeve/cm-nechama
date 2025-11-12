@@ -11,14 +11,14 @@ type ButtonProps = {
 const baseClasses = `
  flex items-center justify-center
   gap-2.5
-  rounded-md
+  rounded
   font-Barlow font-semibold text-base leading-none
   transition-all duration-300 ease-out`;
 
 const BUTTON_VARIANTS = cva(baseClasses, {
   variants: {
     variant: {
-      contained: 'px-10 py-4  h-[51px] cursor-pointer hover:brightness-90 active:brightness-75',
+      contained: 'px-10 py-4  h-[51px] cursor-pointer ',
       outlined:
         'px-10 py-4  h-[51px] bg-transparent border-2 cursor-pointer hover:bg-white/10 active:bg-white/20',
       text: 'px-10 py-4  h-[51px] bg-transparent border-0 cursor-pointer hover:bg-white/10 active:bg-white/20',
@@ -37,16 +37,28 @@ const BUTTON_VARIANTS = cva(baseClasses, {
     },
   },
   compoundVariants: [
-    { variant: 'contained', color: 'primary', className: 'bg-primary text-secondary' },
-    { variant: 'contained', color: 'secondary', className: 'bg-secondary text-white' },
-    { variant: 'contained', color: 'tertiary', className: 'bg-tertiary text-white' },
+    {
+      variant: 'contained',
+      color: 'primary',
+      className: `bg-primary text-secondary hover:bg-transparent border-2 border-transparent  hover:border-primary  hover:text-primary`,
+    },
+    {
+      variant: 'contained',
+      color: 'secondary',
+      className: `bg-secondary text-white hover:bg-transparent border-2 border-transparent  hover:border-secondary  hover:text-primary`,
+    },
+    {
+      variant: 'contained',
+      color: 'tertiary',
+      className: `bg-tertiary text-white hover:bg-transparent border-2 border-transparent  hover:border-tertiary  hover:text-primary`,
+    },
     { variant: 'outlined', color: 'primary', className: 'border-primary text-primary' },
     { variant: 'outlined', color: 'secondary', className: 'border-secondary text-primary' },
     { variant: 'outlined', color: 'tertiary', className: 'border-tertiary text-primary' },
     { variant: 'text', color: 'primary', className: 'text-primary' },
     { variant: 'text', color: 'secondary', className: 'text-secondary' },
     { variant: 'text', color: 'tertiary', className: 'text-tertiary' },
-    { variant: 'link', color: 'linkM', className: 'text-linkM' },
+    { variant: 'link', color: 'linkM', className: 'text-linkM hover:text-primary' },
     { variant: 'link', color: 'primary', className: 'text-primary' },
   ],
   defaultVariants: {

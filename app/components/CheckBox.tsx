@@ -12,7 +12,7 @@ type CheckboxProps = {
 
 const checkboxClasses = cva(
   `
-  w-8 h-8 md:w-5 md:h-5 rounded-md border-2 transition-all transition-colors duration-300 ease-out
+  w-8 h-8 md:w-5 md:h-5 rounded border-2 
   flex items-center justify-center
   hover:border-primary
   `,
@@ -42,6 +42,7 @@ const Checkbox = ({ label, variant = 'default', checked, onChange }: CheckboxPro
 
       <div
         className={twMerge(
+          'shrink-0',
           checkboxClasses({ variant }),
           checked ? 'bg-primary border-primary' : '',
           isError ? 'cursor-not-allowed hover:border-error' : 'cursor-pointer'

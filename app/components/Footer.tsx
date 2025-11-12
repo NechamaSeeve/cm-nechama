@@ -5,11 +5,8 @@ const Footer = () => {
   return (
     <footer className="w-full bg-footer p-10 flex flex-col  md:px-10 md:py-8 md:gap-10 overflow-x-hidden -mt-px">
       <div className="w-full max-w-[1440px] mx-auto ">
-        <div className="flex flex-col md:flex-row flex-wrap items-start justify-start gap-[60px] md:gap-10 lg:gap-36">
-          <div
-            className="flex flex-col items-start  md:flex-row flex-wrap  md:text-left  gap-4 max-w-2xl"
-            style={{ alignItems: 'center' }}
-          >
+        <div className="flex flex-col md:flex-row flex-wrap items-start justify-start gap-[60px] md:gap-10  lg:gap-34">
+          <div className="flex flex-col items-start  md:flex-row flex-wrap  md:text-left gap-4 md:gap-10 max-w-2xl md:items-center">
             <Link href="/" aria-label="CampaignMeister Logo">
               <Logo size="sm" />
             </Link>
@@ -17,19 +14,19 @@ const Footer = () => {
             <div
               className="border-secondary shrink-0
              w-[280px] h-0 border-t-2
-             md:h-6 md:w-0 md:border-l-2 md:border-t-0"
+             md:h-6 md:w-0 md:border-l-2 md:border-t-0 "
             />
 
             <p className="text-xs font-medium font-Barlow  text-white flex-1 min-w-[250px]">
               <span className="block md:hidden">The art of Campaign Optimisation</span>
-              <span className="hidden md:block  ">
+              <span className="hidden  md:inline whitespace-nowrap ">
                 Boost your campaign performance with over 25% by fixing your campaign data
               </span>
             </p>
           </div>
 
           <div className="flex flex-col items-start  gap-8 md:w-auto  md:mx-0  md:mt-0 ">
-            <span className="text-xl font-normal font-Barlow text-white leading-tight ">
+            <span className="text-xl font-medium font-Barlow text-white leading-tight ">
               Navigation
             </span>
 
@@ -89,7 +86,7 @@ const Footer = () => {
           </div>
 
           <div className="flex flex-col items-start gap-4  md:mt-0 ">
-            <span className="text-xl font-normal font-Barlow text-white pb-4">Legal</span>
+            <span className="text-xl font-medium font-Barlow text-white pb-4">Legal</span>
 
             <Link
               href="/privacy-policy"

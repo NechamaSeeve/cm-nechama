@@ -38,7 +38,7 @@ const ThreeEasySteps = () => {
     <>
       <Card
         variant="heading"
-        className="rounded-t-lg flex flex-col gap-5 mx-auto mt-10 md:mt-20 max-w-[1440px] w-full items-center"
+        className=" flex flex-col gap-5 mx-auto mt-10 md:mt-20 max-w-[1440px] w-full items-center"
       >
         <h1 className="font-Barlow font-medium text-[32px] leading-[100%] tracking-[0px] text-center text-white mx-auto">
           You can achieve this in just <span className="text-primary"> three easy steps</span>
