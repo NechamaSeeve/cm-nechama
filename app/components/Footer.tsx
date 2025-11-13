@@ -3,9 +3,9 @@ import Logo from './Logo';
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-footer px-5 pt-6 pb-10 flex flex-col  md:px-10 md:py-8 md:gap-10 overflow-x-hidden -mt-px">
+    <footer className="w-full bg-footer  flex flex-col px-5 pt-6 pb-10 md:pt-10 md:pb-7 md:pr-32 md:pl-10 md:gap-10 overflow-x-hidden -mt-px">
       <div className="w-full max-w-[1440px] mx-auto ">
-        <div className="flex flex-col md:flex-row flex-wrap items-start justify-between gap-8 md:gap-5 ">
+        <div className="flex flex-col md:flex-row flex-wrap items-start justify-between gap-[60px]  ">
           <div className="flex flex-col items-start  md:flex-row   md:text-left gap-4 md:gap-10 max-w-2xl md:items-center">
             <Link href="/" aria-label="CampaignMeister Logo">
               <Logo size="sm" />
@@ -24,93 +24,95 @@ const Footer = () => {
               </span>
             </p>
           </div>
+          <div className="flex flex-col sm:flex-row gap-[60px] md:gap-20 items-start md:items-start">
+            <div className="flex flex-col items-start  gap-8 md:w-auto  md:mx-0  md:mt-0 ">
+              <span className="text-xl font-medium font-Barlow text-white leading-tight ">
+                Navigation
+              </span>
 
-          <div className="flex flex-col items-start  gap-8 md:w-auto  md:mx-0  md:mt-0 ">
-            <span className="text-xl font-medium font-Barlow text-white leading-tight ">
-              Navigation
-            </span>
-
-            <div className="hidden md:flex flex-col items-start gap-4">
-              <Link
-                href="/introduction"
-                className="text-base font-semibold font-Barlow leading-relaxed"
-                color="linkM"
-              >
-                Introduction
-              </Link>
-              <Link
-                href="/campaign-optimisation-engine"
-                className="text-base font-semibold font-Barlow leading-relaxed text-right"
-                color="linkM"
-              >
-                Campaign Optimisation Engine
-              </Link>
-              <Link
-                href="/implement-in-three-steps"
-                className="text-base font-semibold font-Barlow leading-relaxed"
-                color="linkM"
-              >
-                Implement in three steps
-              </Link>
-              <Link
-                href="/campaignmeisters-building-blocks"
-                className="text-base font-semibold font-Barlow leading-relaxed"
-                color="linkM"
-              >
-                CampaignMeisters building blocks
-              </Link>
+              <div className="hidden md:flex flex-col items-start gap-4">
+                <Link
+                  href="/introduction"
+                  className="text-base font-semibold font-Barlow leading-relaxed"
+                  color="linkM"
+                >
+                  Introduction
+                </Link>
+                <Link
+                  href="/campaign-optimisation-engine"
+                  className="text-base font-semibold font-Barlow leading-relaxed text-right"
+                  color="linkM"
+                >
+                  Campaign Optimisation Engine
+                </Link>
+                <Link
+                  href="/implement-in-three-steps"
+                  className="text-base font-semibold font-Barlow leading-relaxed"
+                  color="linkM"
+                >
+                  Implement in three steps
+                </Link>
+                <Link
+                  href="/campaignmeisters-building-blocks"
+                  className="text-base font-semibold font-Barlow leading-relaxed"
+                  color="linkM"
+                >
+                  CampaignMeisters building blocks
+                </Link>
+              </div>
+              <div className="flex flex-col items-start gap-4 md:hidden">
+                <Link
+                  href="/introduction"
+                  className="text-base font-semibold font-Barlow leading-relaxed"
+                  color="linkM"
+                >
+                  The art of optimizing
+                </Link>
+                <Link
+                  href="/Boost-your-campaigns"
+                  className="text-base font-semibold font-Barlow leading-relaxed"
+                  color="linkM"
+                >
+                  Boost your campaigns
+                </Link>
+                <Link
+                  href="/Start-optimizing-now"
+                  className="text-base font-semibold font-Barlow leading-relaxed"
+                  color="linkM"
+                >
+                  Start optimizing now
+                </Link>
+              </div>
             </div>
-            <div className="flex flex-col items-start gap-4 md:hidden">
-              <Link
-                href="/introduction"
-                className="text-base font-semibold font-Barlow leading-relaxed"
-                color="linkM"
-              >
-                The art of optimizing
-              </Link>
-              <Link
-                href="/introduction"
-                className="text-base font-semibold font-Barlow leading-relaxed"
-                color="linkM"
-              >
-                Boost your campaigns
-              </Link>
-              <Link
-                href="/introduction"
-                className="text-base font-semibold font-Barlow leading-relaxed"
-                color="linkM"
-              >
-                Start optimizing now
-              </Link>
+
+            <div className="flex flex-col items-start gap-8  md:mt-0 ">
+              <span className="text-xl font-medium font-Barlow text-white ">Legal</span>
+              <div className="flex flex-col items-start gap-4">
+                <Link
+                  href="/privacy-policy"
+                  className="font-Barlow font-semibold text-base leading-relaxed"
+                  color="linkM"
+                >
+                  Privacy Policy
+                </Link>
+
+                <Link
+                  href="/cookie-policy"
+                  className="font-[Barlow] font-semibold text-base leading-relaxed"
+                  color="linkM"
+                >
+                  Cookie Policy
+                </Link>
+
+                <Link
+                  href="/terms-and-conditions"
+                  className="font-Barlow font-semibold text-base leading-relaxed"
+                  color="linkM"
+                >
+                  Terms & Conditions
+                </Link>
+              </div>
             </div>
-          </div>
-
-          <div className="flex flex-col items-start gap-4  md:mt-0 ">
-            <span className="text-xl font-medium font-Barlow text-white pb-4">Legal</span>
-
-            <Link
-              href="/privacy-policy"
-              className="font-Barlow font-semibold text-base leading-relaxed"
-              color="linkM"
-            >
-              Privacy Policy
-            </Link>
-
-            <Link
-              href="/cookie-policy"
-              className="font-[Barlow] font-semibold text-base leading-relaxed"
-              color="linkM"
-            >
-              Cookie Policy
-            </Link>
-
-            <Link
-              href="/terms-and-conditions"
-              className="font-Barlow font-semibold text-base leading-relaxed"
-              color="linkM"
-            >
-              Terms & Conditions
-            </Link>
           </div>
         </div>
         <div className=" flex  md:justify-start  mt-[60px] ">
