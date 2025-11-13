@@ -1,4 +1,5 @@
 import SmartCampaigns from 'icons/smart campaigns.svg';
+import Section from '../components/Section';
 import FullFunnel from 'icons/ full funnel.svg';
 
 import IntegratedLearning from 'icons/ integrated learnings.svg';
@@ -10,10 +11,7 @@ import Card from '../components/Card';
 const BuildingBlocks = () => {
   return (
     <>
-      <Card
-        variant="heading"
-        className=" flex flex-col gap-5 mx-auto mt-10 md:mt-20 max-w-[1440px] w-full items-center"
-      >
+      <Card variant="heading">
         <h1 className="hidden md:block font-Barlow font-medium text-[32px]  leading-[100%] tracking-[0px] text-center text-white mx-auto">
           The <span className="text-primary">Building Blocks</span> of CampaignMeister
         </h1>
@@ -23,7 +21,7 @@ const BuildingBlocks = () => {
         </h1>
       </Card>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 max-w-[1440px] w-full bg-secondary h-auto gap-x-30 gap-y-20 px-5 pt-6 pb-10 md:px-[60px] md:py-20 opacity-100 rounded-b-2xl mx-auto mt-1">
+      <Section className="grid grid-cols-1 md:grid-cols-2 h-auto gap-x-30 gap-y-20 md:px-[60px] md:py-20">
         <div className="flex flex-row items-start gap-5">
           <SmartCampaigns className="shrink-0" />
           <div className="flex flex-col gap-6">
@@ -101,7 +99,7 @@ const BuildingBlocks = () => {
             </h2>
           </div>
         </div>
-      </div>
+      </Section>
     </>
   );
 };

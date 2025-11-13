@@ -8,13 +8,13 @@ import CallToAction from './collection/CallToAction';
 
 const Page = () => {
   return (
-    <div className="bg-tertiary px-4 md:px-10 overflow-x-hidden ">
+    <main className="bg-tertiary px-5 md:px-10 overflow-x-hidden">
       <Hero />
       <BoostPerformance />
       <BuildingBlocks />
       <ThreeEasySteps />
       <CallToAction />
-    </div>
+    </main>
   );
 };
 

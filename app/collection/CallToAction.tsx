@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 const CallToAction = () => {
   return (
-    <div className="w-full relative flex flex-col justify-center items-center gap-10 opacity-100  pb-20 ">
+    <section className="w-full relative flex flex-col justify-center items-center gap-10 opacity-100  pb-20 ">
       <Image
         src="/Data.png"
         alt="Data Background"
@@ -17,7 +17,7 @@ const CallToAction = () => {
       </h1>
 
       <JoinWaitingListForm />
-    </div>
+    </section>
   );
 };
 

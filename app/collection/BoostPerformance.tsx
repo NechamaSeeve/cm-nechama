@@ -4,22 +4,20 @@ import IconFlight from 'icons/ICON_MOBILE_Smart_Flight.svg';
 import IconLearning from 'icons/ICON_MOBILE_Smart_Learning.svg';
 import IconStart from 'icons/ICON_MOBILE_Smart_Start.svg';
 import Card from '../components/Card';
+import Section from '../components/Section';
 
 const BoostPerformance = () => {
   return (
     <>
-      <Card
-        variant="heading"
-        className=" flex flex-col gap-5 mx-auto mt-10 md:mt-20 max-w-[1440px] w-full items-center"
-      >
+      <Card variant="heading">
         <h1 className="font-Barlow font-medium text-[32px] text-center text-white">
           How to <span className="text-primary">boost your performance</span> with flawless data
         </h1>
       </Card>
 
-      <div className="w-full max-w-[1440px] bg-secondary opacity-100 pt-10 pb-10 flex flex-col gap-1 mx-auto mt-1">
+      <Section className="rounded-none ">
         <div>
-          <p className="font-Barlow font-normal text-xl leading-[140%]  text-white px-5 mx-auto max-w-3xl block sm:hidden">
+          <p className="font-Barlow font-normal text-xl leading-[140%]  text-white mx-auto max-w-3xl block sm:hidden">
             Optimizing campaigns is hard, especially across all your channels, brands and agencies.
             CampaignMeister ensures you and your team have all the insights to boost your campaign
             performance.
@@ -37,8 +35,9 @@ const BoostPerformance = () => {
             and agencies.
           </p>
         </div>
-      </div>
-      <div className="relative max-w-[1440px] mx-auto w-full bg-secondary opacity-100 gap-5 lg:pt-10 flex flex-col items-center rounded-b-2xl">
+      </Section>
+
+      <Section className="relative flex flex-col  gap-5 items-center  ">
         <div className="hidden lg:flex flex-col items-start justify-between text-left max-w-70 w-[25%] gap-5">
           <h2 className="font-Barlow font-medium text-2xl leading-[140%] text-primary">
             Smart Start
@@ -58,7 +57,7 @@ const BoostPerformance = () => {
           />
         </div>
 
-        <div className="hidden lg:flex justify-between items-start w-[85%] lg:-mt-24 xl:-mt-30 mb-20 gap-10">
+        <div className="hidden lg:flex justify-between items-start w-[85%] transform -translate-y-21  gap-10">
           <div className="flex flex-col justify-between items-start max-w-[320px] w-[30%] gap-5">
             <h2 className="font-Barlow font-medium text-2xl leading-[140%] text-primary text-left  ">
               Smart Learning
@@ -80,7 +79,7 @@ const BoostPerformance = () => {
           </div>
         </div>
 
-        <div className="block lg:hidden  w-full px-5 pt-6 pb-10">
+        <div className="block lg:hidden  w-full ">
           <div className="flex flex-col gap-10">
             <div className="flex flex-col gap-5  flex-1">
               <IconStart />
@@ -110,7 +109,7 @@ const BoostPerformance = () => {
             </div>
           </div>
         </div>
-      </div>
+      </Section>
     </>
   );
 };
