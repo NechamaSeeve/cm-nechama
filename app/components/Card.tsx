@@ -14,7 +14,8 @@ const cardVariants = cva('bg-secondary opacity-100', {
       heading:
         'rounded-t-2xl py-10 px-5 md:px-10 md:py-20 max-w-[1440px] w-full mx-auto mb-0.5 mt-10 md:mt-20',
       card: '',
-      section: 'px-6 py-4 md:px-10 md:py-6',
+      section:
+        'bg-secondary w-full mx-auto opacity-100  max-w-[1440px] px-5 pt-6 pb-10 md:px-10 md:py-10 rounded-b-2xl',
       form: 'px-8 py-10 border border-white/20',
     },
   },

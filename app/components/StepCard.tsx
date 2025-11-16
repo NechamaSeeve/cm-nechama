@@ -19,9 +19,9 @@ const StepCard = ({ step, icon, title, subtitle, description }: StepCardProps) =
 
       <div className="flex flex-col gap-5 w-full ">
         {icon}
-        <h2 className="font-Barlow font-medium text-2xl leading-[140%] text-primary">{title}</h2>
-        <p className="text-base font-Barlow font-semibold leading-[140%] text-white">{subtitle}</p>
-        <p className="font-Barlow text-base font-normal leading-[140%] text-white">{description}</p>
+        <h2 className="text-title">{title}</h2>
+        <p className="font-semi-bold">{subtitle}</p>
+        <p className="text-description">{description}</p>
       </div>
     </Card>
   );

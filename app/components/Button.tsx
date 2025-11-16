@@ -12,8 +12,8 @@ const baseClasses = `
  flex items-center justify-center
   gap-2.5
   rounded
-  font-Barlow font-semibold text-base leading-none
-  transition-all duration-300 ease-out`;
+  transition-all duration-300 ease-out
+  font-semi-bold`;
 
 const BUTTON_VARIANTS = cva(baseClasses, {
   variants: {

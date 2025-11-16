@@ -12,32 +12,19 @@ const Header = ({ isAuthenticated }: HeaderProps) => {
   return (
     <header className="w-full flex flex-wrap justify-between items-center px-4 md:px-10 py-4 md:py-6 bg-tertiary backdrop-blur-[32px] text-white overflow-x-hidden">
       <div className="w-full max-w-[1440px] mx-auto flex flex-wrap justify-between items-center  ">
-        <div className="flex items-center gap-3">
-          <Logo size="md" />
-        </div>
+        <Logo size="md" />
+
         {isAuthenticated ? (
           <nav className="hidden sm:flex flex-wrap md:flex-nowrap items-center gap-3 md:gap-8 ">
-            <Link
-              href="/"
-              color="linkM"
-              className="font-[Barlow] font-semibold text-base leading-6 "
-            >
+            <Link href="/" color="linkM" className="font-semi-bold leading-6 ">
               Art of optimising
             </Link>
 
-            <Link
-              href="/"
-              color="linkM"
-              className="font-[Barlow] font-semibold text-base leading-6 "
-            >
+            <Link href="/" color="linkM" className="font-semi-bold leading-6 ">
               Three Steps
             </Link>
 
-            <Link
-              href="/"
-              color="linkM"
-              className="font-[Barlow] font-semibold text-base leading-6 "
-            >
+            <Link href="/" color="linkM" className="font-semi-bold leading-6 ">
               Start optimising now
             </Link>
           </nav>
@@ -60,27 +47,15 @@ const Header = ({ isAuthenticated }: HeaderProps) => {
         {!!isAuthenticated && !!menuOpen && (
           <div className="sm:hidden mt-3 flex flex-col gap-4">
             <>
-              <Link
-                href="/"
-                color="linkM"
-                className="font-Barlow font-semibold text-base leading-6 "
-              >
+              <Link href="/" color="linkM" className="font-semi-bold leading-6 ">
                 Art of optimising
               </Link>
 
-              <Link
-                href="/"
-                color="linkM"
-                className="font-Barlow font-semibold text-base leading-6 "
-              >
+              <Link href="/" color="linkM" className="font-semi-bold leading-6 ">
                 Three Steps
               </Link>
 
-              <Link
-                href="/"
-                color="linkM"
-                className="font-Barlow font-semibold text-base leading-6 "
-              >
+              <Link href="/" color="linkM" className="font-semi-bold leading-6 ">
                 Start optimising now
               </Link>
             </>
