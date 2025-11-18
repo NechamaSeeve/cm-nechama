@@ -1,13 +1,15 @@
 'use client';
 import React, { useState } from 'react';
-import Link from './Link';
-import Logo from './Logo';
+import Link from '../../components/Link';
+import Logo from '../../components/Logo';
 import { Menu, X } from 'lucide-react';
+import { HeaderData } from '../../types/layoutSections';
 
 type HeaderProps = {
   isAuthenticated?: boolean;
 };
-const Header = ({ isAuthenticated }: HeaderProps) => {
+const Header = ({ ...props }: HeaderProps & HeaderData) => {
+  const { isAuthenticated } = props;
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <header className="w-full flex flex-wrap justify-between items-center px-4 md:px-10 py-4 md:py-6 bg-tertiary backdrop-blur-[32px] text-white overflow-x-hidden">
@@ -16,22 +18,16 @@ const Header = ({ isAuthenticated }: HeaderProps) => {
 
         {isAuthenticated ? (
           <nav className="hidden sm:flex flex-wrap md:flex-nowrap items-center gap-3 md:gap-8 ">
-            <Link href="/" color="linkM" className="font-semi-bold leading-6 ">
-              Art of optimising
-            </Link>
-
-            <Link href="/" color="linkM" className="font-semi-bold leading-6 ">
-              Three Steps
-            </Link>
-
-            <Link href="/" color="linkM" className="font-semi-bold leading-6 ">
-              Start optimising now
-            </Link>
+            {props.navLinks.map((item, i) => (
+              <Link key={i} href={item.href} color="linkM" className="font-semi-bold leading-6">
+                {item.name}
+              </Link>
+            ))}
           </nav>
         ) : (
           <nav className="items-center hidden  sm:flex flex-wrap md:flex-nowrap  gap-3 md:gap-8 ">
             <Link href="/login" variant="contained" color="secondary">
-              Login
+              {props.button.name}
             </Link>
           </nav>
         )}
@@ -46,19 +42,11 @@ const Header = ({ isAuthenticated }: HeaderProps) => {
         )}
         {!!isAuthenticated && !!menuOpen && (
           <div className="sm:hidden mt-3 flex flex-col gap-4">
-            <>
-              <Link href="/" color="linkM" className="font-semi-bold leading-6 ">
-                Art of optimising
+            {props.navLinks.map((item, i) => (
+              <Link key={i} href={item.href} color="linkM" className="font-semi-bold leading-6">
+                {item.name}
               </Link>
-
-              <Link href="/" color="linkM" className="font-semi-bold leading-6 ">
-                Three Steps
-              </Link>
-
-              <Link href="/" color="linkM" className="font-semi-bold leading-6 ">
-                Start optimising now
-              </Link>
-            </>
+            ))}
           </div>
         )}
         {!isAuthenticated && (
@@ -69,7 +57,7 @@ const Header = ({ isAuthenticated }: HeaderProps) => {
               color="secondary"
               className="w-20 flex items-center justify-center"
             >
-              Login
+              {props.button.name}
             </Link>
           </div>
         )}

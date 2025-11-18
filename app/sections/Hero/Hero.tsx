@@ -1,30 +1,22 @@
 'use client';
 import Image from 'next/image';
-import Section from '../components/Section';
+import Section from '../../components/Section';
+import { HeroData } from '@/types/mainSections';
+import JoinWaitingListForm from '../../collection/JoinWaitingListForm';
+import ThankYouModal from '../../collection/ThankYouModal';
 
-import JoinWaitingListForm from './JoinWaitingListForm';
-import ThankYouModal from './ThankYouModal';
-
-const Hero = () => {
+const Hero = (props: HeroData) => {
   return (
     <Section>
       <div className="flex flex-col max-w-[1440px]  lg:pt-[30px] relative mx-auto lg:flex-row justify-between gap-6  bg-tertiary ">
         <div className="flex flex-1 flex-col w-full lg:max-w-[501px] gap-10 opacity-100 z-10  lg:w-auto ">
           <p className="text-heading text-left">
-            <span className="text-primary">The ugly truth: Your campaign data are a mess.</span> By
-            fixing it, you can improve your campaign performance with over 25%.
+            <span className="text-primary">{props.heading.primaryText}</span>{' '}
+            {props.heading.secondaryText}{' '}
           </p>
-          <p className="font-xl">
-            Optimising campaigns is hard, especially if you lack trustworthy data. Unfortunately
-            this is the case for more than 65% of the companies.
-            <br />
-            <br />
-            Boost your performance by fixing your data across all channels, brands and agencies.
-          </p>
+          <p className="font-xl whitespace-pre-line">{props.description}</p>
 
-          <div className="flex justify-center">
-            <JoinWaitingListForm />
-          </div>
+          <div className="flex justify-center">{props.form && <JoinWaitingListForm />}</div>
         </div>
 
         <div className="relative flex-1 flex justify-center items-center opacity-100 order-first lg:order-last ">
@@ -44,10 +36,10 @@ const Hero = () => {
           />
 
           <Image
-            src="/HeroImage.png"
-            alt="Hero Image"
-            width={740}
-            height={498}
+            src={props.image.src}
+            alt={props.image.alt}
+            width={props.image.width}
+            height={props.image.height}
             className="w-full max-w-[740px] h-auto relative z-10 "
             priority
           />
