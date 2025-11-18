@@ -1,4 +1,4 @@
-import { HeaderData } from '../types/layoutSections';
+import { HeaderData } from '@/sections/Header/Header';
 const headerData: HeaderData = {
   logoImage: {
     src: '/cm-logo.png',

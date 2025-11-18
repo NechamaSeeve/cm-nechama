@@ -2,7 +2,23 @@ import React from 'react';
 import StepCard from '../../components/StepCard';
 import Card from '../../components/Card';
 import Section from '../../components/Section';
-import { ThreeEasyStepsData } from '@/types/mainSections';
+export interface ThreeEasyStepsItem {
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  icon: React.ReactNode;
+  title: string;
+  subtitle: string;
+  description: string;
+}
+export interface ThreeEasyStepsData {
+  title: string;
+  titleHighlight: string;
+  steps: ThreeEasyStepsItem[];
+}
 
 const ThreeEasySteps = ({ ...props }: ThreeEasyStepsData) => {
   return (

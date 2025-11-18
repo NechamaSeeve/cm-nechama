@@ -10,8 +10,10 @@ import IconStart from 'icons/ICON_MOBILE_Smart_Start.svg';
 import Icon1 from 'icons/StepNumber1.svg';
 import Icon2 from 'icons/StepNumber2.svg';
 import Icon3 from 'icons/StepNumber3.svg';
-
-const HomePageData = {
+export interface HomePageProps {
+  homePageData: typeof homePageData;
+}
+const homePageData = {
   hero: {
     heading: {
       primaryText: 'The ugly truth: Your campaign data are a mess.',
@@ -179,5 +181,34 @@ const HomePageData = {
       height: 373.24,
     },
   },
+
+  joinWaitingListForm: {
+    title: {
+      first: 'Join',
+      second: 'waiting list for access',
+    },
+    placeholder: {
+      email: 'Enter email',
+    },
+    button: {
+      text: 'Join',
+    },
+    checkboxes: {
+      labels: {
+        firstLabel: 'I agree to the ',
+        secondLabel: ' Terms & Conditions ',
+        thirdLabel: ' and the ',
+        fourthLabel: ' Privacy Policy',
+        fifthLabel: 'I want to subscribe to the newsletter',
+      },
+    },
+  },
+  ThankYouModal: {
+    heading: {
+      text: 'Thank you',
+      textSecondary: 'for joining ',
+    },
+  },
 };
-export default HomePageData;
+
+export default homePageData;

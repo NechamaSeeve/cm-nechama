@@ -1,4 +1,3 @@
-import Footer from './Footer';
-import { FooterData } from '../../types/layoutSections';
+import Footer, { FooterData } from './Footer';
 
-export const mapFooter = (props: FooterData) => <Footer {...props} />;
+export const MappedFooter = (props: FooterData) => <Footer {...props} />;

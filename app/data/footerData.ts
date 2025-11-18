@@ -1,4 +1,4 @@
-const FooterData = {
+const footerData = {
   branding: {
     logoImage: {
       src: '/logo-white.png',
@@ -51,4 +51,4 @@ const FooterData = {
   },
 };
 
-export default FooterData;
+export default footerData;

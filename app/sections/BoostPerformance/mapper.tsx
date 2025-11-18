@@ -1,4 +1,5 @@
-import BoostPerformance from './BoostPerformance';
-import { BoostPerformanceData } from '../../types/mainSections';
+import BoostPerformance, { BoostPerformanceData } from './BoostPerformance';
 
-export const mapBoostPerformance = (props: BoostPerformanceData) => <BoostPerformance {...props} />;
+export const MappedBoostPerformance = (props: BoostPerformanceData) => (
+  <BoostPerformance {...props} />
+);

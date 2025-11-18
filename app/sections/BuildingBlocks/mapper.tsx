@@ -1,4 +1,3 @@
-import BuildingBlocks from './BuildingBlocks';
-import { BuildingBlocksData } from '../../types/mainSections';
+import BuildingBlocks, { BuildingBlocksData } from './BuildingBlocks';
 
-export const mapBuildingBlocks = (props: BuildingBlocksData) => <BuildingBlocks {...props} />;
+export const MappedBuildingBlocks = (props: BuildingBlocksData) => <BuildingBlocks {...props} />;

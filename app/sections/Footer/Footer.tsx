@@ -1,8 +1,32 @@
 import Link from '../../components/Link';
 import Logo from '../../components/Logo';
-import { FooterData } from '@/types/layoutSections';
+export interface FooterData {
+  branding: {
+    logoImage: {
+      src: string;
+      alt: string;
+      width: number;
+      height: number;
+    };
+    description: {
+      desktop: string;
+      mobile: string;
+    };
+  };
+  sections: {
+    label: string;
+    desktopLinks: { name: string; href: string }[];
+    mobileLinks: { name: string; href: string }[];
+    links: { name: string; href: string }[];
+  }[];
+  copyright: {
+    desktop: { text: string; highlighted: string };
+    mobile: { text: string; highlighted: string; end: string };
+  };
+}
 
-const Footer = ({ ...props }: FooterData) => {
+const Footer = (props: FooterData) => {
+  const { branding, sections, copyright } = props;
   return (
     <footer className="w-full bg-footer  flex flex-col px-5 pt-6 pb-10 md:pt-10 md:pb-7 md:pr-32 md:pl-10 md:gap-10 overflow-x-hidden -mt-px">
       <div className="w-full max-w-[1440px] mx-auto ">
@@ -17,25 +41,25 @@ const Footer = ({ ...props }: FooterData) => {
             />
 
             <p className="font-sm-med">
-              <span className="block md:hidden">{props.branding.description.mobile}</span>
+              <span className="block md:hidden">{branding.description.mobile}</span>
               <span className="hidden  md:inline whitespace-nowrap ">
-                {props.branding.description.desktop}
+                {branding.description.desktop}
               </span>
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-[60px] md:gap-20 items-start md:items-start">
             <div className="flex flex-col items-start  gap-8 md:w-auto  md:mx-0  md:mt-0 ">
-              <span className="font-xl-med">{props.sections[0].label}</span>
+              <span className="font-xl-med">{sections[0].label}</span>
 
               <div className="hidden md:flex flex-col items-start gap-4">
-                {props.sections[0].desktopLinks?.map((link) => (
+                {sections[0].desktopLinks?.map((link) => (
                   <Link key={link.name} href={link.href} className="font-semi-bold" color="linkM">
                     {link.name}
                   </Link>
                 ))}
               </div>
               <div className="flex flex-col items-start gap-4 md:hidden">
-                {props.sections[0].mobileLinks.map((link) => (
+                {sections[0].mobileLinks.map((link) => (
                   <Link key={link.name} href={link.href} className="font-semi-bold" color="linkM">
                     {link.name}
                   </Link>
@@ -44,9 +68,9 @@ const Footer = ({ ...props }: FooterData) => {
             </div>
 
             <div className="flex flex-col items-start gap-8  md:mt-0 ">
-              <span className="font-xl-med ">{props.sections[1].label}</span>
+              <span className="font-xl-med ">{sections[1].label}</span>
               <div className="flex flex-col items-start gap-4">
-                {props.sections[1].links?.map((link) => (
+                {sections[1].links?.map((link) => (
                   <Link key={link.name} href={link.href} className="font-semi-bold" color="linkM">
                     {link.name}
                   </Link>
@@ -57,20 +81,20 @@ const Footer = ({ ...props }: FooterData) => {
         </div>
         <div className=" flex  md:justify-start  mt-[60px] ">
           <p className="font-sm-med block md:hidden leading-[140%]">
-            {props.copyright.mobile.text}
+            {copyright.mobile.text}
             <br />
             <span className="font-semibold underline text-primary">
-              {props.copyright.mobile.highlighted}
+              {copyright.mobile.highlighted}
             </span>
             <br />
             <br />
-            {props.copyright.mobile.end}
+            {copyright.mobile.end}
           </p>
 
           <p className="font-sm-med hidden md:block">
-            {props.copyright.desktop.text}{' '}
+            {copyright.desktop.text}{' '}
             <span className="font-semibold underline text-primary">
-              {props.copyright.desktop.highlighted}
+              {copyright.desktop.highlighted}
             </span>
           </p>
         </div>

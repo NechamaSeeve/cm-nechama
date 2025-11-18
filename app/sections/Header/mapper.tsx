@@ -1,4 +1,3 @@
-import Header from './Header';
-import { HeaderData } from '../../types/layoutSections';
+import Header, { HeaderData } from './Header';
 
-export const mapHeader = (props: HeaderData) => <Header {...props} />;
+export const MappedHeader = (props: HeaderData) => <Header {...props} />;
