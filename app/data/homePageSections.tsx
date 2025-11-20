@@ -5,14 +5,9 @@ import { MappedThreeEasySteps } from '@/sections/ThreeEasySteps/mapper';
 import { MappedCallToAction } from '@/sections/CallToAction/mapper';
 import { HomePageProps } from './homePageData';
 
-
-
-export const Section = ({
-  section,
-}: {
-  section: { mapper: React.ComponentType<any>; data: any };
-}) => {
-  return <section.mapper {...section.data} />;
+export const Section = ({ section }: { section: { mapper: React.ElementType; data: object } }) => {
+  const Mapper = section.mapper;
+  return <Mapper {...section.data} />;
 };
 
 export const sections = (props: HomePageProps) => {
@@ -37,7 +32,3 @@ export const sections = (props: HomePageProps) => {
     },
   ];
 };
-
-
-
-
