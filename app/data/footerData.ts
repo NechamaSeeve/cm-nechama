@@ -11,7 +11,7 @@ const footerData = {
       mobile: 'The art of Campaign Optimisation',
     },
   },
-  sections: [
+  navLinks: [
     {
       label: 'Navigation',
       desktopLinks: [

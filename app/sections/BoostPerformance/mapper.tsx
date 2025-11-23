@@ -1,5 +1,5 @@
-import BoostPerformance, { BoostPerformanceData } from './BoostPerformance';
+import BoostPerformanceSection, { BoostPerformanceSectionProps } from '.';
 
-export const MappedBoostPerformance = (props: BoostPerformanceData) => (
-  <BoostPerformance {...props} />
+export const MappedBoostPerformance = (props: BoostPerformanceSectionProps) => (
+  <BoostPerformanceSection {...props} />
 );

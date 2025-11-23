@@ -1,9 +1,9 @@
 import React from 'react';
 import Card from './Card';
-import Image from 'next/image';
+import Image, { ImageProps } from 'next/image';
 
 type StepCardProps = {
-  image: { src: string; alt: string; width: number; height: number };
+  image: ImageProps;
   icon: React.ReactNode;
   title: string;
   subtitle: string;

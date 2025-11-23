@@ -1,3 +1,3 @@
-import Header, { HeaderData } from './Header';
+import Header, { HeaderSectionProps } from './Header';
 
-export const MappedHeader = (props: HeaderData) => <Header {...props} />;
+export const MappedHeader = (props: HeaderSectionProps) => <Header {...props} />;

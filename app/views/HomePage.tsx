@@ -5,7 +5,7 @@ const HomePage = ({ ...props }: HomePageProps) => {
   return (
     <main className="bg-tertiary  overflow-x-hidden">
       {sections(props).map((section, index) => (
-        <Section key={index} section={section} />
+        <Section key={`section-${index}`} section={section} />
       ))}
     </main>
   );

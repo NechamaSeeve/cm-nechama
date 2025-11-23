@@ -1,3 +1,5 @@
-import BuildingBlocks, { BuildingBlocksData } from './BuildingBlocks';
+import BuildingBlocks, { BuildingBlocksSectionProps } from '.';
 
-export const MappedBuildingBlocks = (props: BuildingBlocksData) => <BuildingBlocks {...props} />;
+export const MappedBuildingBlocks = (props: BuildingBlocksSectionProps) => (
+  <BuildingBlocks {...props} />
+);

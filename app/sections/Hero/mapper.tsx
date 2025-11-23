@@ -1,2 +1,2 @@
-import Hero, { HeroData } from './Hero';
-export const MappedHero = (props: HeroData) => <Hero {...props} />;
+import Hero, { HeroSectionProps } from '.';
+export const MappedHero = (props: HeroSectionProps) => <Hero {...props} />;

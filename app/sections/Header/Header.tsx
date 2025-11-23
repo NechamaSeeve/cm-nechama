@@ -7,13 +7,13 @@ export interface NavLinks {
   name: string;
   href: string;
 }
-export interface ButtonData {
+export interface ButtonProps {
   name: string;
   href: string;
   variant: 'contained' | 'outlined' | 'text' | 'link';
   color: 'primary' | 'secondary' | 'tertiary' | 'linkM';
 }
-export interface HeaderData {
+export interface HeaderSectionProps {
   logoImage: {
     src: string;
     alt: string;
@@ -21,14 +21,13 @@ export interface HeaderData {
     height: number;
   };
   navLinks: NavLinks[];
-  button: ButtonData;
+  button: ButtonProps;
 }
 
 type HeaderProps = {
   isAuthenticated?: boolean;
 };
-const Header = (props: HeaderProps & HeaderData) => {
-  const { isAuthenticated, navLinks, button } = props;
+const Header = ({ isAuthenticated, navLinks, button }: HeaderProps & HeaderSectionProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <header className="w-full flex flex-wrap justify-between items-center px-4 md:px-10 py-4 md:py-6 bg-tertiary backdrop-blur-[32px] text-white overflow-x-hidden">
@@ -37,8 +36,13 @@ const Header = (props: HeaderProps & HeaderData) => {
 
         {isAuthenticated ? (
           <nav className="hidden sm:flex flex-wrap md:flex-nowrap items-center gap-3 md:gap-8 ">
-            {navLinks.map((item, i) => (
-              <Link key={i} href={item.href} color="linkM" className="font-semi-bold leading-6">
+            {navLinks.map((item, index) => (
+              <Link
+                key={`navlink-${index}`}
+                href={item.href}
+                color="linkM"
+                className="font-semi-bold leading-6"
+              >
                 {item.name}
               </Link>
             ))}
@@ -61,15 +65,20 @@ const Header = (props: HeaderProps & HeaderData) => {
         )}
         {!!isAuthenticated && !!menuOpen && (
           <div className="sm:hidden mt-3 flex flex-col gap-4">
-            {navLinks.map((item, i) => (
-              <Link key={i} href={item.href} color="linkM" className="font-semi-bold leading-6">
+            {navLinks.map((item, index) => (
+              <Link
+                key={`navlink-${index}`}
+                href={item.href}
+                color="linkM"
+                className="font-semi-bold leading-6"
+              >
                 {item.name}
               </Link>
             ))}
           </div>
         )}
         {!isAuthenticated && (
-          <div className=" sm:hidden  flex flex-col gap-4  ">
+          <div className=" sm:hidden  flex flex-col gap-4 ">
             <Link
               href="/login"
               variant="contained"

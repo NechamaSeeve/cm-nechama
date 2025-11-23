@@ -1,29 +1,23 @@
 'use client';
-import Image from 'next/image';
+import Image, { ImageProps } from 'next/image';
 import Section from '../../components/Section';
 import JoinWaitingListForm from '../../collection/forms/JoinWaitingListForm';
 import ThankYouModal, { ThankYouModalProps } from '../../collection/models/ThankYouModal';
 import { JoinWaitingListFormProps } from '@/collection/forms/JoinWaitingListForm';
 
-export interface HeroData {
+export interface HeroSectionProps {
   heading: {
     primaryText: string;
     secondaryText: string;
   };
   description: string;
-  form?: boolean;
-  image: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
+  isFormShown?: boolean;
+  image: ImageProps;
   joinForm: JoinWaitingListFormProps;
   model: ThankYouModalProps;
 }
 
-const Hero = (props: HeroData) => {
-  const { heading, description, form, image, joinForm, model } = props;
+const Hero = ({ heading, description, isFormShown, image, joinForm, model }: HeroSectionProps) => {
   return (
     <Section>
       <div className="flex flex-col max-w-[1440px]  lg:pt-[30px] relative mx-auto lg:flex-row justify-between gap-6  bg-tertiary ">
@@ -34,7 +28,7 @@ const Hero = (props: HeroData) => {
           <p className="font-xl whitespace-pre-line">{description}</p>
 
           <div className="flex justify-center">
-            {form ? <JoinWaitingListForm {...joinForm} /> : <ThankYouModal {...model} />}
+            {isFormShown ? <JoinWaitingListForm {...joinForm} /> : <ThankYouModal {...model} />}
           </div>
         </div>
 

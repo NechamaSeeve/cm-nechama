@@ -27,7 +27,7 @@ const homePageData = {
       width: 740,
       height: 498,
     },
-    form: true,
+    isFormShown: true,
   },
   boostPerformance: {
     title: {
@@ -56,17 +56,16 @@ const homePageData = {
       },
 
       {
-        icon: <IconFlight />,
-        title: 'Smart Flight',
-        description:
-          'Compare campaign tactics across all channels in real-time and proceed with your best-performing strategies.',
-      },
-
-      {
         icon: <IconLearning />,
         title: 'Smart Learning',
         description:
           'Gain advanced insights by combining campaign attribution, marketing mix modeling and learnings from validated experiments.',
+      },
+      {
+        icon: <IconFlight />,
+        title: 'Smart Flight',
+        description:
+          'Compare campaign tactics across all channels in real-time and proceed with your best-performing strategies.',
       },
     ],
   },
@@ -173,7 +172,7 @@ const homePageData = {
       second: 'optimizing ',
       third: 'now',
     },
-    form: true,
+    isFormShown: true,
     image: {
       src: '/data.png',
       alt: 'Data Background',

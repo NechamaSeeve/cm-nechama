@@ -1,5 +1,5 @@
-import { HeaderData } from '@/sections/Header/Header';
-const headerData: HeaderData = {
+import { HeaderSectionProps } from '@/sections/Header/Header';
+const headerData: HeaderSectionProps = {
   logoImage: {
     src: '/cm-logo.png',
     alt: 'CampaignMeister Logo',

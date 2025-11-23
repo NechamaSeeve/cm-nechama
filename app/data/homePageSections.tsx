@@ -10,8 +10,8 @@ export const Section = ({ section }: { section: { mapper: React.ElementType; dat
   return <Mapper {...section.data} />;
 };
 
-export const sections = (props: HomePageProps) => {
-  const {
+export const sections = ({
+  homePageData: {
     hero,
     boostPerformance,
     buildingBlocks,
@@ -19,8 +19,8 @@ export const sections = (props: HomePageProps) => {
     callToAction,
     joinWaitingListForm,
     ThankYouModal,
-  } = props.homePageData;
-
+  },
+}: HomePageProps) => {
   return [
     { mapper: MappedHero, data: { ...hero, joinForm: joinWaitingListForm, model: ThankYouModal } },
     { mapper: MappedBoostPerformance, data: boostPerformance },

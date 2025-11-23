@@ -5,7 +5,7 @@ export interface BuildingBlockCard {
   title: string;
   description: string;
 }
-export interface BuildingBlocksData {
+export interface BuildingBlocksProps {
   titleDesktop: {
     first: string;
     middle: string;
@@ -20,9 +20,7 @@ export interface BuildingBlocksData {
   cards: BuildingBlockCard[];
 }
 
-const BuildingBlocks = (props: BuildingBlocksData) => {
-  const { titleDesktop, titleMobile, cards } = props;
-
+const BuildingBlocks = ({ titleDesktop, titleMobile, cards }: BuildingBlocksProps) => {
   return (
     <Section>
       <Card variant="heading">
@@ -42,7 +40,7 @@ const BuildingBlocks = (props: BuildingBlocksData) => {
         className="grid grid-cols-1 md:grid-cols-2 h-auto gap-x-30 gap-y-20 md:px-[60px] md:py-20"
       >
         {cards.map((item, i) => (
-          <div key={i} className="flex flex-row items-start gap-5">
+          <div key={`item-${i}`} className="flex flex-row items-start gap-5">
             <div className="shrink-0">{item.icon}</div>
 
             <div className="flex flex-col gap-6">

@@ -1,3 +1,3 @@
-import CallToAction, { callToActionData } from './CallToAction';
+import CallToAction, { CallToActionSectionProps } from '.';
 
-export const MappedCallToAction = (props: callToActionData) => <CallToAction {...props} />;
+export const MappedCallToAction = (props: CallToActionSectionProps) => <CallToAction {...props} />;

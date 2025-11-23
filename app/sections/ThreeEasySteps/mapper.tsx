@@ -1,3 +1,5 @@
-import ThreeEasySteps, { ThreeEasyStepsData } from './ThreeEasySteps';
+import ThreeEasySteps, { ThreeEasyStepsSectionProps } from '.';
 
-export const MappedThreeEasySteps = (props: ThreeEasyStepsData) => <ThreeEasySteps {...props} />;
+export const MappedThreeEasySteps = (props: ThreeEasyStepsSectionProps) => (
+  <ThreeEasySteps {...props} />
+);
