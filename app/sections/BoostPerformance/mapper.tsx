@@ -1,4 +1,5 @@
 import BoostPerformanceSection from '.';
+import { BoostPerformanceSectionProps } from './index';
 
 export interface SbBoostPerformanceSectionProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

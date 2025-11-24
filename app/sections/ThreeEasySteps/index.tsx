@@ -16,7 +16,7 @@ export interface ThreeEasyStepsSectionProps {
   steps: ThreeEasyStepsItemProps[];
 }
 
-const ThreeEasySteps = ({ title, steps, titleHighlight }: ThreeEasyStepsSectionProps) => {
+const ThreeEasyStepsSection = ({ title, steps, titleHighlight }: ThreeEasyStepsSectionProps) => {
   return (
     <Section>
       <Card variant="heading">
@@ -34,4 +34,4 @@ const ThreeEasySteps = ({ title, steps, titleHighlight }: ThreeEasyStepsSectionP
   );
 };
 
-export default ThreeEasySteps;
+export default ThreeEasyStepsSection;

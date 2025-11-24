@@ -4,7 +4,7 @@ import Section from '../../components/Section';
 import { JoinWaitingListFormProps } from '@/collection/forms/JoinWaitingListForm';
 import ThankYouModal, { ThankYouModalProps } from '@/collection/models/ThankYouModal';
 
-export interface callToActionData {
+export interface CallToActionSectionProps {
   title: {
     first: string;
     second: string;
@@ -17,7 +17,13 @@ export interface callToActionData {
   model: ThankYouModalProps;
 }
 
-const CallToAction = ({ title, isFormShown, joinForm, image, model }: callToActionData) => {
+const CallToActionSection = ({
+  title,
+  isFormShown,
+  joinForm,
+  image,
+  model,
+}: CallToActionSectionProps) => {
   return (
     <Section>
       <div className="w-full relative flex flex-col justify-center items-center gap-10 opacity-100  pb-20 ">
@@ -39,4 +45,4 @@ const CallToAction = ({ title, isFormShown, joinForm, image, model }: callToActi
   );
 };
 
-export default CallToAction;
+export default CallToActionSection;

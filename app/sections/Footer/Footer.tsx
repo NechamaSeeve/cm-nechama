@@ -66,7 +66,7 @@ const NavSection = ({ label, desktopLinks, mobileLinks, links }: NavSectionProps
   );
 };
 
-const Footer = ({ branding, navLinks, copyright }: FooterSectionProps) => {
+const FooterSection = ({ branding, navLinks, copyright }: FooterSectionProps) => {
   return (
     <footer className="w-full bg-footer flex flex-col px-5 pt-6 pb-10 md:pt-10 md:pb-7 md:pr-32 md:pl-10 md:gap-10 overflow-x-hidden -mt-px">
       <div className="w-full max-w-[1440px] mx-auto">
@@ -119,4 +119,4 @@ const Footer = ({ branding, navLinks, copyright }: FooterSectionProps) => {
   );
 };
 
-export default Footer;
+export default FooterSection;
