@@ -1,5 +1,19 @@
-import ThreeEasySteps, { ThreeEasyStepsSectionProps } from '.';
+export interface SbThreeEasyStepsSectionProps {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  blok: any;
+  component: 'three_easy_steps_section';
+  isMapper?: boolean;
+}
 
-export const MappedThreeEasySteps = (props: ThreeEasyStepsSectionProps) => (
-  <ThreeEasySteps {...props} />
-);
+const SbThreeEasyStepsSection = ({ blok, isMapper }: SbThreeEasyStepsSectionProps) => {
+  const { ...props } = blok;
+
+  const mappedProps: ThreeEasyStepsSectionProps = {
+    ...props,
+  };
+  if (isMapper) return mappedProps;
+
+  return <ThreeEasyStepsSection {...mappedProps} />;
+};
+
+export default SbThreeEasyStepsSection;

@@ -1,5 +1,19 @@
-import BuildingBlocks, { BuildingBlocksSectionProps } from '.';
+export interface SbBuildingBlocksSectionProps {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  blok: any;
+  component: 'building_blocks_section';
+  isMapper?: boolean;
+}
 
-export const MappedBuildingBlocks = (props: BuildingBlocksSectionProps) => (
-  <BuildingBlocks {...props} />
-);
+const SbBuildingBlocksSection = ({ blok, isMapper }: SbBuildingBlocksSectionProps) => {
+  const { ...props } = blok;
+
+  const mappedProps: BuildingBlocksSectionProps = {
+    ...props,
+  };
+  if (isMapper) return mappedProps;
+
+  return <BuildingBlocksSection {...mappedProps} />;
+};
+
+export default SbBuildingBlocksSection;
