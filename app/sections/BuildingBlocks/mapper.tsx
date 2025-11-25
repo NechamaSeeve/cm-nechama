@@ -1,3 +1,5 @@
+import BuildingBlocksSection from '.';
+import { BuildingBlocksSectionProps } from './index';
 export interface SbBuildingBlocksSectionProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   blok: any;

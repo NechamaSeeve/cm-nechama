@@ -1,3 +1,5 @@
+import FooterSection from './Footer';
+import { FooterSectionProps } from './Footer';
 export interface SbFooterSectionProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   blok: any;

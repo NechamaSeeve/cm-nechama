@@ -1,13 +1,18 @@
-import { MappedHero } from '@/sections/Hero/mapper';
-import { MappedBoostPerformance } from '@/sections/BoostPerformance/mapper';
-import { MappedBuildingBlocks } from '@/sections/BuildingBlocks/mapper';
-import { MappedThreeEasySteps } from '@/sections/ThreeEasySteps/mapper';
-import { MappedCallToAction } from '@/sections/CallToAction/mapper';
+import SbHeroSection from '@/sections/Hero/mapper';
+import SbBoostPerformanceSection from '@/sections/BoostPerformance/mapper';
+import SbBuildingBlocksSection from '@/sections/BuildingBlocks/mapper';
+import SbThreeEasyStepsSection from '@/sections/ThreeEasySteps/mapper';
+import SbCallToActionSection from '@/sections/CallToAction/mapper';
 import { HomePageProps } from './homePageData';
 
-export const Section = ({ section }: { section: { mapper: React.ElementType; data: object } }) => {
+export const Section = ({
+  section,
+}: {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  section: { mapper: any; blok: object; isMapper?: boolean };
+}) => {
   const Mapper = section.mapper;
-  return <Mapper {...section.data} />;
+  return <Mapper blok={{ ...section.blok }} isMapper={section.isMapper} />;
 };
 
 export const sections = ({
@@ -18,17 +23,20 @@ export const sections = ({
     threeEasySteps,
     callToAction,
     joinWaitingListForm,
-    ThankYouModal,
+    thankYouModal,
   },
 }: HomePageProps) => {
   return [
-    { mapper: MappedHero, data: { ...hero, joinForm: joinWaitingListForm, model: ThankYouModal } },
-    { mapper: MappedBoostPerformance, data: boostPerformance },
-    { mapper: MappedBuildingBlocks, data: buildingBlocks },
-    { mapper: MappedThreeEasySteps, data: threeEasySteps },
     {
-      mapper: MappedCallToAction,
-      data: { ...callToAction, joinForm: joinWaitingListForm, model: ThankYouModal },
+      mapper: SbHeroSection,
+      blok: { ...hero, joinWaitingListForm, thankYouModal },
+    },
+    { mapper: SbBoostPerformanceSection, blok: boostPerformance },
+    { mapper: SbBuildingBlocksSection, blok: buildingBlocks },
+    { mapper: SbThreeEasyStepsSection, blok: threeEasySteps },
+    {
+      mapper: SbCallToActionSection,
+      blok: { ...callToAction, joinWaitingListForm, thankYouModal },
     },
   ];
 };

@@ -1,3 +1,5 @@
+import CallToActionSection from '.';
+import { CallToActionSectionProps } from './index';
 export interface SbCallToActionSectionProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   blok: any;

@@ -27,7 +27,7 @@ export interface HeaderSectionProps {
 type HeaderProps = {
   isAuthenticated?: boolean;
 };
-const Header = ({ isAuthenticated, navLinks, button }: HeaderProps & HeaderSectionProps) => {
+const HeaderSection = ({ isAuthenticated, navLinks, button }: HeaderProps & HeaderSectionProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <header className="w-full flex flex-wrap justify-between items-center px-4 md:px-10 py-4 md:py-6 bg-tertiary backdrop-blur-[32px] text-white overflow-x-hidden">
@@ -94,4 +94,4 @@ const Header = ({ isAuthenticated, navLinks, button }: HeaderProps & HeaderSecti
     </header>
   );
 };
-export default Header;
+export default HeaderSection;

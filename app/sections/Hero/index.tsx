@@ -13,11 +13,18 @@ export interface HeroSectionProps {
   description: string;
   isFormShown?: boolean;
   image: ImageProps;
-  joinForm: JoinWaitingListFormProps;
-  model: ThankYouModalProps;
+  joinWaitingListForm: JoinWaitingListFormProps;
+  thankYouModal: ThankYouModalProps;
 }
 
-const Hero = ({ heading, description, isFormShown, image, joinForm, model }: HeroSectionProps) => {
+const HeroSection = ({
+  heading,
+  description,
+  isFormShown,
+  image,
+  joinWaitingListForm,
+  thankYouModal,
+}: HeroSectionProps) => {
   return (
     <Section>
       <div className="flex flex-col max-w-[1440px]  lg:pt-[30px] relative mx-auto lg:flex-row justify-between gap-6  bg-tertiary ">
@@ -28,7 +35,11 @@ const Hero = ({ heading, description, isFormShown, image, joinForm, model }: Her
           <p className="font-xl whitespace-pre-line">{description}</p>
 
           <div className="flex justify-center">
-            {isFormShown ? <JoinWaitingListForm {...joinForm} /> : <ThankYouModal {...model} />}
+            {isFormShown ? (
+              <JoinWaitingListForm {...joinWaitingListForm} />
+            ) : (
+              <ThankYouModal {...thankYouModal} />
+            )}
           </div>
         </div>
 
@@ -62,4 +73,4 @@ const Hero = ({ heading, description, isFormShown, image, joinForm, model }: Her
   );
 };
 
-export default Hero;
+export default HeroSection;

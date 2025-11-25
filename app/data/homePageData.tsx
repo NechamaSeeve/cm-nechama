@@ -10,8 +10,52 @@ import IconStart from 'icons/ICON_MOBILE_Smart_Start.svg';
 import Icon1 from 'icons/StepNumber1.svg';
 import Icon2 from 'icons/StepNumber2.svg';
 import Icon3 from 'icons/StepNumber3.svg';
+import { HeroSectionProps } from '@/sections/Hero';
+import { BoostPerformanceSectionProps } from '@/sections/BoostPerformance';
+import { BuildingBlocksSectionProps } from '@/sections/BuildingBlocks';
+import { ThreeEasyStepsSectionProps } from '@/sections/ThreeEasySteps';
+import { CallToActionSectionProps } from '@/sections/CallToAction';
+import { JoinWaitingListFormProps } from '@/collection/forms/JoinWaitingListForm';
+import { ThankYouModalProps } from '@/collection/models/ThankYouModal';
+
+const joinWaitingListForm: JoinWaitingListFormProps = {
+  title: {
+    first: 'Join',
+    second: 'waiting list for access',
+  },
+  placeholder: {
+    email: 'Enter email',
+  },
+  button: {
+    text: 'Join',
+  },
+  checkboxes: {
+    labels: {
+      firstLabel: 'I agree to the ',
+      secondLabel: ' Terms & Conditions ',
+      thirdLabel: ' and the ',
+      fourthLabel: ' Privacy Policy',
+      fifthLabel: 'I want to subscribe to the newsletter',
+    },
+  },
+};
+
+const thankYouModal: ThankYouModalProps = {
+  heading: {
+    text: 'Thank you',
+    textSecondary: 'for joining ',
+  },
+};
 export interface HomePageProps {
-  homePageData: typeof homePageData;
+  homePageData: {
+    hero: HeroSectionProps;
+    boostPerformance: BoostPerformanceSectionProps;
+    buildingBlocks: BuildingBlocksSectionProps;
+    threeEasySteps: ThreeEasyStepsSectionProps;
+    callToAction: CallToActionSectionProps;
+    joinWaitingListForm: JoinWaitingListFormProps;
+    thankYouModal: ThankYouModalProps;
+  };
 }
 const homePageData = {
   hero: {
@@ -28,6 +72,8 @@ const homePageData = {
       height: 498,
     },
     isFormShown: true,
+    joinWaitingListForm,
+    thankYouModal,
   },
   boostPerformance: {
     title: {
@@ -179,35 +225,12 @@ const homePageData = {
       width: 88.47,
       height: 373.24,
     },
+    joinWaitingListForm: joinWaitingListForm,
+    thankYouModal: thankYouModal,
   },
 
-  joinWaitingListForm: {
-    title: {
-      first: 'Join',
-      second: 'waiting list for access',
-    },
-    placeholder: {
-      email: 'Enter email',
-    },
-    button: {
-      text: 'Join',
-    },
-    checkboxes: {
-      labels: {
-        firstLabel: 'I agree to the ',
-        secondLabel: ' Terms & Conditions ',
-        thirdLabel: ' and the ',
-        fourthLabel: ' Privacy Policy',
-        fifthLabel: 'I want to subscribe to the newsletter',
-      },
-    },
-  },
-  ThankYouModal: {
-    heading: {
-      text: 'Thank you',
-      textSecondary: 'for joining ',
-    },
-  },
+  joinWaitingListForm: joinWaitingListForm,
+  thankYouModal: thankYouModal,
 };
 
 export default homePageData;

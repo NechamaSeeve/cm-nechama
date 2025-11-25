@@ -1,11 +1,12 @@
 import Section from '../../components/Section';
 import Card from '../../components/Card';
+
 export interface BuildingBlockCard {
   icon: React.ReactNode;
   title: string;
   description: string;
 }
-export interface BuildingBlocksProps {
+export interface BuildingBlocksSectionProps {
   titleDesktop: {
     first: string;
     middle: string;
@@ -20,7 +21,11 @@ export interface BuildingBlocksProps {
   cards: BuildingBlockCard[];
 }
 
-const BuildingBlocks = ({ titleDesktop, titleMobile, cards }: BuildingBlocksProps) => {
+const BuildingBlocksSection = ({
+  titleDesktop,
+  titleMobile,
+  cards,
+}: BuildingBlocksSectionProps) => {
   return (
     <Section>
       <Card variant="heading">
@@ -54,4 +59,4 @@ const BuildingBlocks = ({ titleDesktop, titleMobile, cards }: BuildingBlocksProp
     </Section>
   );
 };
-export default BuildingBlocks;
+export default BuildingBlocksSection;

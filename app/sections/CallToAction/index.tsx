@@ -13,16 +13,16 @@ export interface CallToActionSectionProps {
   isFormShown?: boolean;
 
   image: ImageProps;
-  joinForm: JoinWaitingListFormProps;
-  model: ThankYouModalProps;
+  joinWaitingListForm: JoinWaitingListFormProps;
+  thankYouModal: ThankYouModalProps;
 }
 
 const CallToActionSection = ({
   title,
   isFormShown,
-  joinForm,
+  joinWaitingListForm,
   image,
-  model,
+  thankYouModal,
 }: CallToActionSectionProps) => {
   return (
     <Section>
@@ -39,7 +39,11 @@ const CallToActionSection = ({
           {title.first} <span className="text-white">{title.second}</span> {title.third}
         </h1>
 
-        {isFormShown ? <JoinWaitingListForm {...joinForm} /> : <ThankYouModal {...model} />}
+        {isFormShown ? (
+          <JoinWaitingListForm {...joinWaitingListForm} />
+        ) : (
+          <ThankYouModal {...thankYouModal} />
+        )}
       </div>
     </Section>
   );

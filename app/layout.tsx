@@ -5,8 +5,8 @@ import { Barlow } from 'next/font/google';
 import { twMerge } from 'tailwind-merge';
 import headerData from './data/headerData';
 import footerData from './data/footerData';
-import { MappedFooter } from './sections/Footer/mapper';
-import { MappedHeader } from './sections/Header/mapper';
+import SbFooterSection from './sections/Footer/mapper';
+import SbHeaderSection from './sections/Header/mapper';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -44,9 +44,21 @@ export default function RootLayout({
           'antialiased overflow-x-hidden'
         )}
       >
-        {MappedHeader(headerData)}
+        {
+          SbHeaderSection({
+            blok: headerData,
+            component: 'header_section',
+            isMapper: false,
+          }) as React.ReactNode
+        }
         {children}
-        {MappedFooter(footerData)}
+        {
+          SbFooterSection({
+            blok: footerData,
+            component: 'footer_section',
+            isMapper: false,
+          }) as React.ReactNode
+        }
       </body>
     </html>
   );

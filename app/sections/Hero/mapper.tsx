@@ -1,5 +1,5 @@
 import { HeroSectionProps } from '.';
-
+import HeroSection from '.';
 export interface SbHeroSectionProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   blok: any;

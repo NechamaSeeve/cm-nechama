@@ -1,3 +1,5 @@
+import HeaderSection from './Header';
+import { HeaderSectionProps } from './Header';
 export interface SbHeaderSectionProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   blok: any;
