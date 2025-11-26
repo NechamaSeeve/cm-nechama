@@ -18,10 +18,10 @@ export const Section = ({
 export const sections = ({
   homePageData: {
     hero,
-    boostPerformance,
-    buildingBlocks,
-    threeEasySteps,
-    callToAction,
+    // boostPerformance,
+    // buildingBlocks,
+    // threeEasySteps,
+    // callToAction,
     joinWaitingListForm,
     thankYouModal,
   },
@@ -31,12 +31,12 @@ export const sections = ({
       mapper: SbHeroSection,
       blok: { ...hero, joinWaitingListForm, thankYouModal },
     },
-    { mapper: SbBoostPerformanceSection, blok: boostPerformance },
-    { mapper: SbBuildingBlocksSection, blok: buildingBlocks },
-    { mapper: SbThreeEasyStepsSection, blok: threeEasySteps },
-    {
-      mapper: SbCallToActionSection,
-      blok: { ...callToAction, joinWaitingListForm, thankYouModal },
-    },
+    // { mapper: SbBoostPerformanceSection, blok: boostPerformance },
+    // { mapper: SbBuildingBlocksSection, blok: buildingBlocks },
+    // { mapper: SbThreeEasyStepsSection, blok: threeEasySteps },
+    // {
+    //   mapper: SbCallToActionSection,
+    //   blok: { ...callToAction, joinWaitingListForm, thankYouModal },
+    // },
   ];
 };

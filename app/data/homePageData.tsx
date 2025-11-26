@@ -53,8 +53,8 @@ export interface HomePageProps {
     buildingBlocks: BuildingBlocksSectionProps;
     threeEasySteps: ThreeEasyStepsSectionProps;
     callToAction: CallToActionSectionProps;
-    joinWaitingListForm: JoinWaitingListFormProps;
-    thankYouModal: ThankYouModalProps;
+    joinWaitingListForm?: JoinWaitingListFormProps;
+    thankYouModal?: ThankYouModalProps;
   };
 }
 const homePageData = {

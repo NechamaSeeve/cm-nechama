@@ -3,6 +3,7 @@ import StepCard from '../../components/StepCard';
 import Card from '../../components/Card';
 import { ImageProps } from 'next/image';
 import Section from '../../components/Section';
+
 export interface ThreeEasyStepsItemProps {
   image: ImageProps;
   icon: React.ReactNode;
