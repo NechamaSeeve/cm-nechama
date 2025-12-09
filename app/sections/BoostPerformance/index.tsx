@@ -2,9 +2,10 @@ import React from 'react';
 import Image, { ImageProps } from 'next/image';
 import Card from '@/components/Card';
 import Section from '@/components/Section';
+import BoostPerformanceCardItem from './BoostPerformanceComponents/CardItem';
 
 export interface BoostPerformanceCard {
-  icon: React.ReactNode;
+  image?: ImageProps;
   title: string;
   description: string;
   isIconShown?: boolean;
@@ -22,18 +23,6 @@ export interface BoostPerformanceSectionProps {
   cards: BoostPerformanceCard[];
   image: ImageProps;
 }
-const BoostPerformanceCardItem = ({
-  icon,
-  title,
-  description,
-  isIconShown,
-}: BoostPerformanceCard) => (
-  <div className="flex flex-col gap-5 flex-1">
-    {isIconShown && icon}
-    <h2 className="text-title">{title}</h2>
-    <p className="text-description">{description}</p>
-  </div>
-);
 
 const BoostPerformanceSection = ({
   cards,
@@ -42,6 +31,7 @@ const BoostPerformanceSection = ({
   image,
 }: BoostPerformanceSectionProps) => {
   const [topCard, ...bottomCards] = cards;
+
   const leftBottomCard = bottomCards[0];
   const rightBottomCard = bottomCards[1];
 

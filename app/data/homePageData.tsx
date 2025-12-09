@@ -30,13 +30,13 @@ const joinWaitingListForm: JoinWaitingListFormProps = {
     text: 'Join',
   },
   checkboxes: {
-    labels: {
-      firstLabel: 'I agree to the ',
-      secondLabel: ' Terms & Conditions ',
-      thirdLabel: ' and the ',
-      fourthLabel: ' Privacy Policy',
-      fifthLabel: 'I want to subscribe to the newsletter',
-    },
+    items: [
+      { label: 'I agree to the ' },
+      { label: ' Terms & Conditions ' },
+      { label: ' and the ' },
+      { label: ' Privacy Policy' },
+      { label: 'I want to subscribe to the newsletter' },
+    ],
   },
 };
 
@@ -142,13 +142,13 @@ const homePageData = {
       },
       {
         icon: <IntegratedLearning />,
-        title: 'Integrated Learnings',
+        title: 'Smart Insights ',
         description:
           'We create smart insights by combining campaign attribution, marketing mix modeling and validated experiments to improve your campaign optimisation with over 25%.',
       },
       {
         icon: <SmartData />,
-        title: 'Smart Data Management',
+        title: 'Campaign Governance',
         description:
           'Ensure proper naming conventions across all campaigns, maintain clear definitions of dimensions and metrics and keep track of all changes: what, when and by whom.',
       },

@@ -4,7 +4,7 @@ import Image, { ImageProps } from 'next/image';
 
 type StepCardProps = {
   image: ImageProps;
-  icon: React.ReactNode;
+  icon: ImageProps;
   title: string;
   subtitle: string;
   description: string;
@@ -22,7 +22,7 @@ const StepCard = ({ image, icon, title, subtitle, description }: StepCardProps) 
       </div>
 
       <div className="flex flex-col gap-5 w-full ">
-        {icon}
+        <Image src={icon.src} alt={icon.alt} width={icon.width} height={icon.height} />
         <h2 className="text-title">{title}</h2>
         <p className="font-semi-bold">{subtitle}</p>
         <p className="text-description">{description}</p>

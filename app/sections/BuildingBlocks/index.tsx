@@ -1,8 +1,9 @@
 import Section from '../../components/Section';
 import Card from '../../components/Card';
+import Image, { ImageProps } from 'next/image';
 
 export interface BuildingBlockCard {
-  icon: React.ReactNode;
+  icon: ImageProps;
   title: string;
   description: string;
 }
@@ -46,7 +47,14 @@ const BuildingBlocksSection = ({
       >
         {cards.map((item, i) => (
           <div key={`item-${i}`} className="flex flex-row items-start gap-5">
-            <div className="shrink-0">{item.icon}</div>
+            <div className="shrink-0">
+              <Image
+                src={item.icon.src}
+                alt={item.icon.alt}
+                width={item.icon.width}
+                height={item.icon.height}
+              />
+            </div>
 
             <div className="flex flex-col gap-6">
               <h2 className="font-semi-bold text-primary">{item.title}</h2>

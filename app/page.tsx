@@ -1,8 +1,5 @@
-import HomePage from './views/HomePage';
-import HomePageData from './data/homePageData';
+import DynamicPage from './[...slug]/page';
 
-const Page = () => {
-  return <HomePage homePageData={HomePageData} />;
-};
-
-export default Page;
+export default function Page() {
+  return <DynamicPage params={{ slug: ['home'] }} />;
+}

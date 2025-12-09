@@ -27,7 +27,7 @@ const HeroSection = ({
 }: HeroSectionProps) => {
   return (
     <Section>
-      <div className="flex flex-col max-w-[1440px]  lg:pt-[30px] relative mx-auto lg:flex-row justify-between gap-6  bg-tertiary overflow-hidden">
+      <div className="flex flex-col max-w-[1440px]  lg:pt-[30px] relative mx-auto lg:flex-row justify-between gap-6  bg-tertiary ">
         <div className="flex flex-1 flex-col w-full lg:max-w-[501px] gap-10 opacity-100 z-10  lg:w-auto ">
           <p className="text-heading text-left">
             <span className="text-primary">{heading.primaryText}</span> {heading.secondaryText}{' '}

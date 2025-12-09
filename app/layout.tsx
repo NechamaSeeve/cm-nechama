@@ -5,8 +5,8 @@ import { Barlow } from 'next/font/google';
 import { twMerge } from 'tailwind-merge';
 import headerData from './data/headerData';
 import footerData from './data/footerData';
-import SbFooterSection from './sections/Footer/mapper';
 import SbHeaderSection from './sections/Header/mapper';
+import SbFooterSection from '@/sections/Footer/mapper';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -52,13 +52,7 @@ export default function RootLayout({
           }) as React.ReactNode
         }
         {children}
-        {
-          SbFooterSection({
-            blok: footerData,
-            component: 'footer_section',
-            isMapper: false,
-          }) as React.ReactNode
-        }
+        <SbFooterSection blok={footerData} component="footer_section" />
       </body>
     </html>
   );

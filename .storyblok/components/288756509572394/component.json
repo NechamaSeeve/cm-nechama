@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Hero",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-11-26T18:37:50.162Z",
+    "updated_at": "2025-11-26T18:40:09.904Z",
+    "id": 116705976989671,
+    "schema": {
+      "heading_primaryText": { "type": "text", "pos": 0, "id": "jVm06qn6QWK-2UbFQtOsLA" },
+      "heading_secondaryText": { "type": "text", "pos": 1, "id": "rTY6F5H9QaWRAYcnezkxAA" },
+      "description": { "type": "text", "pos": 2, "id": "nvck0kisSFaUZty7kJqsUQ" },
+      "image": { "type": "asset", "pos": 3, "id": "kMbIvjqzRxy5vj9JjCWlTA" },
+      "isFormShown": { "type": "boolean", "pos": 4, "id": "osdFZ0feQV6cLn-xELT7Vw" },
+      "joinWaitingListForm": { "type": "bloks", "pos": 5, "id": "cYpGRLgbTs6Dez2PwG_ZxQ" },
+      "thankYouModal": { "type": "bloks", "pos": 6, "id": "SnIB-odvTlygGaJHrktL6Q" }
+    },
+    "is_root": false,
+    "is_nestable": true
+  }
+]

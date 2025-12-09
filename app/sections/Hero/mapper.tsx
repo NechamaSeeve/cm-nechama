@@ -1,14 +1,17 @@
 import { HeroSectionProps } from '.';
 import HeroSection from '.';
+import type { Hero } from '../../../.storyblok/types/288756509572394/storyblok-components';
 
 export interface SbHeroSectionProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  blok: any;
+  blok: Hero;
   component: 'hero_section';
   isMapper?: boolean;
 }
 
 const SbHeroSection = ({ blok, isMapper }: SbHeroSectionProps) => {
+  const formBlok = blok.joinWaitingListForm?.[0];
+  console.log('joinWaitingListForm blok:', blok.joinWaitingListForm);
+
   const mappedProps: HeroSectionProps = {
     heading: {
       primaryText: blok.heading_primaryText || '',
@@ -22,34 +25,37 @@ const SbHeroSection = ({ blok, isMapper }: SbHeroSectionProps) => {
       height: 498,
     },
     isFormShown: blok.isFormShown ?? true,
+
     joinWaitingListForm: {
       title: {
-        first: 'Join',
-        second: 'waiting list for access',
+        first: String(formBlok?.title_first) || '',
+        second: formBlok?.title_second || '',
       },
       placeholder: {
-        email: 'Enter email',
+        email: formBlok?.placeholder || '',
       },
       button: {
-        text: 'Join',
+        text: formBlok?.button_text || '',
       },
+
       checkboxes: {
         labels: {
-          firstLabel: 'I agree to the ',
-          secondLabel: ' Terms & Conditions ',
-          thirdLabel: ' and the ',
-          fourthLabel: ' Privacy Policy',
-          fifthLabel: 'I want to subscribe to the newsletter',
+          firstLabel: formBlok?.first_label || '',
+          secondLabel: formBlok?.second_label || '',
+          thirdLabel: formBlok?.third_label || '',
+          fourthLabel: formBlok?.fourth_label || '',
+          fifthLabel: formBlok?.fifth_label || '',
         },
       },
     },
     thankYouModal: {
       heading: {
-        text: 'Thank you',
-        textSecondary: 'for joining ',
+        text: blok.thankYouModal_heading_text || 'Thank you',
+        textSecondary: blok.thankYouModal_heading_textSecondary || 'for joining ',
       },
     },
   };
+  console.log('Mapped joinWaitingListForm:', mappedProps.joinWaitingListForm);
 
   if (isMapper) return mappedProps;
 
