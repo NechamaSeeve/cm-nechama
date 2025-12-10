@@ -29,7 +29,7 @@ const SbHeroSection = ({ blok, isMapper }: SbHeroSectionProps) => {
     joinWaitingListForm: {
       title: {
         first: String(formBlok?.title_first) || '',
-        second: formBlok?.title_second || '',
+        second: String(formBlok?.title_second) || '',
       },
       placeholder: {
         email: formBlok?.placeholder || '',

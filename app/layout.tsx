@@ -52,7 +52,13 @@ export default function RootLayout({
           }) as React.ReactNode
         }
         {children}
-        <SbFooterSection blok={footerData} component="footer_section" />
+        {
+          SbFooterSection({
+            blok: footerData,
+            component: 'footer_section',
+            isMapper: false,
+          }) as React.ReactNode
+        }
       </body>
     </html>
   );
