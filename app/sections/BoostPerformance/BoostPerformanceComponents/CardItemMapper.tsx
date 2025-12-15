@@ -1,6 +1,7 @@
-import { BoostPerformanceCard } from '..';
-import { BoostPerformanceCardItem as SbBoostPerformanceCardItemType } from '../../../../.storyblok/types/288756509572394/storyblok-components';
-import BoostPerformanceCardItem from './CardItem';
+import mapImage from "@/components/mapImage";
+import { BoostPerformanceCard } from "..";
+import { BoostPerformanceCardItem as SbBoostPerformanceCardItemType } from "../../../../.storyblok/types/288756509572394/storyblok-components";
+import BoostPerformanceCardItem from "./CardItem";
 
 export interface SbBoostPerformanceCardItemProps {
   blok: SbBoostPerformanceCardItemType;
@@ -8,15 +9,11 @@ export interface SbBoostPerformanceCardItemProps {
 }
 
 const SbBoostPerformanceCardItem = ({ blok, isMapper }: SbBoostPerformanceCardItemProps) => {
+  const { title, description, image } = blok;
   const mappedProps: BoostPerformanceCard = {
-    title: blok.title || '',
-    description: blok.description || '',
-    image: {
-      src: blok.image?.filename || '',
-      alt: blok.image?.alt || '',
-      width: blok.image?.width || 102,
-      height: blok.image?.height || 102,
-    },
+    title: title,
+    description: description,
+    image: mapImage(image)
   };
   if (isMapper) return mappedProps;
 

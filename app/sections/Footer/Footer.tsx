@@ -1,14 +1,11 @@
-import Logo from '../../components/Logo';
-import NavSection from './FooerComponents/NavSection';
+import { Copyright } from "lucide-react";
+import Logo from "../../components/Logo";
+import NavSection from "./FooerComponents/NavSection";
+import Image, { ImageProps } from "next/image";
 
 export interface FooterSectionProps {
   branding: {
-    logoImage: {
-      src: string;
-      alt: string;
-      width: number;
-      height: number;
-    };
+    logoImage: ImageProps;
     description: {
       desktop: string;
       mobile: string;
@@ -30,21 +27,19 @@ export interface NavSectionProps {
 
 const FooterSection = ({ branding, navLinks, copyright }: FooterSectionProps) => {
   return (
-    <footer className="w-full bg-footer flex flex-col px-5 pt-6 pb-10 md:pt-10 md:pb-7 md:pr-32 md:pl-10 md:gap-10 overflow-x-hidden -mt-px">
-      <div className="w-full max-w-[1440px] mx-auto">
-        <div className="flex flex-col md:flex-row flex-wrap items-start justify-between gap-[60px]">
-          <div className="flex flex-col items-start md:flex-row md:text-left gap-4 md:gap-10 max-w-2xl md:items-center">
-            <Logo size="sm" />
-            <div className="border-secondary shrink-0 w-full h-0 border-t-2 md:h-6 md:w-px md:border-l-2 md:border-t-0" />
-            <p className="font-sm-med">
-              <span className="block md:hidden">{branding.description.mobile}</span>
-              <span className="hidden md:inline whitespace-nowrap">
-                {branding.description.desktop}
-              </span>
+    <footer className='bg-footer -mt-px flex w-full flex-col overflow-x-hidden px-5 pt-6 pb-10 md:gap-10 md:pt-10 md:pr-32 md:pb-7 md:pl-10'>
+      <div className='mx-auto w-full max-w-[1440px]'>
+        <div className='flex flex-col flex-wrap items-start justify-between gap-[60px] md:flex-row'>
+          <div className='flex max-w-2xl flex-col items-start gap-4 md:flex-row md:items-center md:gap-10 md:text-left'>
+            <Logo size='sm' />
+            <div className='border-secondary h-0 w-full shrink-0 border-t-2 md:h-6 md:w-px md:border-t-0 md:border-l-2' />
+            <p className='font-sm-med'>
+              <span className='block md:hidden'>{branding.description.mobile}</span>
+              <span className='hidden whitespace-nowrap md:inline'>{branding.description.desktop}</span>
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-[60px] md:gap-20 items-start">
+          <div className='flex flex-col items-start gap-[60px] sm:flex-row md:gap-20'>
             {navLinks.map((navLinks, index) => (
               <NavSection
                 key={`section-${index}`}
@@ -57,23 +52,19 @@ const FooterSection = ({ branding, navLinks, copyright }: FooterSectionProps) =>
           </div>
         </div>
 
-        <div className="flex md:justify-start mt-[60px]">
-          <p className="font-sm-med block md:hidden leading-[140%]">
+        <div className='mt-[60px] flex md:justify-start'>
+          <p className='font-sm-med block leading-[140%] md:hidden'>
             {copyright.mobile.text}
             <br />
-            <span className="font-semibold underline text-primary">
-              {copyright.mobile.highlighted}
-            </span>
+            <span className='text-primary font-semibold underline'>{copyright.mobile.highlighted}</span>
             <br />
             <br />
             {copyright.mobile.end}
           </p>
 
-          <p className="font-sm-med hidden md:block">
-            {copyright.desktop.text}{' '}
-            <span className="font-semibold underline text-primary">
-              {copyright.desktop.highlighted}
-            </span>
+          <p className='font-sm-med hidden md:block'>
+            {copyright.desktop.text}{" "}
+            <span className='text-primary font-semibold underline'>{copyright.desktop.highlighted}</span>
           </p>
         </div>
       </div>

@@ -1,35 +1,30 @@
-import ThreeEasyStepsSection from '.';
-import { ThreeEasyStepsSectionProps } from './index';
-import { ThreeEasySteps } from '../../../.storyblok/types/288756509572394/storyblok-components';
+import ThreeEasyStepsSection from ".";
+import { ThreeEasyStepsSectionProps } from "./index";
+import { ThreeEasySteps } from "../../../.storyblok/types/288756509572394/storyblok-components";
+import { BlokComponent } from "../../../types/sb-types";
+import mapImage from "@/components/mapImage";
 export interface SbThreeEasyStepsSectionProps {
   blok: ThreeEasySteps;
-  component: 'three_easy_steps_section';
+  component: "three_easy_steps_section";
   isMapper?: boolean;
 }
 
-const SbThreeEasyStepsSection = ({ blok, isMapper }: SbThreeEasyStepsSectionProps) => {
+const SbThreeEasyStepsSection = ({ blok, isMapper }: BlokComponent<ThreeEasySteps> & { isMapper?: boolean }) => {
+  const { title, titleHighlight, steps, ...restOfProps } = blok;
+
   const mappedProps: ThreeEasyStepsSectionProps = {
-    title: blok.title || '',
-    titleHighlight: blok.titleHighlight || '',
+    ...restOfProps,
+    title: title,
+    titleHighlight: titleHighlight,
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    steps: (blok.steps || []).map((stepblok: any) => ({
-      image: {
-        src: stepblok.image?.filename || '',
-        alt: stepblok.image?.alt || '',
-        width: stepblok.image?.width || 191,
-        height: stepblok.image?.height || 186,
-      },
-      icon: {
-        src: stepblok.imageNumber?.filename || '',
-        alt: stepblok.imageNumber?.alt || '',
-        width: stepblok.imageNumber?.width || 40,
-        height: stepblok.imageNumber?.height || 40,
-      },
-      title: stepblok.title || '',
-      subtitle: stepblok.subtitle || '',
-      description: stepblok.description || '',
-    })),
+    steps: (steps || []).map((stepblok: any) => ({
+      image: mapImage(stepblok.image),
+      icon: mapImage(stepblok.imageNumber),
+      title: stepblok.title,
+      subtitle: stepblok.subtitle,
+      description: stepblok.description
+    }))
   };
   if (isMapper) return mappedProps;
 

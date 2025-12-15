@@ -1,8 +1,8 @@
-'use client';
-import React, { useState } from 'react';
-import Link from '../../components/Link';
-import Logo from '../../components/Logo';
-import { Menu, X } from 'lucide-react';
+"use client";
+import React, { useState } from "react";
+import Link from "../../components/Link";
+import Logo from "../../components/Logo";
+import { Menu, X } from "lucide-react";
 export interface NavLinks {
   name: string;
   href: string;
@@ -10,8 +10,8 @@ export interface NavLinks {
 export interface ButtonProps {
   name: string;
   href: string;
-  variant: 'contained' | 'outlined' | 'text' | 'link';
-  color: 'primary' | 'secondary' | 'tertiary' | 'linkM';
+  variant: "contained" | "outlined" | "text" | "link";
+  color: "primary" | "secondary" | "tertiary" | "linkM";
 }
 export interface HeaderSectionProps {
   logoImage: {
@@ -22,6 +22,7 @@ export interface HeaderSectionProps {
   };
   navLinks: NavLinks[];
   button: ButtonProps;
+  buttonText?: string;
 }
 
 type HeaderProps = {
@@ -30,66 +31,51 @@ type HeaderProps = {
 const HeaderSection = ({ isAuthenticated, navLinks, button }: HeaderProps & HeaderSectionProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <header className="w-full flex flex-wrap justify-between items-center px-4 md:px-10 py-4 md:py-6 bg-tertiary backdrop-blur-[32px] text-white overflow-x-hidden">
-      <div className="w-full max-w-[1440px] mx-auto flex flex-wrap justify-between items-center  ">
-        <Logo size="md" />
+    <header className='bg-tertiary flex w-full flex-wrap items-center justify-between overflow-x-hidden px-4 py-4 text-white backdrop-blur-[32px] md:px-10 md:py-6'>
+      <div className='mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between'>
+        <Logo size='md' />
 
         {isAuthenticated ? (
-          <nav className="hidden sm:flex flex-wrap md:flex-nowrap items-center gap-3 md:gap-8 ">
+          <nav className='hidden flex-wrap items-center gap-3 sm:flex md:flex-nowrap md:gap-8'>
             {navLinks.map((item, index) => (
-              <Link
-                key={`navlink-${index}`}
-                href={item.href}
-                color="linkM"
-                className="font-semi-bold leading-6"
-              >
+              <Link key={`navlink-${index}`} href={item.href} color='linkM' className='font-semi-bold leading-6'>
                 {item.name}
               </Link>
             ))}
           </nav>
         ) : (
-          <nav className="items-center hidden  sm:flex flex-wrap md:flex-nowrap  gap-3 md:gap-8 ">
-            <Link href="/login" variant="contained" color="secondary">
+          <nav className='hidden flex-wrap items-center gap-3 sm:flex md:flex-nowrap md:gap-8'>
+            <Link href='/login' variant='contained' color='secondary'>
               {button.name}
             </Link>
           </nav>
         )}
         {!!isAuthenticated && (
           <button
-            className="sm:hidden items-center text-linkM"
+            className='text-linkM items-center sm:hidden'
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            aria-label='Toggle menu'
           >
             {!!menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         )}
         {!!isAuthenticated && !!menuOpen && (
-          <div className="sm:hidden mt-3 flex flex-col gap-4">
+          <div className='mt-3 flex flex-col gap-4 sm:hidden'>
             {navLinks.map((item, index) => (
-              <Link
-                key={`navlink-${index}`}
-                href={item.href}
-                color="linkM"
-                className="font-semi-bold leading-6"
-              >
+              <Link key={`navlink-${index}`} href={item.href} color='linkM' className='font-semi-bold leading-6'>
                 {item.name}
               </Link>
             ))}
           </div>
         )}
         {!isAuthenticated && (
-          <div className=" sm:hidden  flex flex-col gap-4 ">
-            <Link
-              href="/login"
-              variant="contained"
-              color="secondary"
-              className="w-20 flex items-center justify-center"
-            >
+          <div className='flex flex-col gap-4 sm:hidden'>
+            <Link href='/login' variant='contained' color='secondary' className='flex w-20 items-center justify-center'>
               {button.name}
             </Link>
           </div>
         )}
-        <div className="absolute bottom-0 left-0 w-full h-0.5 bg-secondary opacity-100"></div>
+        <div className='bg-secondary absolute bottom-0 left-0 h-0.5 w-full opacity-100'></div>
       </div>
     </header>
   );

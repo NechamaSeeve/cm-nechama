@@ -4,9 +4,13 @@ import SbBuildingBlocksSection from "@/sections/BuildingBlocks/mapper";
 import SbThreeEasyStepsSection from "@/sections/ThreeEasySteps/mapper";
 import SbCallToActionSection from "@/sections/CallToAction/mapper";
 import Page from "@/components/Page";
-
+import SbFooter from "@/sections/Footer/mapper";
+import SbHeaderSection from "@/sections/Header/mapper";
+import { mapJoinWaitingListForm } from "@/components/mapForm";
+import { mapThankYouModal } from "@/components/mapModel";
 const components = {
   page: Page,
+  header: SbHeaderSection,
   Hero: SbHeroSection,
   boostPerformance: SbBoostPerformanceSection,
   buildingBlock: SbBuildingBlocksSection,
@@ -14,13 +18,10 @@ const components = {
   callToAction: SbCallToActionSection,
 
   // TODO: Implement
-  thankYouModal_heading_text: () => null,
-  joinWaitingListForm: () => null,
-  footer: () => null,
-  // Also header
+  thankYouModal: mapThankYouModal,
+  joinWaitingListForm: mapJoinWaitingListForm,
 
-  // TODO:Remove
-  teaser: () => null,
-  grid: () => null
+  footer: SbFooter
+  // Also header
 };
 export default components;

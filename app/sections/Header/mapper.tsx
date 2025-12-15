@@ -1,17 +1,22 @@
-import HeaderSection from './Header';
-import { HeaderSectionProps } from './Header';
-export interface SbHeaderSectionProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  blok: any;
-  component: 'header_section';
-  isMapper?: boolean;
-}
+import HeaderSection from "./Header";
+import { HeaderSectionProps } from "./Header";
+import Header from "../../../.storyblok/types/288756509572394/storyblok-components";
+import { BlokComponent } from "../../../types/sb-types";
 
-const SbHeaderSection = ({ blok, isMapper }: SbHeaderSectionProps) => {
-  const { ...props } = blok;
+const SbHeaderSection = ({ blok, isMapper }: BlokComponent<HeaderSectionProps> & { isMapper?: boolean }) => {
+  const { logoImage, navLinks, buttonText, ...restOfProps } = blok;
+  console.log("blok in mapper:", blok);
 
   const mappedProps: HeaderSectionProps = {
-    ...props,
+    ...restOfProps,
+    logoImage: logoImage,
+    navLinks: navLinks,
+    button: {
+      name: buttonText,
+      href: "/login",
+      variant: "contained",
+      color: "secondary"
+    }
   };
   if (isMapper) return mappedProps;
 

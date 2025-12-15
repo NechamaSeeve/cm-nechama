@@ -1,9 +1,9 @@
-'use client';
-import Image, { ImageProps } from 'next/image';
-import Section from '../../components/Section';
-import JoinWaitingListForm from '../../collection/forms/JoinWaitingListForm';
-import ThankYouModal, { ThankYouModalProps } from '../../collection/models/ThankYouModal';
-import { JoinWaitingListFormProps } from '@/collection/forms/JoinWaitingListForm';
+"use client";
+import Image, { ImageProps } from "next/image";
+import Section from "../../components/Section";
+import JoinWaitingListForm from "../../collection/forms/JoinWaitingListForm";
+import ThankYouModal, { ThankYouModalProps } from "../../collection/models/ThankYouModal";
+import { JoinWaitingListFormProps } from "@/collection/forms/JoinWaitingListForm";
 
 export interface HeroSectionProps {
   heading: {
@@ -13,7 +13,7 @@ export interface HeroSectionProps {
   description: string;
   isFormShown?: boolean;
   image: ImageProps;
-  joinWaitingListForm: JoinWaitingListFormProps;
+  joinWaitingListForm?: JoinWaitingListFormProps;
   thankYouModal: ThankYouModalProps;
 }
 
@@ -23,39 +23,29 @@ const HeroSection = ({
   isFormShown,
   image,
   joinWaitingListForm,
-  thankYouModal,
+  thankYouModal
 }: HeroSectionProps) => {
   return (
     <Section>
-      <div className="flex flex-col max-w-[1440px]  lg:pt-[30px] relative mx-auto lg:flex-row justify-between gap-6  bg-tertiary ">
-        <div className="flex flex-1 flex-col w-full lg:max-w-[501px] gap-10 opacity-100 z-10  lg:w-auto ">
-          <p className="text-heading text-left">
-            <span className="text-primary">{heading.primaryText}</span> {heading.secondaryText}{' '}
+      <div className='bg-tertiary relative mx-auto flex max-w-[1440px] flex-col justify-between gap-6 lg:flex-row lg:pt-[30px]'>
+        <div className='z-10 flex w-full flex-1 flex-col gap-10 opacity-100 lg:w-auto lg:max-w-[501px]'>
+          <p className='text-heading text-left'>
+            <span className='text-primary'>{heading.primaryText}</span> {heading.secondaryText}{" "}
           </p>
-          <p className="font-xl whitespace-pre-line">{description}</p>
+          <p className='font-xl whitespace-pre-line'>{description}</p>
 
-          <div className="flex justify-center">
-            {isFormShown ? (
-              <JoinWaitingListForm {...joinWaitingListForm} />
-            ) : (
-              <ThankYouModal {...thankYouModal} />
-            )}
+          <div className='flex justify-center'>
+            {isFormShown ? <JoinWaitingListForm {...joinWaitingListForm} /> : <ThankYouModal {...thankYouModal} />}
           </div>
         </div>
 
-        <div className="relative flex-1 flex justify-center items-center opacity-100 order-first lg:order-last ">
+        <div className='relative order-first flex flex-1 items-center justify-center opacity-100 lg:order-last'>
           <div
-            className="
-      absolute z-0 pointer-events-none
-      w-[120%]
-      h-[120%] top-full
-      lg:h-[60%] lg:top-[85%] lg:w-full
-    "
+            className='pointer-events-none absolute top-full z-0 h-[120%] w-[120%] lg:top-[85%] lg:h-[60%] lg:w-full'
             style={{
-              left: '50%',
-              transform: 'translate(-50%, -50%) rotate(-1deg)',
-              background:
-                'radial-gradient(50% 50% at 50% 50%, rgba(31,63,112,0.8) 0%, rgba(28,47,76,0) 100%)',
+              left: "50%",
+              transform: "translate(-50%, -50%) rotate(-1deg)",
+              background: "radial-gradient(50% 50% at 50% 50%, rgba(31,63,112,0.8) 0%, rgba(28,47,76,0) 100%)"
             }}
           />
 
@@ -64,7 +54,7 @@ const HeroSection = ({
             alt={image.alt}
             width={image.width}
             height={image.height}
-            className="w-full max-w-[740px] h-auto relative z-10 "
+            className='relative z-10 h-auto w-full max-w-[740px]'
             priority
           />
         </div>

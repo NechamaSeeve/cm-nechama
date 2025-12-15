@@ -1,56 +1,26 @@
-import CallToActionSection from '.';
-import { CallToActionSectionProps } from './index';
-import { CallToAction } from '../../../.storyblok/types/288756509572394/storyblok-components';
-export interface SbCallToActionSectionProps {
-  blok: CallToAction;
-  component: 'call_to_action_section';
-  isMapper?: boolean;
-}
+import CallToActionSection from ".";
+import { CallToActionSectionProps } from "./index";
+import { CallToAction } from "../../../.storyblok/types/288756509572394/storyblok-components";
+import { mapThankYouModal } from "@/components/mapModel";
+import { BlokComponent } from "../../../types/sb-types";
+import mapImage from "@/components/mapImage";
+import { mapJoinWaitingListForm } from "@/components/mapForm";
 
-const SbCallToActionSection = ({ blok, isMapper }: SbCallToActionSectionProps) => {
+const SbCallToActionSection = ({ blok, isMapper }: BlokComponent<CallToAction> & { isMapper?: boolean }) => {
+  const { title_first, title_second, title_third, image, joinWaitingListForm, thankYouModel, ...restOfProps } = blok;
+
   const mappedProps: CallToActionSectionProps = {
+    ...restOfProps,
     title: {
-      first: blok.title_first || '',
-      second: blok.title_second || '',
-      third: blok.title_third || '',
+      first: title_first,
+      second: title_second,
+      third: title_third
     },
-    image: {
-      src: blok.image?.filename || '',
-      alt: blok.image?.alt || '',
-      width: blok.image?.width || 88,
-      height: blok.image?.height || 373,
-    },
-    isFormShown: true,
+    image: mapImage(image),
 
-    joinWaitingListForm: {
-      title: {
-        first: 'Join',
+    joinWaitingListForm: mapJoinWaitingListForm(joinWaitingListForm?.[0]),
 
-        second: 'waiting list for access',
-      },
-      placeholder: {
-        email: 'Enter email',
-      },
-      button: {
-        text: 'Join',
-      },
-      checkboxes: {
-        labels: {
-          firstLabel: 'I agree to the ',
-          secondLabel: ' Terms & Conditions ',
-          thirdLabel: ' and the ',
-          fourthLabel: ' Privacy Policy',
-          fifthLabel: 'I want to subscribe to the newsletter',
-        },
-      },
-    },
-
-    thankYouModal: {
-      heading: {
-        text: 'Thank you',
-        textSecondary: 'for joining ',
-      },
-    },
+    thankYouModal: mapThankYouModal(thankYouModel?.[0])
   };
 
   if (isMapper) return mappedProps;
