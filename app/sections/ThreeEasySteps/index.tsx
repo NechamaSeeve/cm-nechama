@@ -1,32 +1,33 @@
-import React from 'react';
-import StepCard from '../../components/StepCard';
-import Card from '../../components/Card';
-import { ImageProps } from 'next/image';
-import Section from '../../components/Section';
+import React from "react";
+import StepCard from "../../components/StepCard";
+import Card from "../../components/Card";
+import { ImageProps } from "next/image";
+import Section from "../../components/Section";
+import { RichText } from "@/components/RichText";
 
 export interface ThreeEasyStepsItemProps {
   image: ImageProps;
-  icon: React.ReactNode;
+  icon: ImageProps;
   title: string;
   subtitle: string;
   description: string;
 }
 export interface ThreeEasyStepsSectionProps {
-  title: string;
-  titleHighlight: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  title: any;
   steps: ThreeEasyStepsItemProps[];
 }
 
-const ThreeEasyStepsSection = ({ title, steps, titleHighlight }: ThreeEasyStepsSectionProps) => {
+const ThreeEasyStepsSection = ({ title, steps }: ThreeEasyStepsSectionProps) => {
   return (
     <Section>
-      <Card variant="heading">
-        <h1 className="text-heading mx-auto">
-          {title} <span className="text-primary"> {titleHighlight}</span>
+      <Card variant='heading'>
+        <h1 className='text-heading mx-auto'>
+          <RichText content={title} />
         </h1>
       </Card>
 
-      <div className="max-w-[1440px] mx-auto  mb-10 md:mb-20 grid grid-cols-1 lg:grid-cols-3 gap-0.5 ">
+      <div className='mx-auto mb-10 grid max-w-[1440px] grid-cols-1 gap-0.5 md:mb-20 lg:grid-cols-3'>
         {steps.map((step, index) => (
           <StepCard key={`step-${index}`} {...step} />
         ))}

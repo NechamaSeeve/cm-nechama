@@ -1,7 +1,7 @@
-import { Copyright } from "lucide-react";
 import Logo from "../../components/Logo";
 import NavSection from "./FooerComponents/NavSection";
-import Image, { ImageProps } from "next/image";
+import { ImageProps } from "next/image";
+import { RichText } from "@/components/RichText";
 
 export interface FooterSectionProps {
   branding: {
@@ -12,11 +12,10 @@ export interface FooterSectionProps {
     };
   };
   navLinks: NavSectionProps[];
-
-  copyright: {
-    desktop: { text: string; highlighted: string };
-    mobile: { text: string; highlighted: string; end: string };
-  };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  copyright: any;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  copyrightMobile: any;
 }
 export interface NavSectionProps {
   label: string;
@@ -25,7 +24,7 @@ export interface NavSectionProps {
   links: { name: string; href: string }[];
 }
 
-const FooterSection = ({ branding, navLinks, copyright }: FooterSectionProps) => {
+const FooterSection = ({ branding, navLinks, copyright, copyrightMobile }: FooterSectionProps) => {
   return (
     <footer className='bg-footer -mt-px flex w-full flex-col overflow-x-hidden px-5 pt-6 pb-10 md:gap-10 md:pt-10 md:pr-32 md:pb-7 md:pl-10'>
       <div className='mx-auto w-full max-w-[1440px]'>
@@ -53,19 +52,13 @@ const FooterSection = ({ branding, navLinks, copyright }: FooterSectionProps) =>
         </div>
 
         <div className='mt-[60px] flex md:justify-start'>
-          <p className='font-sm-med block leading-[140%] md:hidden'>
-            {copyright.mobile.text}
-            <br />
-            <span className='text-primary font-semibold underline'>{copyright.mobile.highlighted}</span>
-            <br />
-            <br />
-            {copyright.mobile.end}
-          </p>
+          <span className='font-sm-med block leading-[140%] whitespace-pre-wrap md:hidden'>
+            <RichText content={copyrightMobile} className='whitespace-pre-wrap' />
+          </span>
 
-          <p className='font-sm-med hidden md:block'>
-            {copyright.desktop.text}{" "}
-            <span className='text-primary font-semibold underline'>{copyright.desktop.highlighted}</span>
-          </p>
+          <span className='font-sm-med hidden md:block'>
+            <RichText content={copyright} />
+          </span>
         </div>
       </div>
     </footer>

@@ -13,7 +13,6 @@ export default async function DynamicPage({ params }: { params: { slug?: string[
     const { story: _story } = await storyblokService.getStory(slug);
     story = _story;
     console.log({ story });
-    // TODO:FIXME: Remove useless components from sb
   } catch (error) {
     console.error(`Error fetching page for slug: ${slug}`, error);
     return notFound();

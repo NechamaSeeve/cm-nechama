@@ -2,7 +2,8 @@ import ThreeEasyStepsSection from ".";
 import { ThreeEasyStepsSectionProps } from "./index";
 import { ThreeEasySteps } from "../../../.storyblok/types/288756509572394/storyblok-components";
 import { BlokComponent } from "../../../types/sb-types";
-import mapImage from "@/components/mapImage";
+
+import mapThreeEasySteps from "@/components/mapThreeEasySteps";
 export interface SbThreeEasyStepsSectionProps {
   blok: ThreeEasySteps;
   component: "three_easy_steps_section";
@@ -10,21 +11,12 @@ export interface SbThreeEasyStepsSectionProps {
 }
 
 const SbThreeEasyStepsSection = ({ blok, isMapper }: BlokComponent<ThreeEasySteps> & { isMapper?: boolean }) => {
-  const { title, titleHighlight, steps, ...restOfProps } = blok;
+  const { title, steps, ...restOfProps } = blok;
 
   const mappedProps: ThreeEasyStepsSectionProps = {
     ...restOfProps,
     title: title,
-    titleHighlight: titleHighlight,
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    steps: (steps || []).map((stepblok: any) => ({
-      image: mapImage(stepblok.image),
-      icon: mapImage(stepblok.imageNumber),
-      title: stepblok.title,
-      subtitle: stepblok.subtitle,
-      description: stepblok.description
-    }))
+    steps: steps.map(mapThreeEasySteps)
   };
   if (isMapper) return mappedProps;
 

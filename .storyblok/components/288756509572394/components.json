@@ -4,7 +4,7 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-02T03:48:23.832Z",
-    "updated_at": "2025-12-11T18:18:56.942Z",
+    "updated_at": "2025-12-16T00:35:55.260Z",
     "id": 118610754906185,
     "schema": {
       "description_mobile": {
@@ -19,22 +19,10 @@
         "id": "q1DgW2WAQ5ajiBD1g6x7Gg",
         "required": true
       },
-      "title_front": {
-        "type": "text",
-        "pos": 4,
-        "id": "--_g6AJXTNS-P1hZt8PEJg",
-        "required": true
-      },
       "image": {
         "type": "asset",
         "pos": 5,
         "id": "ToMfeuB7R0-BTOAIZIOe7A",
-        "required": true
-      },
-      "title_middle": {
-        "type": "text",
-        "pos": 5,
-        "id": "pcdqNGE_Qr-m4FFPOqmsrQ",
         "required": true
       },
       "cards": {
@@ -43,10 +31,10 @@
         "id": "oDU94gyHQG647vrbGyE7lg",
         "required": true
       },
-      "title_end": {
-        "type": "text",
-        "pos": 6,
-        "id": "-UMNVa7UR7uyjkdWRZR8zA",
+      "title": {
+        "type": "richtext",
+        "pos": 7,
+        "id": "KlR_14smRgWlYttqKzHKXA",
         "required": true
       }
     },
@@ -113,49 +101,31 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-07T03:11:10.106Z",
-    "updated_at": "2025-12-11T18:29:01.542Z",
+    "updated_at": "2025-12-16T06:10:05.857Z",
     "id": 120371077560041,
     "schema": {
-      "titleDesktop_first": {
-        "type": "text",
-        "pos": 0,
-        "id": "_b3OXKbXR8KunvqoV3ZHHA",
-        "required": true
-      },
-      "titleDesktop_middle": {
-        "type": "text",
-        "pos": 1,
-        "id": "25P3C1ZQRLOcTNpoTqdyiw",
-        "required": true
-      },
-      "titleDesktop_end": {
-        "type": "text",
-        "pos": 2,
-        "id": "OL2gomCMSSCdWYFU_VD5Pw",
-        "required": true
-      },
-      "titleMobile_first": {
-        "type": "text",
-        "pos": 3,
-        "id": "2AZjpe0vTf2UrCq-JIQhAQ",
-        "required": true
-      },
-      "titleMobile_middle": {
-        "type": "text",
-        "pos": 4,
-        "id": "Pr1qqHA6QzKWr2SiibBXQA",
-        "required": true
-      },
-      "titleMobile_end": {
-        "type": "text",
-        "pos": 5,
-        "id": "ZvFhC9qOTFOSfcb5npJJmg",
-        "required": true
-      },
       "buildBlockCard": {
         "type": "bloks",
         "pos": 6,
         "id": "zrZXRUSDSx2mkTuiv8WHzw",
+        "required": true,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "buildingBlockCard"
+        ],
+        "component_denylist": []
+      },
+      "titleDesktop": {
+        "type": "richtext",
+        "pos": 7,
+        "id": "VPilOd_bSYmaUISG1RyY-g",
+        "required": true
+      },
+      "titleMobile": {
+        "type": "richtext",
+        "pos": 8,
+        "id": "UpWOoEmPS9CbQHyAav29ag",
         "required": true
       }
     },
@@ -180,23 +150,26 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-07T03:14:11.311Z",
-    "updated_at": "2025-12-07T03:14:53.821Z",
+    "updated_at": "2025-12-16T06:10:25.991Z",
     "id": 120371819775722,
     "schema": {
       "image": {
         "type": "asset",
         "pos": 0,
-        "id": "jlccG_d7TgOGzm0RA_CkRQ"
+        "id": "jlccG_d7TgOGzm0RA_CkRQ",
+        "required": true
       },
       "title": {
         "type": "text",
         "pos": 1,
-        "id": "cnfjq6xSRy6x_LzdrzIxTA"
+        "id": "cnfjq6xSRy6x_LzdrzIxTA",
+        "required": true
       },
       "description": {
         "type": "textarea",
         "pos": 2,
-        "id": "IseeBEIdSmS_b9DGnGOp6Q"
+        "id": "IseeBEIdSmS_b9DGnGOp6Q",
+        "required": true
       }
     },
     "image": null,
@@ -220,31 +193,19 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-07T17:25:30.014Z",
-    "updated_at": "2025-12-12T05:25:52.107Z",
+    "updated_at": "2025-12-16T00:55:10.013Z",
     "id": 120581038143586,
     "schema": {
-      "title_first": {
-        "type": "text",
-        "pos": 0,
-        "id": "pOH6XClLS_GUwlLJQebaoA",
-        "required": true
-      },
-      "title_second": {
-        "type": "text",
-        "pos": 1,
-        "id": "Dp157TU6QFeeiuzgp1mLgA",
-        "required": true
-      },
-      "title_third": {
-        "type": "text",
-        "pos": 2,
-        "id": "ZL9i1rNWTS6OcoKM3fWzBQ",
-        "required": true
-      },
       "image": {
         "type": "asset",
         "pos": 3,
         "id": "jfbraJiBRJm3eusMKAW37w",
+        "required": true
+      },
+      "title": {
+        "type": "richtext",
+        "pos": 3,
+        "id": "KrAV_8kxRfGaGEMqbU1jIw",
         "required": true
       },
       "joinWaitingListForm": {
@@ -354,7 +315,7 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-08T17:22:41.703Z",
-    "updated_at": "2025-12-14T19:34:06.448Z",
+    "updated_at": "2025-12-16T06:57:31.210Z",
     "id": 120934243141831,
     "schema": {
       "logoImage": {
@@ -379,36 +340,24 @@
         "type": "bloks",
         "pos": 3,
         "id": "xHmbBRMvTGmwA7KnhBSAOA",
+        "required": true,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "nav-section"
+        ],
+        "component_denylist": []
+      },
+      "copyright": {
+        "type": "richtext",
+        "pos": 9,
+        "id": "0bvgDT_zRW2OCUTTr5h7bA",
         "required": true
       },
-      "desktop_text": {
-        "type": "text",
-        "pos": 4,
-        "id": "WOsL4QfUTtWLf3bnE0bUHg",
-        "required": true
-      },
-      "desktop_highlighted": {
-        "type": "text",
-        "pos": 5,
-        "id": "7VwYK9zgSTmNyiui31OYug",
-        "required": true
-      },
-      "mobile_text": {
-        "type": "text",
-        "pos": 6,
-        "id": "E31aF3iFQ4SKNDD2J7GOaA",
-        "required": true
-      },
-      "mobile_highlighted": {
-        "type": "text",
-        "pos": 7,
-        "id": "E4hRs1C2T8-8PSGpfYJW-w",
-        "required": true
-      },
-      "mobile_end": {
-        "type": "text",
-        "pos": 8,
-        "id": "zuI2-pkCQRy537z7CjJGkg",
+      "copyrightMobile": {
+        "type": "richtext",
+        "pos": 10,
+        "id": "ufMaLW8aQRq5byrP-2n1qQ",
         "required": true
       }
     },
@@ -462,19 +411,13 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-14T23:48:31.776Z",
-    "updated_at": "2025-12-15T00:17:27.120Z",
+    "updated_at": "2025-12-15T19:06:08.116Z",
     "id": 123152432245424,
     "schema": {
       "navLinks": {
         "type": "bloks",
         "pos": 0,
         "id": "LNdGnQmnSNG3-kQD11AHhw"
-      },
-      "buttonText": {
-        "type": "text",
-        "pos": 1,
-        "id": "eOkMme6mQNWqq1RFb-6P2w",
-        "required": true
       },
       "logoImage": {
         "type": "asset",
@@ -503,21 +446,9 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-11-26T18:37:50.162Z",
-    "updated_at": "2025-12-12T05:03:19.881Z",
+    "updated_at": "2025-12-15T21:39:24.380Z",
     "id": 116705976989671,
     "schema": {
-      "heading_primaryText": {
-        "type": "text",
-        "pos": 0,
-        "id": "jVm06qn6QWK-2UbFQtOsLA",
-        "required": true
-      },
-      "heading_secondaryText": {
-        "type": "text",
-        "pos": 1,
-        "id": "rTY6F5H9QaWRAYcnezkxAA",
-        "required": true
-      },
       "description": {
         "type": "text",
         "pos": 2,
@@ -528,6 +459,12 @@
         "type": "asset",
         "pos": 3,
         "id": "kMbIvjqzRxy5vj9JjCWlTA",
+        "required": true
+      },
+      "heading": {
+        "type": "richtext",
+        "pos": 4,
+        "id": "DpJtEk8_Tqu3w1aiYoQOvQ",
         "required": true
       },
       "joinWaitingListForm": {
@@ -548,7 +485,7 @@
         "pos": 6,
         "id": "SnIB-odvTlygGaJHrktL6Q",
         "maximum": 1,
-        "required": true,
+        "required": false,
         "tooltip": false,
         "restrict_type": "",
         "restrict_components": true,
@@ -579,21 +516,9 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-07T17:32:47.814Z",
-    "updated_at": "2025-12-12T05:28:29.388Z",
+    "updated_at": "2025-12-16T03:16:49.716Z",
     "id": 120582831380580,
     "schema": {
-      "title_first": {
-        "type": "text",
-        "pos": 0,
-        "id": "-yo6HlyTQ2yY7ar14tdk9A",
-        "required": true
-      },
-      "title_second": {
-        "type": "text",
-        "pos": 1,
-        "id": "Qir3YQBGQdeB7fDAJC0dug",
-        "required": true
-      },
       "placeholder": {
         "type": "text",
         "pos": 2,
@@ -606,35 +531,15 @@
         "id": "cksPjrF_SpCSy2TjPvNu-g",
         "required": true
       },
-      "first_label": {
-        "type": "text",
-        "pos": 4,
-        "id": "bip6PBgURmKL37ypUd_hmQ",
-        "required": true
-      },
-      "second_label": {
-        "type": "text",
-        "pos": 5,
-        "id": "ADeK8TrqTx6NlCGGzR31Xg",
-        "required": true
-      },
-      "third_label": {
-        "type": "text",
-        "pos": 6,
-        "id": "LD7Kfj5ISim08XaZhd5GRw",
-        "required": true
-      },
-      "fourth_label": {
-        "type": "text",
-        "pos": 7,
-        "id": "HeBc9GnuRZ6-eZqu8yPXZg",
-        "required": true
-      },
-      "fifth_label": {
-        "type": "text",
+      "checkbox": {
+        "type": "bloks",
         "pos": 8,
-        "id": "_Rm7UF8cS1qL8kzB911LIA",
-        "required": true
+        "id": "DvzHv4QzRGqN5O9Um9lxRA"
+      },
+      "title": {
+        "type": "richtext",
+        "pos": 9,
+        "id": "BLhehQnORVSXXDuZ_tFclg"
       }
     },
     "image": null,
@@ -730,31 +635,37 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-08T17:33:32.738Z",
-    "updated_at": "2025-12-14T20:01:39.171Z",
+    "updated_at": "2025-12-16T06:20:23.038Z",
     "id": 120936909781196,
     "schema": {
       "label": {
         "type": "text",
         "pos": 0,
         "id": "ZNC1nKLBTmOYTcH83LxbGA",
+        "required": true
+      },
+      "desktopLinks": {
+        "type": "bloks",
+        "pos": 1,
+        "id": "7Y9LlIGdRXWQ74H14noIvw",
         "required": false
       },
       "mobileLinks": {
         "type": "bloks",
         "pos": 2,
         "id": "s5pdHiyFRIK3qEBf4Qc3VA",
-        "required": false
+        "required": false,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "linkItem"
+        ],
+        "component_denylist": []
       },
       "links": {
         "type": "bloks",
         "pos": 3,
         "id": "quLOHb6zTTeXOVL8aGJFsQ",
-        "required": false
-      },
-      "desktopLinks": {
-        "type": "bloks",
-        "pos": 1,
-        "id": "7Y9LlIGdRXWQ74H14noIvw",
         "required": false
       }
     },
@@ -779,12 +690,13 @@
     "display_name": null,
     "description": null,
     "created_at": "2025-11-26T04:58:07.755Z",
-    "updated_at": "2025-11-26T04:58:07.755Z",
+    "updated_at": "2025-12-16T05:55:41.853Z",
     "id": 116504525851270,
     "schema": {
       "body": {
         "type": "bloks",
-        "id": "Mx2ytBERRDS1tISvc___ZQ"
+        "id": "Mx2ytBERRDS1tISvc___ZQ",
+        "required": true
       }
     },
     "image": null,
@@ -808,33 +720,38 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-07T04:52:40.358Z",
-    "updated_at": "2025-12-07T04:53:49.555Z",
+    "updated_at": "2025-12-16T05:58:56.550Z",
     "id": 120396023232238,
     "schema": {
       "image": {
         "type": "asset",
         "pos": 0,
-        "id": "PRvQ9du8Q_6hGQTXh_4fSw"
+        "id": "PRvQ9du8Q_6hGQTXh_4fSw",
+        "required": true
       },
       "title": {
         "type": "text",
         "pos": 2,
-        "id": "3o2jnJhgQECPi7fH7vZA8Q"
+        "id": "3o2jnJhgQECPi7fH7vZA8Q",
+        "required": true
       },
       "imageNumber": {
         "type": "asset",
         "pos": 2,
-        "id": "0TiT7PsOSvWvme4YHe9Q8Q"
+        "id": "0TiT7PsOSvWvme4YHe9Q8Q",
+        "required": true
       },
       "subtitle": {
         "type": "text",
         "pos": 3,
-        "id": "ogzRCiYzQOer4436LW7zhg"
+        "id": "ogzRCiYzQOer4436LW7zhg",
+        "required": true
       },
       "description": {
         "type": "textarea",
         "pos": 4,
-        "id": "xk-QNE3uSoGgP_yzf3SjkA"
+        "id": "xk-QNE3uSoGgP_yzf3SjkA",
+        "required": true
       }
     },
     "image": null,
@@ -931,26 +848,25 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-07T04:52:03.601Z",
-    "updated_at": "2025-12-11T18:29:43.820Z",
+    "updated_at": "2025-12-16T05:51:01.527Z",
     "id": 120395872683757,
     "schema": {
-      "title": {
-        "type": "text",
-        "pos": 0,
-        "id": "iHRXtEc8RhiQodR62_YwRA",
-        "required": true
-      },
       "steps": {
         "type": "bloks",
         "pos": 2,
         "id": "ZeimvshvSWet7SYvZ713TA",
-        "required": true
+        "required": true,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "steps"
+        ],
+        "component_denylist": []
       },
-      "titleHighlight": {
-        "type": "text",
+      "title": {
+        "type": "richtext",
         "pos": 2,
-        "id": "CDCu-9b6SbeAxI0tAIjwOg",
-        "required": true
+        "id": "RdmYBhtIR_6M7OnAnCoXwg"
       }
     },
     "image": null,

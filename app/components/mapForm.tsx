@@ -1,12 +1,18 @@
 import { JoinWaitingListForm } from "../../.storyblok/types/288756509572394/storyblok-components";
 
+interface CheckboxItem {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  label: any;
+}
 export function mapJoinWaitingListForm(blok?: JoinWaitingListForm) {
-  if (!blok) return undefined;
+  if (!blok) {
+    console.warn("mapJoinWaitingListForm: Received undefined blok");
+    return undefined;
+  }
+  const items = (blok.checkbox as CheckboxItem[]) || [];
+
   return {
-    title: {
-      first: blok?.title_first,
-      second: blok?.title_second
-    },
+    title: blok?.title,
     placeholder: {
       email: blok?.placeholder
     },
@@ -14,13 +20,7 @@ export function mapJoinWaitingListForm(blok?: JoinWaitingListForm) {
       text: blok?.button_text
     },
     checkboxes: {
-      labels: {
-        firstLabel: blok?.first_label,
-        secondLabel: blok?.second_label,
-        thirdLabel: blok?.third_label,
-        fourthLabel: blok?.fourth_label,
-        fifthLabel: blok?.fifth_label
-      }
+      items: items.map(item => ({ label: item.label }))
     }
   };
 }

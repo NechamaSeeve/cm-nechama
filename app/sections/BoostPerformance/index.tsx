@@ -1,8 +1,9 @@
-import React from 'react';
-import Image, { ImageProps } from 'next/image';
-import Card from '@/components/Card';
-import Section from '@/components/Section';
-import BoostPerformanceCardItem from './BoostPerformanceComponents/CardItem';
+import React from "react";
+import Image, { ImageProps } from "next/image";
+import Card from "@/components/Card";
+import Section from "@/components/Section";
+import BoostPerformanceCardItem from "./BoostPerformanceComponents/CardItem";
+import { RichText } from "@/components/RichText";
 
 export interface BoostPerformanceCard {
   image?: ImageProps;
@@ -11,11 +12,8 @@ export interface BoostPerformanceCard {
   isIconShown?: boolean;
 }
 export interface BoostPerformanceSectionProps {
-  title: {
-    front: string;
-    middle: string;
-    end: string;
-  };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  title: any;
   description: {
     mobile: string;
     desktop: string;
@@ -24,62 +22,56 @@ export interface BoostPerformanceSectionProps {
   image: ImageProps;
 }
 
-const BoostPerformanceSection = ({
-  cards,
-  title,
-  description,
-  image,
-}: BoostPerformanceSectionProps) => {
+const BoostPerformanceSection = ({ cards, title, description, image }: BoostPerformanceSectionProps) => {
   const [topCard, ...bottomCards] = cards;
-
   const leftBottomCard = bottomCards[0];
   const rightBottomCard = bottomCards[1];
 
   return (
     <Section>
-      <Card variant="heading">
-        <h1 className="text-heading">
-          {title.front} <span className="text-primary">{title.middle}</span> {title.end}
+      <Card variant='heading'>
+        <h1 className='text-heading'>
+          <RichText content={title} />
         </h1>
       </Card>
 
-      <Card variant="section" className="rounded-none ">
+      <Card variant='section' className='rounded-none'>
         <div>
-          <p className="font-xl mx-auto max-w-3xl block sm:hidden">{description.mobile}</p>
+          <p className='font-xl mx-auto block max-w-3xl sm:hidden'>{description.mobile}</p>
 
-          <p className="font-xl px-5 mx-auto lg:px-0 max-w-3xl hidden sm:block whitespace-pre-line">
+          <p className='font-xl mx-auto hidden max-w-3xl px-5 whitespace-pre-line sm:block lg:px-0'>
             {description.desktop}
           </p>
         </div>
       </Card>
 
-      <Card variant="section" className="relative flex flex-col  gap-5 items-center  ">
+      <Card variant='section' className='relative flex flex-col items-center gap-5'>
         {topCard && (
-          <div className="hidden lg:flex flex-col items-start justify-between text-left max-w-70 w-[25%] gap-5">
+          <div className='hidden w-[25%] max-w-70 flex-col items-start justify-between gap-5 text-left lg:flex'>
             <BoostPerformanceCardItem {...topCard} isIconShown={false} />
           </div>
         )}
 
-        <div className="w-full flex justify-center items-center">
+        <div className='flex w-full items-center justify-center'>
           <Image src={image.src} alt={image.alt} width={image.width} height={image.height} />
         </div>
 
-        <div className="hidden lg:flex justify-between items-start w-[85%] transform -translate-y-21  gap-10">
+        <div className='hidden w-[85%] -translate-y-21 transform items-start justify-between gap-10 lg:flex'>
           {leftBottomCard && (
-            <div className="flex flex-col justify-between items-start max-w-[320px] w-[30%] gap-5">
+            <div className='flex w-[30%] max-w-[320px] flex-col items-start justify-between gap-5'>
               <BoostPerformanceCardItem {...leftBottomCard} isIconShown={false} />
             </div>
           )}
 
           {rightBottomCard && (
-            <div className="flex flex-col justify-between items-start max-w-70 w-[28%] text-left gap-5">
+            <div className='flex w-[28%] max-w-70 flex-col items-start justify-between gap-5 text-left'>
               <BoostPerformanceCardItem {...rightBottomCard} isIconShown={false} />
             </div>
           )}
         </div>
 
-        <div className="block lg:hidden  w-full ">
-          <div className="flex flex-col gap-10">
+        <div className='block w-full lg:hidden'>
+          <div className='flex flex-col gap-10'>
             {cards.map((card, index) => (
               <BoostPerformanceCardItem key={`card-${index}`} isIconShown={true} {...card} />
             ))}

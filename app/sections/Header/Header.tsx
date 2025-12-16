@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import Link from "../../components/Link";
 import Logo from "../../components/Logo";
 import { Menu, X } from "lucide-react";
+import { ImageProps } from "next/image";
 export interface NavLinks {
   name: string;
   href: string;
@@ -14,15 +15,9 @@ export interface ButtonProps {
   color: "primary" | "secondary" | "tertiary" | "linkM";
 }
 export interface HeaderSectionProps {
-  logoImage: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
+  logoImage: ImageProps;
   navLinks: NavLinks[];
   button: ButtonProps;
-  buttonText?: string;
 }
 
 type HeaderProps = {
@@ -70,7 +65,12 @@ const HeaderSection = ({ isAuthenticated, navLinks, button }: HeaderProps & Head
         )}
         {!isAuthenticated && (
           <div className='flex flex-col gap-4 sm:hidden'>
-            <Link href='/login' variant='contained' color='secondary' className='flex w-20 items-center justify-center'>
+            <Link
+              href={button.href}
+              variant={button.variant}
+              color={button.color}
+              className='flex w-20 items-center justify-center'
+            >
               {button.name}
             </Link>
           </div>

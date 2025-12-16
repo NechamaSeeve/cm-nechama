@@ -1,12 +1,12 @@
-import SbHeroSection from '@/sections/Hero/mapper';
-import SbBoostPerformanceSection from '@/sections/BoostPerformance/mapper';
-import SbBuildingBlocksSection from '@/sections/BuildingBlocks/mapper';
-import SbThreeEasyStepsSection from '@/sections/ThreeEasySteps/mapper';
-import SbCallToActionSection from '@/sections/CallToAction/mapper';
-import { HomePageProps } from './homePageData';
+import SbHeroSection from "@/sections/Hero/mapper";
+import SbBoostPerformanceSection from "@/sections/BoostPerformance/mapper";
+import SbBuildingBlocksSection from "@/sections/BuildingBlocks/mapper";
+import SbThreeEasyStepsSection from "@/sections/ThreeEasySteps/mapper";
+import SbCallToActionSection from "@/sections/CallToAction/mapper";
+import { HomePageProps } from "./homePageData";
 
 export const Section = ({
-  section,
+  section
 }: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   section: { mapper: any; blok: object; isMapper?: boolean };
@@ -18,25 +18,25 @@ export const Section = ({
 export const sections = ({
   homePageData: {
     hero,
-    // boostPerformance,
-    // buildingBlocks,
-    // threeEasySteps,
-    // callToAction,
+    boostPerformance,
+    buildingBlocks,
+    threeEasySteps,
+    callToAction,
     joinWaitingListForm,
-    thankYouModal,
-  },
+    thankYouModal
+  }
 }: HomePageProps) => {
   return [
     {
       mapper: SbHeroSection,
-      blok: { ...hero, joinWaitingListForm, thankYouModal },
+      blok: { ...hero, joinWaitingListForm, thankYouModal }
     },
-    // { mapper: SbBoostPerformanceSection, blok: boostPerformance },
-    // { mapper: SbBuildingBlocksSection, blok: buildingBlocks },
-    // { mapper: SbThreeEasyStepsSection, blok: threeEasySteps },
-    // {
-    //   mapper: SbCallToActionSection,
-    //   blok: { ...callToAction, joinWaitingListForm, thankYouModal },
-    // },
+    { mapper: SbBoostPerformanceSection, blok: boostPerformance },
+    { mapper: SbBuildingBlocksSection, blok: buildingBlocks },
+    { mapper: SbThreeEasyStepsSection, blok: threeEasySteps },
+    {
+      mapper: SbCallToActionSection,
+      blok: { ...callToAction, joinWaitingListForm, thankYouModal }
+    }
   ];
 };

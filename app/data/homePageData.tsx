@@ -30,13 +30,18 @@ const joinWaitingListForm: JoinWaitingListFormProps = {
     text: "Join"
   },
   checkboxes: {
-    labels: {
-      firstLabel: "I agree to the ",
-      secondLabel: " Terms & Conditions ",
-      thirdLabel: " and the ",
-      fourthLabel: " Privacy Policy",
-      fifthLabel: "I want to subscribe to the newsletter"
-    }
+    items: [
+      {
+        label: {
+          text: 'I agree to the <a href="/privacy-policy" class="underline">privacy policy</a>.'
+        }
+      },
+      {
+        label: {
+          text: "I agree to receive communications from CampaignMeister."
+        }
+      }
+    ]
   }
 };
 

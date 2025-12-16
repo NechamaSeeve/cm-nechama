@@ -3,13 +3,11 @@ import Image, { ImageProps } from "next/image";
 import Section from "../../components/Section";
 import { JoinWaitingListFormProps } from "@/collection/forms/JoinWaitingListForm";
 import ThankYouModal, { ThankYouModalProps } from "@/collection/models/ThankYouModal";
+import { RichText } from "@/components/RichText";
 
 export interface CallToActionSectionProps {
-  title: {
-    first: string;
-    second: string;
-    third: string;
-  };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  title: any;
   isFormShown?: boolean;
 
   image: ImageProps;
@@ -36,7 +34,7 @@ const CallToActionSection = ({
         />
 
         <h1 className='text-heading text-primary z-10'>
-          {title.first} <span className='text-white'>{title.second}</span> {title.third}
+          <RichText content={title} />
         </h1>
 
         {isFormShown ? <JoinWaitingListForm {...joinWaitingListForm} /> : <ThankYouModal {...thankYouModal} />}

@@ -4,17 +4,16 @@ import Section from "../../components/Section";
 import JoinWaitingListForm from "../../collection/forms/JoinWaitingListForm";
 import ThankYouModal, { ThankYouModalProps } from "../../collection/models/ThankYouModal";
 import { JoinWaitingListFormProps } from "@/collection/forms/JoinWaitingListForm";
+import { RichText } from "@/components/RichText";
 
 export interface HeroSectionProps {
-  heading: {
-    primaryText: string;
-    secondaryText: string;
-  };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  heading: any;
   description: string;
   isFormShown?: boolean;
   image: ImageProps;
   joinWaitingListForm?: JoinWaitingListFormProps;
-  thankYouModal: ThankYouModalProps;
+  thankYouModal?: ThankYouModalProps;
 }
 
 const HeroSection = ({
@@ -29,9 +28,9 @@ const HeroSection = ({
     <Section>
       <div className='bg-tertiary relative mx-auto flex max-w-[1440px] flex-col justify-between gap-6 lg:flex-row lg:pt-[30px]'>
         <div className='z-10 flex w-full flex-1 flex-col gap-10 opacity-100 lg:w-auto lg:max-w-[501px]'>
-          <p className='text-heading text-left'>
-            <span className='text-primary'>{heading.primaryText}</span> {heading.secondaryText}{" "}
-          </p>
+          <div className='text-heading text-left'>
+            <RichText content={heading} />
+          </div>
           <p className='font-xl whitespace-pre-line'>{description}</p>
 
           <div className='flex justify-center'>

@@ -1,15 +1,15 @@
-import Link from '@/components/Link';
-import { NavSectionProps } from '../Footer';
+import Link from "@/components/Link";
+import { NavSectionProps } from "../Footer";
 
 const NavSection = ({ label, desktopLinks, mobileLinks, links }: NavSectionProps) => {
   return (
-    <div className="flex flex-col items-start gap-8 md:w-auto md:mt-0">
-      <span className="font-xl-med">{label}</span>
+    <div className='flex flex-col items-start gap-8 md:mt-0 md:w-auto'>
+      <span className='font-xl-med'>{label}</span>
 
       {desktopLinks?.length > 0 && (
-        <div className="hidden md:flex flex-col items-start gap-4">
+        <div className='hidden flex-col items-start gap-4 md:flex'>
           {desktopLinks.map((link, index) => (
-            <Link key={`link-${index}`} href={link.href} className="font-semi-bold" color="linkM">
+            <Link key={`link-${index}`} href={link.href} className='font-semi-bold' color='linkM'>
               {link.name}
             </Link>
           ))}
@@ -17,9 +17,9 @@ const NavSection = ({ label, desktopLinks, mobileLinks, links }: NavSectionProps
       )}
 
       {mobileLinks?.length > 0 && (
-        <div className="flex flex-col items-start gap-4 md:hidden">
+        <div className='flex flex-col items-start gap-4 md:hidden'>
           {mobileLinks.map((link, index) => (
-            <Link key={`link-${index}`} href={link.href} className="font-semi-bold" color="linkM">
+            <Link key={`link-${index}`} href={link.href} className='font-semi-bold' color='linkM'>
               {link.name}
             </Link>
           ))}
@@ -27,9 +27,9 @@ const NavSection = ({ label, desktopLinks, mobileLinks, links }: NavSectionProps
       )}
 
       {links?.length > 0 && (
-        <div className="flex flex-col items-start gap-4">
+        <div className='flex flex-col items-start gap-4'>
           {links.map((link, index) => (
-            <Link key={`link-${index}`} href={link.href} className="font-semi-bold" color="linkM">
+            <Link key={`link-${index}`} href={link.href} className='font-semi-bold' color='linkM'>
               {link.name}
             </Link>
           ))}

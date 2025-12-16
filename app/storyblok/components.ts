@@ -17,11 +17,9 @@ const components = {
   threeEasySteps: SbThreeEasyStepsSection,
   callToAction: SbCallToActionSection,
 
-  // TODO: Implement
   thankYouModal: mapThankYouModal,
   joinWaitingListForm: mapJoinWaitingListForm,
 
   footer: SbFooter
-  // Also header
 };
 export default components;
