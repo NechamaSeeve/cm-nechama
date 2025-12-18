@@ -10,8 +10,6 @@ const SbFooterSection = ({ blok, isMapper }: BlokComponent<Footer> & { isMapper?
     logoImage,
     brand_text_desktop,
     brand_text_mobile,
-    copyright,
-    copyrightMobile,
 
     navLinks,
     ...restOfProps
@@ -27,10 +25,7 @@ const SbFooterSection = ({ blok, isMapper }: BlokComponent<Footer> & { isMapper?
       }
     },
 
-    copyright: copyright,
-    copyrightMobile: copyrightMobile,
-
-    navLinks: (navLinks ?? []).map(mapNavSection)
+    navLinks: navLinks.map(mapNavSection)
   };
 
   if (isMapper) return mappedProps;

@@ -9,7 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@storyblok/react": "^5.4.19",
+    "@storyblok/react": "^5.4.20",
     "@storyblok/richtext": "^3.8.2",
     "class-variance-authority": "^0.7.1",
     "install": "^0.13.0",
@@ -17,7 +17,7 @@
     "next": "^16.0.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "storyblok-js-client": "^7.2.0",
+    "storyblok-js-client": "^7.2.1",
     "storyblok-rich-text-react-renderer": "^3.0.1",
     "tailwind-merge": "^3.3.1"
   },

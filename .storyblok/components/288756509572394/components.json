@@ -4,7 +4,7 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-02T03:48:23.832Z",
-    "updated_at": "2025-12-16T00:35:55.260Z",
+    "updated_at": "2025-12-16T18:11:05.528Z",
     "id": 118610754906185,
     "schema": {
       "description_mobile": {
@@ -29,7 +29,15 @@
         "type": "bloks",
         "pos": 6,
         "id": "oDU94gyHQG647vrbGyE7lg",
-        "required": true
+        "required": true,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "boostPerformanceCardItem"
+        ],
+        "component_denylist": [],
+        "minimum": 3,
+        "maximum": 3
       },
       "title": {
         "type": "richtext",
@@ -193,7 +201,7 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-07T17:25:30.014Z",
-    "updated_at": "2025-12-16T00:55:10.013Z",
+    "updated_at": "2025-12-16T19:54:15.866Z",
     "id": 120581038143586,
     "schema": {
       "image": {
@@ -220,19 +228,6 @@
           "joinWaitingListForm"
         ],
         "component_denylist": []
-      },
-      "thankYouModel": {
-        "type": "bloks",
-        "pos": 5,
-        "id": "0_e0myoUSnivzcqIpoVZxQ",
-        "required": true,
-        "maximum": 1,
-        "restrict_type": "",
-        "restrict_components": true,
-        "component_whitelist": [
-          "thankYouModel"
-        ],
-        "component_denylist": []
       }
     },
     "image": null,
@@ -256,13 +251,14 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-07T21:09:13.447Z",
-    "updated_at": "2025-12-07T21:09:28.995Z",
+    "updated_at": "2025-12-16T21:10:59.099Z",
     "id": 120636020529394,
     "schema": {
       "label": {
         "type": "richtext",
         "pos": 0,
-        "id": "NN067KKgSE-UIhpTanjEQQ"
+        "id": "NN067KKgSE-UIhpTanjEQQ",
+        "required": true
       }
     },
     "image": null,
@@ -411,18 +407,39 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-14T23:48:31.776Z",
-    "updated_at": "2025-12-15T19:06:08.116Z",
+    "updated_at": "2025-12-17T00:54:58.582Z",
     "id": 123152432245424,
     "schema": {
       "navLinks": {
         "type": "bloks",
         "pos": 0,
-        "id": "LNdGnQmnSNG3-kQD11AHhw"
+        "id": "LNdGnQmnSNG3-kQD11AHhw",
+        "required": true,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "navLink"
+        ],
+        "component_denylist": []
       },
       "logoImage": {
         "type": "asset",
         "pos": 2,
-        "id": "Mrsb2_onQCaqTiNObtbrbw"
+        "id": "Mrsb2_onQCaqTiNObtbrbw",
+        "required": true
+      },
+      "rightNavLinks": {
+        "type": "bloks",
+        "pos": 2,
+        "id": "5Q2Z6dXGSZ6p-5uU9mBttA",
+        "required": true,
+        "maximum": 1,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "navLink"
+        ],
+        "component_denylist": []
       }
     },
     "image": null,
@@ -446,7 +463,7 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-11-26T18:37:50.162Z",
-    "updated_at": "2025-12-15T21:39:24.380Z",
+    "updated_at": "2025-12-16T19:54:05.588Z",
     "id": 116705976989671,
     "schema": {
       "description": {
@@ -479,20 +496,6 @@
         ],
         "component_denylist": [],
         "required": true
-      },
-      "thankYouModal": {
-        "type": "bloks",
-        "pos": 6,
-        "id": "SnIB-odvTlygGaJHrktL6Q",
-        "maximum": 1,
-        "required": false,
-        "tooltip": false,
-        "restrict_type": "",
-        "restrict_components": true,
-        "component_whitelist": [
-          "thankYouModel"
-        ],
-        "component_denylist": []
       }
     },
     "image": null,
@@ -516,7 +519,7 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-07T17:32:47.814Z",
-    "updated_at": "2025-12-16T03:16:49.716Z",
+    "updated_at": "2025-12-16T21:03:57.379Z",
     "id": 120582831380580,
     "schema": {
       "placeholder": {
@@ -531,15 +534,30 @@
         "id": "cksPjrF_SpCSy2TjPvNu-g",
         "required": true
       },
+      "successMessage": {
+        "type": "bloks",
+        "pos": 4,
+        "id": "k5zaaVEKSFqB5SCj6mt5zw",
+        "required": true,
+        "maximum": 1,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "thankYouModal"
+        ],
+        "component_denylist": []
+      },
       "checkbox": {
         "type": "bloks",
         "pos": 8,
-        "id": "DvzHv4QzRGqN5O9Um9lxRA"
+        "id": "DvzHv4QzRGqN5O9Um9lxRA",
+        "required": true
       },
       "title": {
         "type": "richtext",
         "pos": 9,
-        "id": "BLhehQnORVSXXDuZ_tFclg"
+        "id": "BLhehQnORVSXXDuZ_tFclg",
+        "required": true
       }
     },
     "image": null,
@@ -600,18 +618,20 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-14T23:49:48.775Z",
-    "updated_at": "2025-12-14T23:50:24.521Z",
+    "updated_at": "2025-12-17T00:29:40.920Z",
     "id": 123152747629233,
     "schema": {
       "name": {
         "type": "text",
         "pos": 0,
-        "id": "Y-HOXuIDR--AsNK4CBs76w"
+        "id": "Y-HOXuIDR--AsNK4CBs76w",
+        "required": true
       },
       "href": {
         "type": "multilink",
         "pos": 1,
-        "id": "yeKQ5Lt3QZuofkprRFz2HQ"
+        "id": "yeKQ5Lt3QZuofkprRFz2HQ",
+        "required": true
       }
     },
     "image": null,
@@ -800,24 +820,48 @@
     "metadata": {}
   },
   {
-    "name": "thankYouModel",
+    "name": "TermsAndPolicy",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-17T01:34:31.915Z",
+    "updated_at": "2025-12-17T17:29:14.023Z",
+    "id": 123886272170313,
+    "schema": {
+      "text": {
+        "type": "richtext",
+        "pos": 0,
+        "id": "cYBc-ehbRHiM6ScJyT_YGg",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "TermsAndPolicy",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "thankYouModal",
     "display_name": null,
     "description": "",
     "created_at": "2025-12-07T22:51:22.425Z",
-    "updated_at": "2025-12-12T05:30:59.728Z",
+    "updated_at": "2025-12-16T19:39:35.164Z",
     "id": 120661124819219,
     "schema": {
-      "headingText": {
-        "type": "text",
-        "pos": 0,
-        "id": "BsAQz7I-SwegxRhB2N88aw",
-        "max_length": 0,
-        "required": true
-      },
-      "headingTextSecondary": {
-        "type": "text",
+      "heading": {
+        "type": "richtext",
         "pos": 1,
-        "id": "WJcQWKjkS0qGOVuPnpienQ",
+        "id": "hwRJxJeoS36STEbU2jRAwg",
         "required": true
       },
       "image": {
@@ -834,7 +878,7 @@
     "is_nestable": true,
     "all_presets": [],
     "preset_id": null,
-    "real_name": "thankYouModel",
+    "real_name": "thankYouModal",
     "component_group_uuid": null,
     "color": null,
     "icon": null,
@@ -848,7 +892,7 @@
     "display_name": null,
     "description": "",
     "created_at": "2025-12-07T04:52:03.601Z",
-    "updated_at": "2025-12-16T05:51:01.527Z",
+    "updated_at": "2025-12-16T18:00:20.395Z",
     "id": 120395872683757,
     "schema": {
       "steps": {
@@ -866,7 +910,8 @@
       "title": {
         "type": "richtext",
         "pos": 2,
-        "id": "RdmYBhtIR_6M7OnAnCoXwg"
+        "id": "RdmYBhtIR_6M7OnAnCoXwg",
+        "required": true
       }
     },
     "image": null,

@@ -18,39 +18,42 @@ import { CallToActionSectionProps } from "@/sections/CallToAction";
 import { JoinWaitingListFormProps } from "@/collection/forms/JoinWaitingListForm";
 import { ThankYouModalProps } from "@/collection/models/ThankYouModal";
 
-const joinWaitingListForm: JoinWaitingListFormProps = {
-  title: {
-    first: "Join",
-    second: "waiting list for access"
-  },
-  placeholder: {
-    email: "Enter email"
-  },
-  button: {
-    text: "Join"
-  },
-  checkboxes: {
-    items: [
-      {
-        label: {
-          text: 'I agree to the <a href="/privacy-policy" class="underline">privacy policy</a>.'
-        }
-      },
-      {
-        label: {
-          text: "I agree to receive communications from CampaignMeister."
-        }
-      }
-    ]
-  }
-};
+// const joinWaitingListForm: JoinWaitingListFormProps = {
+//   title: {
+//     first: "Join",
+//     second: "waiting list for access"
+//   },
+//   placeholder: {
+//     email: "Enter email"
+//   },
+//   button: {
+//     text: "Join"
+//   },
+//   checkboxes: {
+//     items: [
+//       {
+//         label: {
+//           text: 'I agree to the <a href="/privacy-policy" class="underline">privacy policy</a>.'
+//         }
+//       },
+//       {
+//         label: {
+//           text: "I agree to receive communications from CampaignMeister."
+//         }
+//       }
+//     ]
+//   }
+// };
 
-const thankYouModal: ThankYouModalProps = {
-  heading: {
-    text: "Thank you",
-    textSecondary: "for joining "
-  }
-};
+// const thankYouModal: ThankYouModalProps = {
+//   heading:
+//   image: {
+//     src: "/ThankYouImage.png",
+//     alt: "Thank You Image",
+//     width: 150,
+//     height: 150
+//   }
+// };
 export interface HomePageProps {
   homePageData: {
     hero: HeroSectionProps;
@@ -76,9 +79,9 @@ const homePageData = {
       width: 740,
       height: 498
     },
-    isFormShown: true,
-    joinWaitingListForm,
-    thankYouModal
+    isFormShown: true
+    // joinWaitingListForm
+    // thankYouModal
   },
   boostPerformance: {
     title: {
@@ -229,13 +232,13 @@ const homePageData = {
       alt: "Data Background",
       width: 88.47,
       height: 373.24
-    },
-    joinWaitingListForm: joinWaitingListForm,
-    thankYouModal: thankYouModal
-  },
+    }
+    // joinWaitingListForm: joinWaitingListForm
+    // thankYouModal: thankYouModal
+  }
 
-  joinWaitingListForm: joinWaitingListForm,
-  thankYouModal: thankYouModal
+  // joinWaitingListForm: joinWaitingListForm
+  // thankYouModal: thankYouModal
 };
 
 export default homePageData;

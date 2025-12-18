@@ -7,7 +7,9 @@ import Page from "@/components/Page";
 import SbFooter from "@/sections/Footer/mapper";
 import SbHeaderSection from "@/sections/Header/mapper";
 import { mapJoinWaitingListForm } from "@/components/mapForm";
-import { mapThankYouModal } from "@/components/mapModel";
+import { mapThankYouModal } from "@/components/mapModal";
+import SbTermsAndPolicy from "@/components/SbTermsAndPolicy";
+
 const components = {
   page: Page,
   header: SbHeaderSection,
@@ -20,6 +22,7 @@ const components = {
   thankYouModal: mapThankYouModal,
   joinWaitingListForm: mapJoinWaitingListForm,
 
-  footer: SbFooter
+  footer: SbFooter,
+  TermsAndPolicy: SbTermsAndPolicy
 };
 export default components;

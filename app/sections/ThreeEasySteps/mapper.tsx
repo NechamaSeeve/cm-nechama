@@ -11,11 +11,10 @@ export interface SbThreeEasyStepsSectionProps {
 }
 
 const SbThreeEasyStepsSection = ({ blok, isMapper }: BlokComponent<ThreeEasySteps> & { isMapper?: boolean }) => {
-  const { title, steps, ...restOfProps } = blok;
+  const { steps, ...restOfProps } = blok;
 
   const mappedProps: ThreeEasyStepsSectionProps = {
     ...restOfProps,
-    title: title,
     steps: steps.map(mapThreeEasySteps)
   };
   if (isMapper) return mappedProps;

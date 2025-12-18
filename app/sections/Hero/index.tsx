@@ -2,28 +2,18 @@
 import Image, { ImageProps } from "next/image";
 import Section from "../../components/Section";
 import JoinWaitingListForm from "../../collection/forms/JoinWaitingListForm";
-import ThankYouModal, { ThankYouModalProps } from "../../collection/models/ThankYouModal";
 import { JoinWaitingListFormProps } from "@/collection/forms/JoinWaitingListForm";
 import { RichText } from "@/components/RichText";
+import type { StoryblokRichtext } from "../../../.storyblok/types/storyblok";
 
 export interface HeroSectionProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  heading: any;
+  heading: StoryblokRichtext;
   description: string;
-  isFormShown?: boolean;
   image: ImageProps;
-  joinWaitingListForm?: JoinWaitingListFormProps;
-  thankYouModal?: ThankYouModalProps;
+  joinWaitingListForm: JoinWaitingListFormProps;
 }
 
-const HeroSection = ({
-  heading,
-  description,
-  isFormShown,
-  image,
-  joinWaitingListForm,
-  thankYouModal
-}: HeroSectionProps) => {
+const HeroSection = ({ heading, description, image, joinWaitingListForm }: HeroSectionProps) => {
   return (
     <Section>
       <div className='bg-tertiary relative mx-auto flex max-w-[1440px] flex-col justify-between gap-6 lg:flex-row lg:pt-[30px]'>
@@ -34,7 +24,7 @@ const HeroSection = ({
           <p className='font-xl whitespace-pre-line'>{description}</p>
 
           <div className='flex justify-center'>
-            {isFormShown ? <JoinWaitingListForm {...joinWaitingListForm} /> : <ThankYouModal {...thankYouModal} />}
+            <JoinWaitingListForm {...joinWaitingListForm} />
           </div>
         </div>
 

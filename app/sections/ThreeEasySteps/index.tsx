@@ -4,6 +4,7 @@ import Card from "../../components/Card";
 import { ImageProps } from "next/image";
 import Section from "../../components/Section";
 import { RichText } from "@/components/RichText";
+import type { StoryblokRichtext } from "../../../.storyblok/types/storyblok";
 
 export interface ThreeEasyStepsItemProps {
   image: ImageProps;
@@ -13,8 +14,7 @@ export interface ThreeEasyStepsItemProps {
   description: string;
 }
 export interface ThreeEasyStepsSectionProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  title: any;
+  title: StoryblokRichtext;
   steps: ThreeEasyStepsItemProps[];
 }
 

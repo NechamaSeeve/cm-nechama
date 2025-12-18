@@ -2,25 +2,21 @@ import JoinWaitingListForm from "@/collection/forms/JoinWaitingListForm";
 import Image, { ImageProps } from "next/image";
 import Section from "../../components/Section";
 import { JoinWaitingListFormProps } from "@/collection/forms/JoinWaitingListForm";
-import ThankYouModal, { ThankYouModalProps } from "@/collection/models/ThankYouModal";
+
 import { RichText } from "@/components/RichText";
+import type { StoryblokRichtext } from "../../../.storyblok/types/storyblok";
 
 export interface CallToActionSectionProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  title: any;
-  isFormShown?: boolean;
-
+  title: StoryblokRichtext;
   image: ImageProps;
-  joinWaitingListForm?: JoinWaitingListFormProps;
-  thankYouModal?: ThankYouModalProps;
+  joinWaitingListForm: JoinWaitingListFormProps;
 }
 
 const CallToActionSection = ({
   title,
-  isFormShown = true,
+
   joinWaitingListForm,
-  image,
-  thankYouModal
+  image
 }: CallToActionSectionProps) => {
   return (
     <Section>
@@ -37,7 +33,7 @@ const CallToActionSection = ({
           <RichText content={title} />
         </h1>
 
-        {isFormShown ? <JoinWaitingListForm {...joinWaitingListForm} /> : <ThankYouModal {...thankYouModal} />}
+        <JoinWaitingListForm {...joinWaitingListForm} />
       </div>
     </Section>
   );

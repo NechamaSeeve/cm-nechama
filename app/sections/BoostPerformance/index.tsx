@@ -4,6 +4,7 @@ import Card from "@/components/Card";
 import Section from "@/components/Section";
 import BoostPerformanceCardItem from "./BoostPerformanceComponents/CardItem";
 import { RichText } from "@/components/RichText";
+import type { StoryblokRichtext } from "../../../.storyblok/types/storyblok";
 
 export interface BoostPerformanceCard {
   image?: ImageProps;
@@ -12,8 +13,7 @@ export interface BoostPerformanceCard {
   isIconShown?: boolean;
 }
 export interface BoostPerformanceSectionProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  title: any;
+  title: StoryblokRichtext;
   description: {
     mobile: string;
     desktop: string;

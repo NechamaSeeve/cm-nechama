@@ -5,19 +5,10 @@ import { BlokComponent } from "../../../types/sb-types";
 import { mapBuildingBlockCard } from "@/components/mapBuildingBlock";
 
 const SbBuildingBlocksSection = ({ blok, isMapper }: BlokComponent<BuildingBlock> & { isMapper?: boolean }) => {
-  const {
-    titleDesktop,
-    titleMobile,
-
-    buildBlockCard,
-    ...restOfProps
-  } = blok;
+  const { buildBlockCard, ...restOfProps } = blok;
 
   const mappedProps: BuildingBlocksSectionProps = {
     ...restOfProps,
-
-    titleDesktop: titleDesktop,
-    titleMobile: titleMobile,
 
     cards: buildBlockCard.map(mapBuildingBlockCard)
   };

@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 :root {
   --background: #ffffff;
@@ -102,5 +102,64 @@ body {
     color: white;
     line-height: 100%;
     letter-spacing: 0px;
+  }
+}
+@layer components {
+  /* Legal / Terms / Privacy RichText */
+  .legal-content h1 {
+    font-family: var(--font-barlow), Arial, Helvetica, sans-serif;
+    font-weight: 500; /* Medium */
+    font-size: 32px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    margin-bottom: 24px;
+  }
+
+  .legal-content h2 {
+    font-family: var(--font-barlow), Arial, Helvetica, sans-serif;
+    font-weight: 500; /* Medium */
+    font-size: 24px;
+    line-height: 140%;
+    letter-spacing: 0px;
+    margin-top: 32px;
+    margin-bottom: 16px;
+  }
+  .legal-content p {
+    font-family: var(--font-barlow), Arial, Helvetica, sans-serif;
+    font-weight: 400; /* Regular */
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0px;
+    margin-bottom: 16px;
+  }
+  .legal-content a,
+  .legal-content span.underline {
+    font-family: var(--font-barlow), Arial, Helvetica, sans-serif;
+    font-weight: 400; /* Regular */
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0px;
+    text-decoration: underline solid;
+    color: var(--color-linkM);
+  }
+  .legal-content .font-semi-bold {
+    font-family: var(--font-barlow);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 140%;
+  }
+  .legal-content .font-sm {
+    font-family: var(--font-barlow), Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 140%;
+  }
+
+  .legal-content .font-sm-underline {
+    font-family: var(--font-barlow), Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 140%;
+    text-decoration: underline solid;
   }
 }

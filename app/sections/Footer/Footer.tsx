@@ -2,6 +2,7 @@ import Logo from "../../components/Logo";
 import NavSection from "./FooerComponents/NavSection";
 import { ImageProps } from "next/image";
 import { RichText } from "@/components/RichText";
+import type { StoryblokRichtext } from "../../../.storyblok/types/storyblok";
 
 export interface FooterSectionProps {
   branding: {
@@ -12,10 +13,8 @@ export interface FooterSectionProps {
     };
   };
   navLinks: NavSectionProps[];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  copyright: any;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  copyrightMobile: any;
+  copyright: StoryblokRichtext;
+  copyrightMobile: StoryblokRichtext;
 }
 export interface NavSectionProps {
   label: string;

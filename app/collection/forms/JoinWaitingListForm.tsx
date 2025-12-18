@@ -4,29 +4,42 @@ import Button from "../../components/Button";
 import TextInput from "../../components/TextInput";
 import Checkbox from "../../components/CheckBox";
 import { RichText } from "@/components/RichText";
+import type { StoryblokRichtext } from "../../../.storyblok/types/storyblok";
+import ThankYouModal from "../models/ThankYouModal";
+import { ImageProps } from "next/image";
 
 export interface JoinWaitingListFormProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  title?: any;
-  placeholder?: {
+  successMessage: {
+    heading: StoryblokRichtext;
+    image: ImageProps;
+  };
+  title: StoryblokRichtext;
+  placeholder: {
     email: string;
   };
-  button?: {
+  button: {
     text: string;
   };
-  checkboxes?: {
+  checkboxes: {
     items: {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      label: any;
+      label: StoryblokRichtext;
     }[];
   };
 }
 
 const JoinWaitingListForm = (props: JoinWaitingListFormProps) => {
-  const { title, placeholder, button, checkboxes } = props;
+  const { title, placeholder, button, checkboxes, successMessage } = props;
   const [value, setValue] = useState("");
+  const [submitted, setSubmitted] = useState(false);
   const [checked, setChecked] = useState<boolean[]>(new Array(checkboxes?.items.length || 0).fill(false));
 
+  if (submitted) {
+    return (
+      <div className='flex w-full justify-center'>
+        <ThankYouModal {...successMessage} />
+      </div>
+    );
+  }
   return (
     <form className={`bg-secondary flex w-full max-w-130 flex-col gap-4 rounded-2xl p-5 shadow-md backdrop-blur-sm`}>
       <h2 className='text-title w-full text-white'>
