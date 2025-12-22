@@ -1,0 +1,933 @@
+[
+  {
+    "name": "boostPerformance",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-02T03:48:23.832Z",
+    "updated_at": "2025-12-16T18:11:05.528Z",
+    "id": 118610754906185,
+    "schema": {
+      "description_mobile": {
+        "type": "textarea",
+        "pos": 3,
+        "id": "_PdpMlXkQBqGWcyOP25Xzg",
+        "required": true
+      },
+      "description_desktop": {
+        "type": "textarea",
+        "pos": 4,
+        "id": "q1DgW2WAQ5ajiBD1g6x7Gg",
+        "required": true
+      },
+      "image": {
+        "type": "asset",
+        "pos": 5,
+        "id": "ToMfeuB7R0-BTOAIZIOe7A",
+        "required": true
+      },
+      "cards": {
+        "type": "bloks",
+        "pos": 6,
+        "id": "oDU94gyHQG647vrbGyE7lg",
+        "required": true,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "boostPerformanceCardItem"
+        ],
+        "component_denylist": [],
+        "minimum": 3,
+        "maximum": 3
+      },
+      "title": {
+        "type": "richtext",
+        "pos": 7,
+        "id": "KlR_14smRgWlYttqKzHKXA",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "boostPerformance",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "boostPerformanceCardItem",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-02T03:54:41.505Z",
+    "updated_at": "2025-12-03T23:25:09.550Z",
+    "id": 118612301850733,
+    "schema": {
+      "title": {
+        "type": "text",
+        "pos": 1,
+        "id": "u3EJViBFQf2ySf8ZRI7fUg",
+        "required": true
+      },
+      "description": {
+        "type": "textarea",
+        "pos": 2,
+        "id": "ds91F3sKTiiNPnco0pjVEQ",
+        "required": true
+      },
+      "image": {
+        "type": "asset",
+        "pos": 2,
+        "id": "iK2YJHw2RoqKKJEOJAnzEg"
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "boostPerformanceCardItem",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "buildingBlock",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-07T03:11:10.106Z",
+    "updated_at": "2025-12-16T06:10:05.857Z",
+    "id": 120371077560041,
+    "schema": {
+      "buildBlockCard": {
+        "type": "bloks",
+        "pos": 6,
+        "id": "zrZXRUSDSx2mkTuiv8WHzw",
+        "required": true,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "buildingBlockCard"
+        ],
+        "component_denylist": []
+      },
+      "titleDesktop": {
+        "type": "richtext",
+        "pos": 7,
+        "id": "VPilOd_bSYmaUISG1RyY-g",
+        "required": true
+      },
+      "titleMobile": {
+        "type": "richtext",
+        "pos": 8,
+        "id": "UpWOoEmPS9CbQHyAav29ag",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "buildingBlock",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "buildingBlockCard",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-07T03:14:11.311Z",
+    "updated_at": "2025-12-16T06:10:25.991Z",
+    "id": 120371819775722,
+    "schema": {
+      "image": {
+        "type": "asset",
+        "pos": 0,
+        "id": "jlccG_d7TgOGzm0RA_CkRQ",
+        "required": true
+      },
+      "title": {
+        "type": "text",
+        "pos": 1,
+        "id": "cnfjq6xSRy6x_LzdrzIxTA",
+        "required": true
+      },
+      "description": {
+        "type": "textarea",
+        "pos": 2,
+        "id": "IseeBEIdSmS_b9DGnGOp6Q",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "buildingBlockCard",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "callToAction",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-07T17:25:30.014Z",
+    "updated_at": "2025-12-16T19:54:15.866Z",
+    "id": 120581038143586,
+    "schema": {
+      "image": {
+        "type": "asset",
+        "pos": 3,
+        "id": "jfbraJiBRJm3eusMKAW37w",
+        "required": true
+      },
+      "title": {
+        "type": "richtext",
+        "pos": 3,
+        "id": "KrAV_8kxRfGaGEMqbU1jIw",
+        "required": true
+      },
+      "joinWaitingListForm": {
+        "type": "bloks",
+        "pos": 4,
+        "id": "25QttHaJRheLildnMY5iAw",
+        "required": true,
+        "maximum": 1,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "joinWaitingListForm"
+        ],
+        "component_denylist": []
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "callToAction",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "checkboxes",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-07T21:09:13.447Z",
+    "updated_at": "2025-12-16T21:10:59.099Z",
+    "id": 120636020529394,
+    "schema": {
+      "label": {
+        "type": "richtext",
+        "pos": 0,
+        "id": "NN067KKgSE-UIhpTanjEQQ",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "checkboxes",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "feature",
+    "display_name": null,
+    "description": null,
+    "created_at": "2025-11-26T04:58:07.790Z",
+    "updated_at": "2025-11-26T04:58:07.790Z",
+    "id": 116504525994633,
+    "schema": {
+      "name": {
+        "type": "text",
+        "id": "_jKDtlhTRDCTUUmR5Szjtg"
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "feature",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "footer",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-08T17:22:41.703Z",
+    "updated_at": "2025-12-16T06:57:31.210Z",
+    "id": 120934243141831,
+    "schema": {
+      "logoImage": {
+        "type": "asset",
+        "pos": 0,
+        "id": "gFfg02MXSRGZ_OoCTNvb3g",
+        "required": true
+      },
+      "brand_text_desktop": {
+        "type": "text",
+        "pos": 1,
+        "id": "LGOsTh-RSx2kQien1i3sjw",
+        "required": true
+      },
+      "brand_text_mobile": {
+        "type": "text",
+        "pos": 2,
+        "id": "7VuK0zGOSOS0msxFSh2RTw",
+        "required": true
+      },
+      "navLinks": {
+        "type": "bloks",
+        "pos": 3,
+        "id": "xHmbBRMvTGmwA7KnhBSAOA",
+        "required": true,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "nav-section"
+        ],
+        "component_denylist": []
+      },
+      "copyright": {
+        "type": "richtext",
+        "pos": 9,
+        "id": "0bvgDT_zRW2OCUTTr5h7bA",
+        "required": true
+      },
+      "copyrightMobile": {
+        "type": "richtext",
+        "pos": 10,
+        "id": "ufMaLW8aQRq5byrP-2n1qQ",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "footer",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "grid",
+    "display_name": null,
+    "description": null,
+    "created_at": "2025-11-26T04:58:07.779Z",
+    "updated_at": "2025-11-26T04:58:07.779Z",
+    "id": 116504525949576,
+    "schema": {
+      "columns": {
+        "type": "bloks",
+        "id": "zL41bwq9RriuJ4FtcAkSxw"
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "grid",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "header",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-14T23:48:31.776Z",
+    "updated_at": "2025-12-17T00:54:58.582Z",
+    "id": 123152432245424,
+    "schema": {
+      "navLinks": {
+        "type": "bloks",
+        "pos": 0,
+        "id": "LNdGnQmnSNG3-kQD11AHhw",
+        "required": true,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "navLink"
+        ],
+        "component_denylist": []
+      },
+      "logoImage": {
+        "type": "asset",
+        "pos": 2,
+        "id": "Mrsb2_onQCaqTiNObtbrbw",
+        "required": true
+      },
+      "rightNavLinks": {
+        "type": "bloks",
+        "pos": 2,
+        "id": "5Q2Z6dXGSZ6p-5uU9mBttA",
+        "required": true,
+        "maximum": 1,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "navLink"
+        ],
+        "component_denylist": []
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "header",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "Hero",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-11-26T18:37:50.162Z",
+    "updated_at": "2025-12-16T19:54:05.588Z",
+    "id": 116705976989671,
+    "schema": {
+      "description": {
+        "type": "text",
+        "pos": 2,
+        "id": "nvck0kisSFaUZty7kJqsUQ",
+        "required": true
+      },
+      "image": {
+        "type": "asset",
+        "pos": 3,
+        "id": "kMbIvjqzRxy5vj9JjCWlTA",
+        "required": true
+      },
+      "heading": {
+        "type": "richtext",
+        "pos": 4,
+        "id": "DpJtEk8_Tqu3w1aiYoQOvQ",
+        "required": true
+      },
+      "joinWaitingListForm": {
+        "type": "bloks",
+        "pos": 5,
+        "id": "cYpGRLgbTs6Dez2PwG_ZxQ",
+        "maximum": 1,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "joinWaitingListForm"
+        ],
+        "component_denylist": [],
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Hero",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "joinWaitingListForm",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-07T17:32:47.814Z",
+    "updated_at": "2025-12-16T21:03:57.379Z",
+    "id": 120582831380580,
+    "schema": {
+      "placeholder": {
+        "type": "text",
+        "pos": 2,
+        "id": "9xpDp6efT0WVAxbd0srQkA",
+        "required": true
+      },
+      "button_text": {
+        "type": "text",
+        "pos": 3,
+        "id": "cksPjrF_SpCSy2TjPvNu-g",
+        "required": true
+      },
+      "successMessage": {
+        "type": "bloks",
+        "pos": 4,
+        "id": "k5zaaVEKSFqB5SCj6mt5zw",
+        "required": true,
+        "maximum": 1,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "thankYouModal"
+        ],
+        "component_denylist": []
+      },
+      "checkbox": {
+        "type": "bloks",
+        "pos": 8,
+        "id": "DvzHv4QzRGqN5O9Um9lxRA",
+        "required": true
+      },
+      "title": {
+        "type": "richtext",
+        "pos": 9,
+        "id": "BLhehQnORVSXXDuZ_tFclg",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "joinWaitingListForm",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "linkItem",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-08T17:34:52.386Z",
+    "updated_at": "2025-12-14T19:35:28.504Z",
+    "id": 120937236023502,
+    "schema": {
+      "text": {
+        "type": "text",
+        "pos": 0,
+        "id": "9iWtcYIgQ4adFiMj4bspDg",
+        "required": true
+      },
+      "href": {
+        "type": "text",
+        "pos": 1,
+        "id": "bJHtyhUkSuSz2yhLHwD8dg",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "linkItem",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "navLink",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-14T23:49:48.775Z",
+    "updated_at": "2025-12-17T00:29:40.920Z",
+    "id": 123152747629233,
+    "schema": {
+      "name": {
+        "type": "text",
+        "pos": 0,
+        "id": "Y-HOXuIDR--AsNK4CBs76w",
+        "required": true
+      },
+      "href": {
+        "type": "multilink",
+        "pos": 1,
+        "id": "yeKQ5Lt3QZuofkprRFz2HQ",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "navLink",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "nav-section",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-08T17:33:32.738Z",
+    "updated_at": "2025-12-16T06:20:23.038Z",
+    "id": 120936909781196,
+    "schema": {
+      "label": {
+        "type": "text",
+        "pos": 0,
+        "id": "ZNC1nKLBTmOYTcH83LxbGA",
+        "required": true
+      },
+      "desktopLinks": {
+        "type": "bloks",
+        "pos": 1,
+        "id": "7Y9LlIGdRXWQ74H14noIvw",
+        "required": false
+      },
+      "mobileLinks": {
+        "type": "bloks",
+        "pos": 2,
+        "id": "s5pdHiyFRIK3qEBf4Qc3VA",
+        "required": false,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "linkItem"
+        ],
+        "component_denylist": []
+      },
+      "links": {
+        "type": "bloks",
+        "pos": 3,
+        "id": "quLOHb6zTTeXOVL8aGJFsQ",
+        "required": false
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "nav-section",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "page",
+    "display_name": null,
+    "description": null,
+    "created_at": "2025-11-26T04:58:07.755Z",
+    "updated_at": "2025-12-16T05:55:41.853Z",
+    "id": 116504525851270,
+    "schema": {
+      "body": {
+        "type": "bloks",
+        "id": "Mx2ytBERRDS1tISvc___ZQ",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": true,
+    "preview_tmpl": null,
+    "is_nestable": false,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "page",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "steps",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-07T04:52:40.358Z",
+    "updated_at": "2025-12-16T05:58:56.550Z",
+    "id": 120396023232238,
+    "schema": {
+      "image": {
+        "type": "asset",
+        "pos": 0,
+        "id": "PRvQ9du8Q_6hGQTXh_4fSw",
+        "required": true
+      },
+      "title": {
+        "type": "text",
+        "pos": 2,
+        "id": "3o2jnJhgQECPi7fH7vZA8Q",
+        "required": true
+      },
+      "imageNumber": {
+        "type": "asset",
+        "pos": 2,
+        "id": "0TiT7PsOSvWvme4YHe9Q8Q",
+        "required": true
+      },
+      "subtitle": {
+        "type": "text",
+        "pos": 3,
+        "id": "ogzRCiYzQOer4436LW7zhg",
+        "required": true
+      },
+      "description": {
+        "type": "textarea",
+        "pos": 4,
+        "id": "xk-QNE3uSoGgP_yzf3SjkA",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "steps",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "teaser",
+    "display_name": null,
+    "description": null,
+    "created_at": "2025-11-26T04:58:07.768Z",
+    "updated_at": "2025-11-26T04:58:07.768Z",
+    "id": 116504525904519,
+    "schema": {
+      "headline": {
+        "type": "text",
+        "id": "Rr83GI7-RMKDANkBO_u6eg"
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "teaser",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "TermsAndPolicy",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-17T01:34:31.915Z",
+    "updated_at": "2025-12-17T17:29:14.023Z",
+    "id": 123886272170313,
+    "schema": {
+      "text": {
+        "type": "richtext",
+        "pos": 0,
+        "id": "cYBc-ehbRHiM6ScJyT_YGg",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "TermsAndPolicy",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "thankYouModal",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-07T22:51:22.425Z",
+    "updated_at": "2025-12-16T19:39:35.164Z",
+    "id": 120661124819219,
+    "schema": {
+      "heading": {
+        "type": "richtext",
+        "pos": 1,
+        "id": "hwRJxJeoS36STEbU2jRAwg",
+        "required": true
+      },
+      "image": {
+        "type": "asset",
+        "pos": 2,
+        "id": "Fgef2tiqS32cb1AoLzuXHQ",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "thankYouModal",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "threeEasySteps",
+    "display_name": null,
+    "description": "",
+    "created_at": "2025-12-07T04:52:03.601Z",
+    "updated_at": "2025-12-16T18:00:20.395Z",
+    "id": 120395872683757,
+    "schema": {
+      "steps": {
+        "type": "bloks",
+        "pos": 2,
+        "id": "ZeimvshvSWet7SYvZ713TA",
+        "required": true,
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "steps"
+        ],
+        "component_denylist": []
+      },
+      "title": {
+        "type": "richtext",
+        "pos": 2,
+        "id": "RdmYBhtIR_6M7OnAnCoXwg",
+        "required": true
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "threeEasySteps",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": null,
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  }
+]

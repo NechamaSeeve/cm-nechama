@@ -16,6 +16,16 @@ const nextConfig = {
       },
     },
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'a.storyblok.com',
+        port: '', // leave empty for default
+        pathname: '/**', // allow all paths
+      },
+    ],
+  },
 };
 
 module.exports = nextConfig;

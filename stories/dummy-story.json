@@ -1,0 +1,57 @@
+{
+  "story": {
+    "content": {
+      "component": "page",
+      "sections": [
+        {
+          "component": "hero",
+          "heading_primaryText": "Test Hero",
+          "heading_secondaryText": "Subheading",
+          "description": "This is a test hero section",
+          "image": {
+            "filename": "/default.png",
+            "alt": "Default Image"
+          },
+          "isFormShown": true,
+          "joinWaitingListForm": {
+            "title": {
+              "first": "Join",
+              "second": "waiting list for access"
+            },
+            "placeholder": {
+              "email": "Enter email"
+            },
+            "button": {
+              "text": "Join"
+            },
+            "checkboxes": {
+              "labels": {
+                "firstLabel": "I agree to the ",
+                "secondLabel": " Terms & Conditions ",
+                "thirdLabel": " and the ",
+                "fourthLabel": " Privacy Policy",
+                "fifthLabel": "I want to subscribe to the newsletter"
+              }
+            }
+          },
+          "thankYouModal": {
+            "heading": {
+              "text": "Thank you",
+              "textSecondary": "for joining "
+            }
+          }
+        },
+        {
+          "component": "boostPerformanceSection",
+          "title": {
+            "front": "How to",
+            "middle": "boost your performance",
+            "end": "with flawless data"
+          },
+          "description": "Some description here",
+          "cards": []
+        }
+      ]
+    }
+  }
+}
