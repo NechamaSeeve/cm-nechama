@@ -4,7 +4,6 @@ import { TermsAndPolicy } from "../../.storyblok/types/288756509572394/storyblok
 
 const SbTermsAndPolicy = ({ blok }: { blok: TermsAndPolicy }) => {
   const { text } = blok;
-
   return (
     <Section>
       <div className='legal-content'>
