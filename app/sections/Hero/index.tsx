@@ -5,6 +5,7 @@ import JoinWaitingListForm from "../../collection/forms/JoinWaitingListForm";
 import { JoinWaitingListFormProps } from "@/collection/forms/JoinWaitingListForm";
 import { RichText } from "@/components/RichText";
 import type { StoryblokRichtext } from "../../../.storyblok/types/storyblok";
+import { withVisualEditor } from "@/storyblok/withVisualEditor";
 
 export interface HeroSectionProps {
   heading: StoryblokRichtext;
@@ -13,7 +14,7 @@ export interface HeroSectionProps {
   joinWaitingListForm: JoinWaitingListFormProps;
 }
 
-const HeroSection = ({ heading, description, image, joinWaitingListForm }: HeroSectionProps) => {
+const HeroSection = withVisualEditor(({ heading, description, image, joinWaitingListForm }: HeroSectionProps) => {
   return (
     <Section>
       <div className='bg-tertiary relative mx-auto flex max-w-[1440px] flex-col justify-between gap-6 lg:flex-row lg:pt-[30px]'>
@@ -50,6 +51,6 @@ const HeroSection = ({ heading, description, image, joinWaitingListForm }: HeroS
       </div>
     </Section>
   );
-};
+});
 
 export default HeroSection;
