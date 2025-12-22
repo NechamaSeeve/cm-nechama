@@ -1,6 +1,8 @@
-const Section = ({ children, ...props }: HTMLSectionProps) => {
+import { cn } from "../../utils/cn";
+
+const Section = ({ children, className, ...props }: HTMLSectionProps) => {
   return (
-    <section className='px-5 md:px-10' {...props}>
+    <section className={cn("px-5 md:px-10", className)} {...props}>
       {children}
     </section>
   );
