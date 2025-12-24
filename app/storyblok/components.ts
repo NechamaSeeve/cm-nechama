@@ -13,7 +13,7 @@ import SbTermsAndPolicy from "@/components/SbTermsAndPolicy";
 const components = {
   page: Page,
   header: SbHeaderSection,
-  Hero: SbHeroSection,
+  hero: SbHeroSection,
   boostPerformance: SbBoostPerformanceSection,
   buildingBlock: SbBuildingBlocksSection,
   threeEasySteps: SbThreeEasyStepsSection,
