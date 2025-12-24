@@ -5,6 +5,7 @@ import { ImageProps } from "next/image";
 import Section from "../../components/Section";
 import { RichText } from "@/components/RichText";
 import type { StoryblokRichtext } from "../../../.storyblok/types/storyblok";
+import { withVisualEditor } from "@/storyblok/withVisualEditor";
 
 export interface ThreeEasyStepsItemProps {
   image: ImageProps;
@@ -18,9 +19,9 @@ export interface ThreeEasyStepsSectionProps {
   steps: ThreeEasyStepsItemProps[];
 }
 
-const ThreeEasyStepsSection = ({ title, steps }: ThreeEasyStepsSectionProps) => {
+const ThreeEasyStepsSection = withVisualEditor(({ title, steps, ...props }: ThreeEasyStepsSectionProps) => {
   return (
-    <Section>
+    <Section {...props}>
       <Card variant='heading'>
         <h1 className='text-heading mx-auto'>
           <RichText content={title} />
@@ -34,6 +35,6 @@ const ThreeEasyStepsSection = ({ title, steps }: ThreeEasyStepsSectionProps) => 
       </div>
     </Section>
   );
-};
+});
 
 export default ThreeEasyStepsSection;

@@ -22,9 +22,8 @@ export default async function DynamicPage({
 
     // @ts-expect-error TS2345
     const { story: _story } = await storyblokService.getStory(slug, { version: isPreview ? "draft" : "published" });
-    story = _story;
     // const { story: _story } = await storyblokService.getStory(slug, { version: "draft" });
-    // story = _story;
+    story = _story;
 
     console.log({ story });
   } catch (error) {

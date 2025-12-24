@@ -23,10 +23,18 @@ export interface HeaderSectionProps {
 type HeaderProps = {
   isAuthenticated?: boolean;
 };
-const HeaderSection = ({ isAuthenticated, navLinks, button }: HeaderProps & HeaderSectionProps) => {
+const HeaderSection = ({
+  isAuthenticated,
+  navLinks,
+  button,
+  ...props
+}: HeaderProps & HeaderSectionProps & HTMLHeadingProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <header className='bg-tertiary flex w-full flex-wrap items-center justify-between overflow-x-hidden px-4 py-4 text-white backdrop-blur-[32px] md:px-10 md:py-6'>
+    <header
+      {...props}
+      className='bg-tertiary flex w-full flex-wrap items-center justify-between overflow-x-hidden px-4 py-4 text-white backdrop-blur-[32px] md:px-10 md:py-6'
+    >
       <div className='mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between'>
         <Logo size='md' />
 

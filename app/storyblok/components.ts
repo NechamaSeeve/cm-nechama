@@ -23,6 +23,6 @@ const components = {
   joinWaitingListForm: mapJoinWaitingListForm,
 
   footer: SbFooter,
-  TermsAndPolicy: SbTermsAndPolicy
+  termsAndPolicy: SbTermsAndPolicy
 };
 export default components;

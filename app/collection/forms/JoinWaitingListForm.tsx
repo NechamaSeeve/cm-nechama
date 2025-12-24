@@ -27,11 +27,50 @@ export interface JoinWaitingListFormProps {
   };
 }
 
-const JoinWaitingListForm = (props: JoinWaitingListFormProps) => {
-  const { title, placeholder, button, checkboxes, successMessage } = props;
+const JoinWaitingListForm = ({
+  title,
+  placeholder,
+  button,
+  checkboxes,
+  successMessage,
+  ...props
+}: JoinWaitingListFormProps) => {
   const [value, setValue] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [checked, setChecked] = useState<boolean[]>(new Array(checkboxes?.items.length || 0).fill(false));
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!value) {
+      console.warn("Email is required");
+      return;
+    }
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/waitingList", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: value.trim()
+        })
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        console.error("Failed to submit the form:", data.message);
+        return;
+      }
+      setSubmitted(true);
+    } catch (error) {
+      console.error("Error submitting the form:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   if (submitted) {
     return (
@@ -41,7 +80,11 @@ const JoinWaitingListForm = (props: JoinWaitingListFormProps) => {
     );
   }
   return (
-    <form className={`bg-secondary flex w-full max-w-130 flex-col gap-4 rounded-2xl p-5 shadow-md backdrop-blur-sm`}>
+    <form
+      {...props}
+      onSubmit={handleSubmit}
+      className={`bg-secondary flex w-full max-w-130 flex-col gap-4 rounded-2xl p-5 shadow-md backdrop-blur-sm`}
+    >
       <h2 className='text-title w-full text-white'>
         <RichText content={title} />
       </h2>
@@ -49,12 +92,12 @@ const JoinWaitingListForm = (props: JoinWaitingListFormProps) => {
         <TextInput
           placeholder={placeholder?.email}
           value={value}
-          onChange={e => setValue(e.target.value)}
+          onChange={e => setValue((e.target as HTMLInputElement).value)}
           className='placeholder:text-linkM placeholder:font-Barlow max-w-[349px] min-w-0 flex-1 placeholder:text-base placeholder:font-medium'
         />
 
-        <Button variant='contained' color='primary' onClick={() => {}}>
-          {button?.text}
+        <Button variant='contained' color='primary' disabled={loading}>
+          {loading ? "Submitting..." : button.text}
         </Button>
       </div>
 
@@ -79,5 +122,4 @@ const JoinWaitingListForm = (props: JoinWaitingListFormProps) => {
     </form>
   );
 };
-
 export default JoinWaitingListForm;

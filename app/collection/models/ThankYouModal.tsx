@@ -6,10 +6,12 @@ export interface ThankYouModalProps {
   heading: StoryblokRichtext;
   image: ImageProps;
 }
-const ThankYouModal = ({ image, heading }: ThankYouModalProps) => {
-  console.log("ThankYouModal heading:", heading);
+const ThankYouModal = ({ image, heading, ...props }: ThankYouModalProps & HTMLDivProps) => {
   return (
-    <div className='bg-secondary flex h-53.25 w-full max-w-126 flex-col items-center justify-center gap-4 rounded-2xl p-5 shadow-md backdrop-blur-sm'>
+    <div
+      {...props}
+      className='bg-secondary flex h-53.25 w-full max-w-126 flex-col items-center justify-center gap-4 rounded-2xl p-5 shadow-md backdrop-blur-sm'
+    >
       <h2 className='text-heading'>
         <RichText content={heading} />
       </h2>
