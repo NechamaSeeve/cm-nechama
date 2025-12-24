@@ -15,14 +15,14 @@ export default async function DynamicPage({
   const resolvedParams = await params;
   const slug = resolvedParams.slug?.join("/") || "home";
   let story;
-
+  const isPreview = searchParams?.preview === "true" || "_storyblok" in (searchParams || {});
   try {
     const storyblokService = new StoryblokService();
-    const isPreview = searchParams?.preview === "true";
+
+    const version = isPreview || process.env.NODE_ENV === "development" ? "draft" : "published";
 
     // @ts-expect-error TS2345
-    const { story: _story } = await storyblokService.getStory(slug, { version: isPreview ? "draft" : "published" });
-    // const { story: _story } = await storyblokService.getStory(slug, { version: "draft" });
+    const { story: _story } = await storyblokService.getStory(slug, { version });
     story = _story;
 
     console.log({ story });
