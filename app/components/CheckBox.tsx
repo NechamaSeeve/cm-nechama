@@ -1,13 +1,14 @@
-import React from 'react';
-import Check from '../icons/Check';
-import { cva } from 'class-variance-authority';
-import { twMerge } from 'tailwind-merge';
+import React from "react";
+import Check from "../icons/Check";
+import { cva } from "class-variance-authority";
+import { twMerge } from "tailwind-merge";
 
 type CheckboxProps = {
   checked: boolean;
   onChange: (checked: boolean) => void;
   label?: React.ReactNode;
-  variant?: 'default' | 'error' | 'success';
+  variant?: "default" | "error" | "success" | null;
+  disabled?: boolean;
 };
 
 const checkboxClasses = cva(
@@ -19,33 +20,35 @@ const checkboxClasses = cva(
   {
     variants: {
       variant: {
-        default: 'border-linkM',
-        error: 'border-error',
-        success: 'border-linkM',
-      },
+        null: "",
+        default: "border-linkM",
+        error: "border-error",
+        success: "border-linkM"
+      }
     },
-    defaultVariants: { variant: 'default' },
+    defaultVariants: { variant: "default" }
   }
 );
 
-const Checkbox = ({ label, variant = 'default', checked, onChange }: CheckboxProps) => {
-  const isError = variant === 'error';
+const Checkbox = ({ label, variant, checked, onChange, disabled }: CheckboxProps) => {
+  const isError = variant === "error";
+
   return (
-    <label className="flex items-center gap-2.5">
+    <label className='flex items-center gap-2.5'>
       <input
-        type="checkbox"
+        type='checkbox'
         checked={checked}
-        disabled={isError}
-        onChange={(e) => onChange(e.target.checked)}
-        className="sr-only"
+        disabled={isError || disabled}
+        onChange={e => onChange(e.target.checked)}
+        className='sr-only'
       />
 
       <div
         className={twMerge(
-          'shrink-0',
+          "shrink-0",
           checkboxClasses({ variant }),
-          checked ? 'bg-primary border-primary' : '',
-          isError ? 'cursor-not-allowed hover:border-error' : 'cursor-pointer'
+          checked ? "bg-primary border-primary" : "",
+          isError ? "hover:border-error cursor-not-allowed" : "cursor-pointer"
         )}
       >
         {checked && <Check />}

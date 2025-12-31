@@ -7,7 +7,7 @@ type RequestBody = {
 
 export async function POST(request: Request) {
   try {
-    const { email } = (await request.json()) as RequestBody;
+    const { email, newsletter } = (await request.json()) as RequestBody & { newsletter?: boolean };
 
     if (!email) {
       return NextResponse.json({ message: "Email is required" }, { status: 400 });
@@ -26,8 +26,15 @@ export async function POST(request: Request) {
     await transporter.sendMail({
       from: process.env.SMTP_FROM_EMAIL,
       to: email,
-      subject: "Thank you for Signing Up!",
-      text: `New signup with email: ${email}`
+      subject: "Thank you for Joining!",
+      text: `Thank you for joining our waiting list with the email: ${email}`
+    });
+
+    await transporter.sendMail({
+      from: process.env.SMTP_FROM_EMAIL,
+      to: process.env.SMTP_TO_EMAIL,
+      subject: "A new signup to the waiting list",
+      text: `${newsletter ? "Signed up for the newsletter.\n" : ""} New signup with email: ${email}`
     });
 
     return NextResponse.json({ message: "Successfully signed up!" }, { status: 200 });

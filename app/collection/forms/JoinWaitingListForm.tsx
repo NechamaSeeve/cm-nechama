@@ -39,11 +39,36 @@ const JoinWaitingListForm = ({
   const [submitted, setSubmitted] = useState(false);
   const [checked, setChecked] = useState<boolean[]>(new Array(checkboxes?.items.length || 0).fill(false));
   const [loading, setLoading] = useState(false);
+  const [isValidEmail, setIsValidEmail] = useState<boolean | null>(null);
+
+  const validEmail = (email: string) => {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(String(email).toLowerCase());
+  };
+
+  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const email = e.target.value;
+    setValue(email);
+    if (!email) {
+      setIsValidEmail(null);
+      setChecked(new Array(checkboxes?.items.length || 0).fill(false));
+      return;
+    }
+    if (!isValidEmail) {
+      setChecked(new Array(checkboxes?.items.length || 0).fill(false));
+    }
+
+    setIsValidEmail(validEmail(email));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!value) {
+    if (!value || !validEmail(value)) {
       console.warn("Email is required");
+      return;
+    }
+    if (!checked[0]) {
+      console.warn("You must agree to the terms and conditions");
       return;
     }
     setLoading(true);
@@ -55,7 +80,8 @@ const JoinWaitingListForm = ({
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          email: value.trim()
+          email: value.trim(),
+          newsletter: checked[1]
         })
       });
 
@@ -92,7 +118,8 @@ const JoinWaitingListForm = ({
         <TextInput
           placeholder={placeholder?.email}
           value={value}
-          onChange={e => setValue((e.target as HTMLInputElement).value)}
+          onChange={handleEmailChange}
+          variant={isValidEmail === null ? "default" : isValidEmail ? "success" : "error"}
           className='placeholder:text-linkM placeholder:font-Barlow max-w-[349px] min-w-0 flex-1 placeholder:text-base placeholder:font-medium'
         />
 
@@ -111,6 +138,8 @@ const JoinWaitingListForm = ({
               </div>
             }
             checked={checked[index]}
+            variant={isValidEmail === null ? "default" : isValidEmail ? "success" : "error"}
+            disabled={!isValidEmail}
             onChange={() => {
               const updatedChecked = [...checked];
               updatedChecked[index] = !updatedChecked[index];
