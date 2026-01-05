@@ -38,7 +38,7 @@ const Checkbox = ({ label, variant, checked, onChange, disabled }: CheckboxProps
       <input
         type='checkbox'
         checked={checked}
-        disabled={isError || disabled}
+        // disabled={isError || disabled}
         onChange={e => onChange(e.target.checked)}
         className='sr-only'
       />
@@ -48,7 +48,7 @@ const Checkbox = ({ label, variant, checked, onChange, disabled }: CheckboxProps
           "shrink-0",
           checkboxClasses({ variant }),
           checked ? "bg-primary border-primary" : "",
-          isError ? "hover:border-error cursor-not-allowed" : "cursor-pointer"
+          isError ? "hover:border-error cursor-pointer" : ""
         )}
       >
         {checked && <Check />}
