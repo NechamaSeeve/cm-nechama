@@ -49,6 +49,11 @@ const JoinWaitingListForm = ({
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const email = e.target.value;
     setValue(email);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const email = value;
     if (!email) {
       setIsValidEmail(null);
       setChecked(new Array(checkboxes?.items.length || 0).fill(false));
@@ -59,14 +64,6 @@ const JoinWaitingListForm = ({
     }
 
     setIsValidEmail(validEmail(email));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!value || !validEmail(value)) {
-      console.warn("Email is required");
-      return;
-    }
     if (!checked[0]) {
       console.warn("You must agree to the terms and conditions");
       return;
@@ -114,7 +111,8 @@ const JoinWaitingListForm = ({
       <h2 className='text-title w-full text-white'>
         <RichText content={title} />
       </h2>
-      <div className='flex w-full max-w-full items-center justify-between gap-4'>
+
+      <div className='relative flex w-full items-start gap-4'>
         <TextInput
           placeholder={placeholder?.email}
           value={value}
@@ -126,8 +124,11 @@ const JoinWaitingListForm = ({
         <Button variant='contained' color='primary' disabled={loading}>
           {loading ? "Submitting..." : button.text}
         </Button>
-      </div>
 
+        {!isValidEmail && isValidEmail !== null && (
+          <span className='font-sm text-error absolute top-full'>Please enter a valid email address</span>
+        )}
+      </div>
       <div className='flex flex-col gap-2'>
         {checkboxes?.items.map((item, index) => (
           <Checkbox

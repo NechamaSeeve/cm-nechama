@@ -1,18 +1,16 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-
-type RequestBody = {
-  email: string;
-};
+import { waitingListSchema } from "@/schemas/waitingListSchema";
 
 export async function POST(request: Request) {
   try {
-    const { email, newsletter } = (await request.json()) as RequestBody & { newsletter?: boolean };
+    const body = await request.json();
+    const parsedResult = waitingListSchema.safeParse(body);
 
-    if (!email) {
-      return NextResponse.json({ message: "Email is required" }, { status: 400 });
+    if (!parsedResult.success) {
+      return NextResponse.json({ message: "Invalid data" }, { status: 400 });
     }
-
+    const { email, newsletter } = parsedResult.data;
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
       port: Number(process.env.SMTP_PORT),

@@ -3,7 +3,7 @@ import components from "../storyblok/components";
 import { notFound } from "next/navigation";
 import { StoryblokService } from "../../services/storyblok.service";
 
-export const revalidate = 300;
+export const revalidate = 86400; // Revalidate every 24 hours
 
 export default async function DynamicPage({
   params,
@@ -14,6 +14,9 @@ export default async function DynamicPage({
 }) {
   const resolvedParams = await params;
   const slug = resolvedParams.slug?.join("/") || "home";
+  if (slug.startsWith(".well-known")) {
+    return notFound();
+  }
   let story;
   const isPreview = searchParams?.preview === "true" || "_storyblok" in (searchParams || {});
   try {
