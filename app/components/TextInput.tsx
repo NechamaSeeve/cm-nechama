@@ -10,6 +10,8 @@ type TextInputProps = {
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   className?: string;
   variant?: "default" | "error" | "success";
+  error?: string;
+  disabled?: boolean;
 };
 
 const inputClasses = cva(
@@ -32,7 +34,16 @@ bg-white/70 hover:bg-white focus:outline-none
   }
 );
 
-const TextInput = ({ placeholder, value, onChange, className, variant, ...props }: TextInputProps & HTMLInputProps) => {
+const TextInput = ({
+  placeholder,
+  value,
+  onChange,
+  className,
+  variant,
+  disabled,
+  error,
+  ...props
+}: TextInputProps & HTMLInputProps) => {
   const [isFocused, setIsFocused] = useState(false);
   const isEmpty = value === undefined || value === "";
   return (
@@ -42,11 +53,19 @@ const TextInput = ({ placeholder, value, onChange, className, variant, ...props 
         type='text'
         placeholder={isFocused ? "" : placeholder}
         value={value}
+        disabled={disabled}
         onChange={onChange}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
-        className={twMerge(inputClasses({ variant }), className, "pr-10", !isEmpty ? "bg-white" : "")}
+        className={twMerge(
+          inputClasses({ variant }),
+          className,
+          "pr-10",
+          !isEmpty ? "bg-white" : "",
+          disabled ? "pointer-events-none cursor-not-allowed opacity-60" : ""
+        )}
       />
+      {error && <p className='text-error font-sm'>{error}</p>}
       {variant === "success" && <CheckIcon className='text-success absolute top-3.5 right-3 h-6 w-6 opacity-100' />}
 
       {variant === "error" && <XIcon className='absolute top-3.5 right-3 h-6 w-6 opacity-100' />}

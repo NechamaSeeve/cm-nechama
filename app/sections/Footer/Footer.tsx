@@ -23,13 +23,22 @@ export interface NavSectionProps {
   links: { name: string; href: string }[];
 }
 
-const FooterSection = ({ branding, navLinks, copyright, copyrightMobile }: FooterSectionProps) => {
+const FooterSection = ({
+  branding,
+  navLinks,
+  copyright,
+  copyrightMobile,
+  ...props
+}: FooterSectionProps & HTMLFooterProps) => {
   return (
-    <footer className='bg-footer -mt-px flex w-full flex-col overflow-x-hidden px-5 pt-6 pb-10 md:gap-10 md:pt-10 md:pr-32 md:pb-7 md:pl-10'>
+    <footer
+      {...props}
+      className='bg-footer -mt-px flex w-full flex-col overflow-x-hidden px-5 pt-6 pb-10 md:gap-10 md:pt-10 md:pr-32 md:pb-7 md:pl-10'
+    >
       <div className='mx-auto w-full max-w-[1440px]'>
         <div className='flex flex-col flex-wrap items-start justify-between gap-[60px] md:flex-row'>
           <div className='flex max-w-2xl flex-col items-start gap-4 md:flex-row md:items-center md:gap-10 md:text-left'>
-            <Logo size='sm' />
+            <Logo image={branding.logoImage} />
             <div className='border-secondary h-0 w-full shrink-0 border-t-2 md:h-6 md:w-px md:border-t-0 md:border-l-2' />
             <p className='font-sm-med'>
               <span className='block md:hidden'>{branding.description.mobile}</span>

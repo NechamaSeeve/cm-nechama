@@ -9,6 +9,7 @@ type CheckboxProps = {
   label?: React.ReactNode;
   variant?: "default" | "error" | "success" | null;
   disabled?: boolean;
+  error?: string;
 };
 
 const checkboxClasses = cva(
@@ -30,32 +31,36 @@ const checkboxClasses = cva(
   }
 );
 
-const Checkbox = ({ label, variant, checked, onChange, disabled }: CheckboxProps) => {
+const Checkbox = ({ label, variant, checked, onChange, disabled, error }: CheckboxProps) => {
   const isError = variant === "error";
 
   return (
-    <label className='flex items-center gap-2.5'>
-      <input
-        type='checkbox'
-        checked={checked}
-        // disabled={isError || disabled}
-        onChange={e => onChange(e.target.checked)}
-        className='sr-only'
-      />
+    <div className='flex flex-col'>
+      <label className='flex items-center gap-2.5'>
+        <input
+          type='checkbox'
+          checked={checked}
+          disabled={disabled}
+          onChange={e => onChange(e.target.checked)}
+          className='sr-only'
+        />
 
-      <div
-        className={twMerge(
-          "shrink-0",
-          checkboxClasses({ variant }),
-          checked ? "bg-primary border-primary" : "",
-          isError ? "hover:border-error cursor-pointer" : ""
-        )}
-      >
-        {checked && <Check />}
-      </div>
+        <div
+          className={twMerge(
+            "shrink-0",
+            checkboxClasses({ variant }),
+            checked ? "bg-primary border-primary" : "",
+            isError ? "hover:border-error cursor-pointer" : "",
+            disabled ? "pointer-events-none cursor-not-allowed opacity-60" : ""
+          )}
+        >
+          {checked && <Check />}
+        </div>
 
-      {label}
-    </label>
+        {label}
+      </label>
+      {error && <p className='text-error font-sm'>{error}</p>}
+    </div>
   );
 };
 

@@ -12,6 +12,7 @@
     "@hookform/resolvers": "^5.2.2",
     "@storyblok/react": "^5.4.20",
     "@storyblok/richtext": "^3.8.2",
+    "@tanstack/react-query": "^5.90.16",
     "class-variance-authority": "^0.7.1",
     "install": "^0.13.0",
     "lucide-react": "^0.548.0",

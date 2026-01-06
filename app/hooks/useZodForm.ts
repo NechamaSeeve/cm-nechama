@@ -1,0 +1,22 @@
+import { useForm, FieldValues, UseFormProps, DefaultValues } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
+/**
+ * @param formSchema  zod schema to validate the form values against
+ * @param defaultValues  default values for the form
+ * @param options  rest of the options to pass to the react-hook-form useForm hook
+ * @returns  react-hook-form useForm hook with zod resolver
+ */
+export const useZodForm = <TValues extends FieldValues>(
+  formSchema: z.Schema<TValues, FieldValues>,
+  defaultValues?: DefaultValues<TValues>,
+  options?: Omit<UseFormProps<TValues>, "resolver" | "defaultValues">
+) => {
+  //eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const resolver = zodResolver(formSchema) as import("react-hook-form").Resolver<TValues, any, TValues>;
+
+  return useForm<TValues>({ resolver, defaultValues, ...options });
+};
+
+export default useZodForm;

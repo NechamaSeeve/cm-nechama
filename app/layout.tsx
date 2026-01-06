@@ -6,6 +6,7 @@ import { twMerge } from "tailwind-merge";
 import SbHeaderSection from "./sections/Header/mapper";
 import SbFooterSection from "@/sections/Footer/mapper";
 import { StoryblokService } from "../services/storyblok.service";
+import Provider from "./provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -47,17 +48,19 @@ export default async function RootLayout({
       <body
         className={twMerge(geistSans.variable, geistMono.variable, barlow.variable, "overflow-x-hidden antialiased")}
       >
-        {
-          SbHeaderSection({
-            blok: header
-          }) as React.ReactNode
-        }
-        {children}
-        {
-          SbFooterSection({
-            blok: footer
-          }) as React.ReactNode
-        }
+        <Provider>
+          {
+            SbHeaderSection({
+              blok: header
+            }) as React.ReactNode
+          }
+          {children}
+          {
+            SbFooterSection({
+              blok: footer
+            }) as React.ReactNode
+          }
+        </Provider>
       </body>
     </html>
   );

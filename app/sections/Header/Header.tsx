@@ -26,6 +26,7 @@ type HeaderProps = {
 const HeaderSection = ({
   isAuthenticated,
   navLinks,
+  logoImage,
   button,
   ...props
 }: HeaderProps & HeaderSectionProps & HTMLHeadingProps) => {
@@ -36,7 +37,7 @@ const HeaderSection = ({
       className='bg-tertiary flex w-full flex-wrap items-center justify-between overflow-x-hidden px-4 py-4 text-white backdrop-blur-[32px] md:px-10 md:py-6'
     >
       <div className='mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between'>
-        <Logo size='md' />
+        <Logo image={logoImage} />
 
         {isAuthenticated ? (
           <nav className='hidden flex-wrap items-center gap-3 sm:flex md:flex-nowrap md:gap-8'>

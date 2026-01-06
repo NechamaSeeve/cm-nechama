@@ -1,20 +1,15 @@
-import Image from "next/image";
+import Image, { ImageProps } from "next/image";
 import Link from "./Link";
 
 type LogoProps = {
   size?: "sm" | "md";
+  image: ImageProps;
 };
 
-const Logo = ({ size = "md" }: LogoProps) => {
+const Logo = ({ image }: LogoProps) => {
   return (
     <Link href='/' className='flex items-center justify-between gap-2 md:gap-4'>
-      <Image
-        src='/cm-logo.png'
-        alt='Logo'
-        width={size === "sm" ? 192 : 220}
-        height={size === "sm" ? 24 : 28}
-        className='object-contain'
-      />
+      <Image src={image.src} alt={image.alt} width={image.width} height={image.height} className='object-contain' />
     </Link>
   );
 };

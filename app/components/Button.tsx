@@ -34,6 +34,10 @@ const BUTTON_VARIANTS = cva(baseClasses, {
       secondary: "",
       tertiary: "",
       linkM: ""
+    },
+    disabled: {
+      true: "opacity-60 pointer-events-none cursor-not-allowed",
+      false: ""
     }
   },
   compoundVariants: [
@@ -73,10 +77,17 @@ const Button = ({
   onClick,
   children,
   type,
+  disabled,
   ...props
 }: ButtonProps & React.ButtonHTMLAttributes<HTMLButtonElement>) => {
   return (
-    <button {...props} onClick={onClick} type={type} className={BUTTON_VARIANTS({ variant, color })}>
+    <button
+      {...props}
+      onClick={onClick}
+      type={type}
+      disabled={disabled}
+      className={BUTTON_VARIANTS({ variant, color, disabled })}
+    >
       {children}
     </button>
   );
