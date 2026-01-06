@@ -1,0 +1,14 @@
+{
+  "common": {
+    "signup": "Sign Up",
+    "emailPlaceholder": "Email",
+    "passwordPlaceholder": "Password",
+    "confirmPasswordPlaceholder": "Confirm Password",
+    "consentLabel": "I agree to the ",
+    "termsLinkText": "terms and conditions",
+    "submitButton": "Sign Up",
+    "submittingButton": "Submitting...",
+    "login": "Login",
+    "dontHaveAccount": "Don’t have an account?"
+  }
+}

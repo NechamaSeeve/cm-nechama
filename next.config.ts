@@ -1,31 +1,31 @@
-/** @type {import('next').NextConfig} */
+import createNextIntlPlugin from "next-intl/plugin";
+
+const nextIntlPlugin = createNextIntlPlugin();
+
 const nextConfig = {
   turbopack: {
     rules: {
-      '*.svg': {
+      "*.svg": {
         loaders: [
           {
-            loader: '@svgr/webpack',
-            options: {
-              // Ensure default export is used
-              exportType: 'default',
-            },
-          },
+            loader: "@svgr/webpack",
+            options: { exportType: "default" }
+          }
         ],
-        as: '*.js',
-      },
-    },
+        as: "*.js"
+      }
+    }
   },
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'a.storyblok.com',
-        port: '', // leave empty for default
-        pathname: '/**', // allow all paths
-      },
-    ],
-  },
+        protocol: "https" as const,
+        hostname: "a.storyblok.com",
+        port: undefined,
+        pathname: "/**"
+      }
+    ]
+  }
 };
 
-module.exports = nextConfig;
+export default nextIntlPlugin(nextConfig);
