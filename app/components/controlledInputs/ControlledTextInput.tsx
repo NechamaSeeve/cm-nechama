@@ -8,6 +8,7 @@ interface ControlledTextInputProps<T extends FieldValues> extends UseControllerP
   className?: string;
   variant?: "default" | "error" | "success";
   disabled?: boolean;
+  type?: string;
 }
 
 const ControlledTextInput = <T extends FieldValues>({
@@ -18,6 +19,7 @@ const ControlledTextInput = <T extends FieldValues>({
   disabled = false,
   rules,
   defaultValue,
+  type,
   ...props
 }: ControlledTextInputProps<T>) => {
   return (
@@ -35,6 +37,7 @@ const ControlledTextInput = <T extends FieldValues>({
           variant={fieldState.error ? "error" : formState.isSubmitted && field.value ? "success" : "default"}
           error={fieldState.error ? fieldState.error.message : undefined}
           disabled={disabled}
+          type={type}
         />
       )}
     />

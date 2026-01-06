@@ -12,6 +12,7 @@ type TextInputProps = {
   variant?: "default" | "error" | "success";
   error?: string;
   disabled?: boolean;
+  type?: string;
 };
 
 const inputClasses = cva(
@@ -36,6 +37,7 @@ bg-white/70 hover:bg-white focus:outline-none
 
 const TextInput = ({
   placeholder,
+  type,
   value,
   onChange,
   className,
@@ -50,7 +52,7 @@ const TextInput = ({
     <div className={twMerge("relative h-[51px] w-full max-w-[246px]", className)}>
       <input
         {...props}
-        type='text'
+        type={type || "text"}
         placeholder={isFocused ? "" : placeholder}
         value={value}
         disabled={disabled}
