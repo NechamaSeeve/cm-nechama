@@ -10,6 +10,7 @@ import ControlledTextInput from "@/components/controlledInputs/ControlledTextInp
 import { waitingListSchema, WaitingListFormData } from "@/schemas/waitingListSchema";
 import { useZodForm } from "@/hooks/useZodForm";
 import { useWaitingListMutation } from "@/hooks/mutations/useWaitingListMutation";
+import { is } from "zod/locales";
 
 export interface JoinWaitingListFormProps {
   successMessage: {
@@ -43,7 +44,8 @@ const JoinWaitingListForm = ({
   const {
     control,
     formState: { isSubmitting },
-    handleSubmit
+    handleSubmit,
+    reset
   } = useZodForm(waitingListSchema, {
     email: "",
     agreeToTerms: false,
@@ -51,7 +53,15 @@ const JoinWaitingListForm = ({
   });
 
   const onSubmit = async (data: WaitingListFormData) => {
-    waitingListMutation.mutate(data);
+    waitingListMutation.mutate(data, {
+      onSuccess: () => {
+        alert("You have joined the waiting list!");
+        reset();
+      },
+      onError: error => {
+        alert(error.message || "An error occurred. Please try again.");
+      }
+    });
   };
 
   if (waitingListMutation.isSuccess) {
@@ -76,12 +86,17 @@ const JoinWaitingListForm = ({
           name='email'
           control={control}
           placeholder={placeholder?.email}
-          disabled={isSubmitting}
+          disabled={waitingListMutation.isPending || isSubmitting}
           className='placeholder:text-linkM placeholder:font-Barlow max-w-[349px] min-w-0 flex-1 placeholder:text-base placeholder:font-medium'
         />
 
-        <Button variant='contained' color='primary' disabled={isSubmitting}>
-          {isSubmitting ? "Submitting..." : button.text}
+        <Button
+          variant='contained'
+          color='primary'
+          disabled={waitingListMutation.isPending || isSubmitting}
+          type='submit'
+        >
+          {waitingListMutation.isPending || isSubmitting ? "Submitting..." : button.text}
         </Button>
       </div>
       <div className='flex flex-col gap-2'>
@@ -98,7 +113,7 @@ const JoinWaitingListForm = ({
                   <RichText content={item.label} />
                 </div>
               }
-              disabled={isSubmitting}
+              disabled={waitingListMutation.isPending || isSubmitting}
             />
           );
         })}

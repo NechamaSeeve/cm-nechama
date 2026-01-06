@@ -49,17 +49,19 @@ export default async function RootLayout({
         className={twMerge(geistSans.variable, geistMono.variable, barlow.variable, "overflow-x-hidden antialiased")}
       >
         <Provider>
-          {
-            SbHeaderSection({
-              blok: header
-            }) as React.ReactNode
-          }
-          {children}
-          {
-            SbFooterSection({
-              blok: footer
-            }) as React.ReactNode
-          }
+          <div className='flex min-h-screen flex-col'>
+            {
+              SbHeaderSection({
+                blok: header
+              }) as React.ReactNode
+            }
+            {children}
+            {
+              SbFooterSection({
+                blok: footer
+              }) as React.ReactNode
+            }
+          </div>
         </Provider>
       </body>
     </html>
