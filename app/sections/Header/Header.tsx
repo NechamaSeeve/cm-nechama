@@ -4,6 +4,8 @@ import Link from "../../components/Link";
 import Logo from "../../components/Logo";
 import { Menu, X } from "lucide-react";
 import { ImageProps } from "next/image";
+import LanguageSelector from "@/components/LanguageSelector";
+
 export interface NavLinks {
   name: string;
   href: string;
@@ -34,7 +36,7 @@ const HeaderSection = ({
   return (
     <header
       {...props}
-      className='bg-tertiary flex w-full flex-wrap items-center justify-between overflow-x-hidden px-4 py-4 text-white backdrop-blur-[32px] md:px-10 md:py-6'
+      className='bg-tertiary relative z-50 flex w-full flex-wrap items-center justify-between overflow-visible px-4 py-4 text-white backdrop-blur-[32px] md:px-10 md:py-6'
     >
       <div className='mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between'>
         <Logo image={logoImage} />
@@ -46,12 +48,14 @@ const HeaderSection = ({
                 {item.name}
               </Link>
             ))}
+            <LanguageSelector />
           </nav>
         ) : (
           <nav className='hidden flex-wrap items-center gap-3 sm:flex md:flex-nowrap md:gap-8'>
             <Link href='/login' variant='contained' color='secondary'>
               {button.name}
             </Link>
+            <LanguageSelector />
           </nav>
         )}
         {!!isAuthenticated && (
@@ -70,6 +74,7 @@ const HeaderSection = ({
                 {item.name}
               </Link>
             ))}
+            <LanguageSelector />
           </div>
         )}
         {!isAuthenticated && (
@@ -82,8 +87,10 @@ const HeaderSection = ({
             >
               {button.name}
             </Link>
+            <LanguageSelector />
           </div>
         )}
+
         <div className='bg-secondary absolute bottom-0 left-0 h-0.5 w-full opacity-100'></div>
       </div>
     </header>

@@ -6,7 +6,7 @@ import useZodForm from "@/hooks/useZodForm";
 import Button from "@/components/Button";
 import ControlledCheckbox from "@/components/controlledInputs/ControlledCheckbox";
 import Link from "@/components/Link";
-import signUpSchema, { SignUpFormData } from "@/schemas/signupSchema";
+import signUpSchema from "@/schemas/signupSchema";
 import { useTranslations } from "next-intl";
 
 const Signup = () => {
@@ -17,20 +17,17 @@ const Signup = () => {
     formState: { isSubmitting }
   } = useZodForm(signUpSchema);
 
-  const onSubmit = async (data: SignUpFormData) => {
+  const onSubmit = async () => {
     alert("You signed up!");
     reset();
   };
   const t = useTranslations();
 
   return (
-    <main className='bg-tertiary flex flex-1 items-center justify-center py-4 md:py-0 xl:py-1'>
+    <main className='flex flex-1 items-center justify-center py-4 md:py-0 xl:py-1'>
       <form onSubmit={handleSubmit(onSubmit)} className='w-full'>
         <div className='flex items-center justify-center px-4 md:px-0'>
-          <Card
-            variant='card'
-            className='bg-secondary flex w-full max-w-md flex-col items-center justify-center gap-4 rounded-2xl p-6 shadow-md backdrop-blur-sm'
-          >
+          <Card variant='card'>
             <h2 className='text-title w-full text-white'>{t("common.signup")}</h2>
 
             <div className='relative flex w-full items-center gap-4'>

@@ -1,3 +1,4 @@
+"use client";
 import JoinWaitingListForm from "@/collection/forms/JoinWaitingListForm";
 import Image, { ImageProps } from "next/image";
 import Section from "../../components/Section";

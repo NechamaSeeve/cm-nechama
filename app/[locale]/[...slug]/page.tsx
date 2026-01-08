@@ -1,7 +1,7 @@
 import { StoryblokStory } from "@storyblok/react/rsc";
-import components from "../storyblok/components";
+import components from "../../storyblok/components";
 import { notFound } from "next/navigation";
-import { StoryblokService } from "../../services/storyblok.service";
+import { StoryblokService } from "../../../services/storyblok.service";
 
 export const revalidate = 86400; // Revalidate every 24 hours
 

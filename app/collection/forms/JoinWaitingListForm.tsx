@@ -10,7 +10,6 @@ import ControlledTextInput from "@/components/controlledInputs/ControlledTextInp
 import { waitingListSchema, WaitingListFormData } from "@/schemas/waitingListSchema";
 import { useZodForm } from "@/hooks/useZodForm";
 import { useWaitingListMutation } from "@/hooks/mutations/useWaitingListMutation";
-import { is } from "zod/locales";
 
 export interface JoinWaitingListFormProps {
   successMessage: {
