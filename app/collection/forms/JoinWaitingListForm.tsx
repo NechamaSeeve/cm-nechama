@@ -54,7 +54,6 @@ const JoinWaitingListForm = ({
   const onSubmit = async (data: WaitingListFormData) => {
     waitingListMutation.mutate(data, {
       onSuccess: () => {
-        alert("You have joined the waiting list!");
         reset();
       },
       onError: error => {

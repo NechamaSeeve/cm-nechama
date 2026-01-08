@@ -5,6 +5,7 @@ import Logo from "../../components/Logo";
 import { Menu, X } from "lucide-react";
 import { ImageProps } from "next/image";
 import LanguageSelector from "@/components/LanguageSelector";
+import { usePathname } from "next/navigation";
 
 export interface NavLinks {
   name: string;
@@ -33,6 +34,8 @@ const HeaderSection = ({
   ...props
 }: HeaderProps & HeaderSectionProps & HTMLHeadingProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const showLanguageSelector = pathname.startsWith("/login") || pathname.startsWith("/signup");
   return (
     <header
       {...props}
@@ -48,14 +51,14 @@ const HeaderSection = ({
                 {item.name}
               </Link>
             ))}
-            <LanguageSelector />
+            {showLanguageSelector && <LanguageSelector />}
           </nav>
         ) : (
           <nav className='hidden flex-wrap items-center gap-3 sm:flex md:flex-nowrap md:gap-8'>
             <Link href='/login' variant='contained' color='secondary'>
               {button.name}
             </Link>
-            <LanguageSelector />
+            {showLanguageSelector && <LanguageSelector />}
           </nav>
         )}
         {!!isAuthenticated && (
@@ -74,7 +77,7 @@ const HeaderSection = ({
                 {item.name}
               </Link>
             ))}
-            <LanguageSelector />
+            {showLanguageSelector && <LanguageSelector />}
           </div>
         )}
         {!isAuthenticated && (
@@ -87,7 +90,7 @@ const HeaderSection = ({
             >
               {button.name}
             </Link>
-            <LanguageSelector />
+            {showLanguageSelector && <LanguageSelector />}
           </div>
         )}
 

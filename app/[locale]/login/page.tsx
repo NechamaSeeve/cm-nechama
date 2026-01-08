@@ -25,7 +25,7 @@ const Login = () => {
     <main className='flex flex-1 items-center justify-center py-4'>
       <form onSubmit={handleSubmit(onSubmit)} className='w-full'>
         <div className='flex items-center justify-center px-4 md:px-0'>
-          <Card variant='card'>
+          <Card variant='form'>
             <h2 className='text-title w-full text-white'>{t("common.login")}</h2>
 
             <div className='relative flex w-full items-center gap-4'>
