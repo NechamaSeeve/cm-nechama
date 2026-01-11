@@ -35,7 +35,7 @@ const HeaderSection = ({
 }: HeaderProps & HeaderSectionProps & HTMLHeadingProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-  const showLanguageSelector = pathname.startsWith("/login") || pathname.startsWith("/signup");
+  const showLanguageSelector = pathname.endsWith("/login") || pathname.endsWith("/signup");
   return (
     <header
       {...props}

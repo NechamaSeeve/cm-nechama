@@ -1,2 +1,2 @@
-const supportedLocale: string[] = ["en", "he", "es"];
+const supportedLocale: string[] = ["en", "es"];
 export default supportedLocale;
