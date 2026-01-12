@@ -1,0 +1,50 @@
+[
+  {
+    "email": "alice@example.com",
+    "password": "$2b$10$eyahpYh3eHyUrt/OXKm7/O0VIRYU7vhzNMMVS2dphHn53TAnsmW9u"
+  },
+  {
+    "email": "john@doe.com",
+    "password": "$2b$10$Z2rbEA/JeowQJvFrt756I.6w.FS/9opeTdgK93TFi4GDpJarDYZDi"
+  },
+  {
+    "email": "Jane@doe.com",
+    "password": "$2b$10$VWsayKwbGpRpO98.JiPTnehUtOVrEpmjOO4MxWKUTgDtLnJN1t4qS",
+    "consent": true
+  },
+  {
+    "email": "Bob@bobberson.com",
+    "password": "$2b$10$hmwNk4N6g4ycaPQ5S6UEquXyk8FTSLBQotL1slsDiQY7tlzIetK/C",
+    "consent": true
+  },
+  {
+    "email": "nechamaseeve@gmail.com",
+    "password": "$2b$10$RK/B9n5Ml/v0Lx72MNtfTuhImxME.ZpCEOPS0SAkqQluty48bof3i",
+    "consent": true
+  },
+  {
+    "email": "bobber@bob.com",
+    "password": "$2b$10$PI3ueA9iy2L7w5wL24nG7ux1ro.13DK/VGPNRYQdB1Qe1AohbDHtm",
+    "consent": true
+  },
+  {
+    "email": "Some@guy.com",
+    "password": "$2b$10$7hz8e47yd5eNe8rGj9lcUOvmC0mWzW9xByhiPEsDk8QpmwSJOQiY2",
+    "consent": true
+  },
+  {
+    "email": "NechamaSeeve@gmail.com",
+    "password": "$2b$10$FvDt1hrsXZMW8VYwlZHUXewoP7/nEkxpiDPpBT1lvA7VvKYphTEmC",
+    "consent": true
+  },
+  {
+    "email": "Bobber@bob.com",
+    "password": "$2b$10$j/2RQ/rIEQ9fnI.JnO7c0uK2iGoY2FZWqO8sHsIFfOw9895u4Iuoq",
+    "consent": true
+  },
+  {
+    "email": "sam@sammy.com",
+    "password": "$2b$10$oyZ75At6tDGDddKBYXWiM.XnL5DFZxTa3bqW7rT.GH46Cwz9.4JlS",
+    "consent": true
+  }
+]

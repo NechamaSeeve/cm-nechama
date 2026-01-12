@@ -6,20 +6,52 @@ import Link from "@/components/Link";
 import useZodForm from "@/hooks/useZodForm";
 import loginSchema from "@/schemas/loginSchema";
 import { useTranslations } from "next-intl";
+import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 
 const Login = () => {
   const {
     control,
     handleSubmit,
-    reset,
+
+    setError,
     formState: { isSubmitting }
   } = useZodForm(loginSchema);
-
-  const onSubmit = async () => {
-    alert("You logged in!");
-    reset();
+  const router = useRouter();
+  const onSubmit = async (values: { email: string; password: string }) => {
+    try {
+      const res = await signIn("credentials", {
+        email: values.email,
+        password: values.password,
+        redirect: false
+      });
+      if (!res?.error) {
+        router.push("/");
+      } else {
+        setError("password", {
+          type: "manual",
+          message: t("common.invalidCredentials")
+        });
+        setError("email", {
+          type: "manual",
+          message: t("common.invalidCredentials")
+        });
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+    }
   };
   const t = useTranslations();
+  const { data: session } = useSession();
+
+  if (!!session) {
+    return (
+      <main className='flex flex-1 items-center justify-center py-4'>
+        <h1 className='text-heading'>{t("common.signedIn")}</h1>
+      </main>
+    );
+  }
 
   return (
     <main className='flex flex-1 items-center justify-center py-4'>

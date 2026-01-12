@@ -4,6 +4,7 @@ import "@/globals.css";
 import { Barlow } from "next/font/google";
 import { twMerge } from "tailwind-merge";
 import Provider from "./provider";
+import { SessionProvider } from "next-auth/react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,9 +33,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body
         className={twMerge(geistSans.variable, geistMono.variable, barlow.variable, "overflow-x-hidden antialiased")}
       >
-        <Provider>
-          <div className='bg-tertiary flex min-h-screen flex-col'>{children}</div>
-        </Provider>
+        <SessionProvider>
+          <Provider>
+            <div className='bg-tertiary flex min-h-screen flex-col'>{children}</div>
+          </Provider>
+        </SessionProvider>
       </body>
     </html>
   );

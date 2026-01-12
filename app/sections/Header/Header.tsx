@@ -6,6 +6,8 @@ import { Menu, X } from "lucide-react";
 import { ImageProps } from "next/image";
 import LanguageSelector from "@/components/LanguageSelector";
 import { usePathname } from "next/navigation";
+import { signOut, useSession } from "next-auth/react";
+import Button from "@/components/Button";
 
 export interface NavLinks {
   name: string;
@@ -26,6 +28,7 @@ export interface HeaderSectionProps {
 type HeaderProps = {
   isAuthenticated?: boolean;
 };
+
 const HeaderSection = ({
   isAuthenticated,
   navLinks,
@@ -33,9 +36,11 @@ const HeaderSection = ({
   button,
   ...props
 }: HeaderProps & HeaderSectionProps & HTMLHeadingProps) => {
+  const { data: session } = useSession();
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const showLanguageSelector = pathname.endsWith("/login") || pathname.endsWith("/signup");
+  isAuthenticated = !!session;
   return (
     <header
       {...props}
@@ -51,6 +56,7 @@ const HeaderSection = ({
                 {item.name}
               </Link>
             ))}
+            <Button onClick={() => signOut({ callbackUrl: "/" })}>Logout</Button>
             {showLanguageSelector && <LanguageSelector />}
           </nav>
         ) : (
@@ -77,6 +83,7 @@ const HeaderSection = ({
                 {item.name}
               </Link>
             ))}
+            <Button onClick={() => signOut({ callbackUrl: "/" })}>Logout</Button>
             {showLanguageSelector && <LanguageSelector />}
           </div>
         )}

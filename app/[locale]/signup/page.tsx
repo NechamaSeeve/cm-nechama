@@ -8,21 +8,52 @@ import ControlledCheckbox from "@/components/controlledInputs/ControlledCheckbox
 import Link from "@/components/Link";
 import signUpSchema from "@/schemas/signupSchema";
 import { useTranslations } from "next-intl";
-
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 const Signup = () => {
   const {
     control,
     handleSubmit,
-    reset,
+    setError,
     formState: { isSubmitting }
   } = useZodForm(signUpSchema);
+  const router = useRouter();
+  const { data: session } = useSession();
+  const onSubmit = async (values: { email: string; password: string; repeatPassword: string; consent: boolean }) => {
+    try {
+      const res = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: values.email,
+          password: values.password,
+          consent: values.consent
+        })
+      });
+      if (res.ok) {
+        router.push("/login");
+      } else {
+        const errorData = await res.json();
 
-  const onSubmit = async () => {
-    alert("You signed up!");
-    reset();
+        setError("email", {
+          type: "manual",
+          message: errorData.message
+        });
+      }
+    } catch (error) {
+      alert("An error occurred during signup.");
+    }
   };
   const t = useTranslations();
-
+  if (!!session) {
+    return (
+      <main className='flex flex-1 items-center justify-center py-4'>
+        <h1 className='text-heading'>{t("common.signedIn")}</h1>
+      </main>
+    );
+  }
   return (
     <main className='flex flex-1 items-center justify-center py-4 md:py-0 xl:py-1'>
       <form onSubmit={handleSubmit(onSubmit)} className='w-full'>
