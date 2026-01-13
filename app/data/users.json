@@ -46,5 +46,25 @@
     "email": "sam@sammy.com",
     "password": "$2b$10$oyZ75At6tDGDddKBYXWiM.XnL5DFZxTa3bqW7rT.GH46Cwz9.4JlS",
     "consent": true
+  },
+  {
+    "email": "sam@doe.com",
+    "password": "$2b$10$f0CvLjNlTP101FrLzZL2HeZK7D61YKsWmH2cn9CFiWNfVoJpDPCdK",
+    "consent": true
+  },
+  {
+    "email": "saraseeve@gmail.com",
+    "password": "$2b$10$TBbTmDhpt3GUHSJByoDJOOQ7xA8J6WeBdr4dMC77oP.o1aDyeiKGu",
+    "consent": true
+  },
+  {
+    "email": "k@k.com",
+    "password": "$2b$10$LPIXAxaSBTANgheABC8Q5uiXTFyV8FUOMY0LyX6CXphyY10faUjmq",
+    "consent": true
+  },
+  {
+    "email": "hello@world.com",
+    "password": "$2b$10$oPszgsI60DSEt6GzMy7Yzu59NcObq6z.P/nMRbxSbiu2vWnn2YqtK",
+    "consent": true
   }
 ]

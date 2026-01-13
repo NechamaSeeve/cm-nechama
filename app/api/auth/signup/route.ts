@@ -16,15 +16,17 @@ export async function POST(req: Request) {
       return new Response(JSON.stringify({ message: "User already exists" }), { status: 400 });
     }
     const hashedPassword = await bcrypt.hash(password, 10);
+
     users.push({ email, password: hashedPassword, consent });
+
     fs.writeFileSync(usersFile, JSON.stringify(users, null, 2));
+
     return new Response(JSON.stringify({ message: "User created successfully" }), { status: 201 });
   } catch (error) {
     if (error instanceof z.ZodError) {
       return new Response(JSON.stringify({ message: "Invalid data", errors: error.issues }), { status: 400 });
     }
 
-    console.error("Error during signup:", error);
     return new Response(JSON.stringify({ message: "Internal server error" }), { status: 500 });
   }
 }

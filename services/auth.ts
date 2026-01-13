@@ -1,13 +1,12 @@
 import NextAuth from "next-auth";
-import path from "path";
-import fs from "fs";
 import Credentials from "next-auth/providers/credentials";
-import bcrypt from "bcryptjs";
+import { authenticateUser } from "./authenticateAction";
+import GithubProvider from "next-auth/providers/github";
 
-const users = path.join(process.cwd(), "app", "data", "users.json");
-
-function getUsers() {
-  return JSON.parse(fs.readFileSync(users, "utf-8"));
+interface User {
+  name: string;
+  email: string;
+  password: string;
 }
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
@@ -20,14 +19,18 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         password: {}
       },
       authorize: async credentials => {
-        const users = getUsers();
-        //eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const user = users.find((u: any) => u.email === credentials?.email);
-        if (!user) return null;
-        const isValidPassword = bcrypt.compareSync(credentials!.password as string, user.password);
-        if (!isValidPassword) return null;
-        return user;
+        const result = await authenticateUser(credentials as User);
+
+        if (result.error) {
+          console.log("Sign in error:", result.error);
+          throw new Error("Invalid email or password");
+        }
+        return result.user;
       }
+    }),
+    GithubProvider({
+      clientId: process.env.GITHUB_CLIENT_ID || "",
+      clientSecret: process.env.GITHUB_CLIENT_SECRET || ""
     })
   ],
   session: { strategy: "jwt" }

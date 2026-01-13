@@ -8,6 +8,8 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { BaseSyntheticEvent } from "react";
 import { FieldValues, UseFormSetError } from "react-hook-form";
+import { signIn } from "next-auth/react";
+import { FaGithub } from "react-icons/fa";
 
 // Use this type for onSubmit prop to include setError
 type ExtendedSubmitHandler<T extends FieldValues> = (
@@ -57,6 +59,18 @@ export const SignInForm = ({ onSubmit }: SignInFormProps) => {
               disabled={isSubmitting}
               className='placeholder:text-linkM placeholder:font-Barlow max-w-full min-w-0 flex-1 placeholder:text-base placeholder:font-medium'
             />
+          </div>
+          <div className='relative flex w-full items-center gap-4'>
+            <Button
+              variant='outlined'
+              color='secondary'
+              type='button'
+              disabled={isSubmitting}
+              onClick={() => signIn("github", { callbackUrl: "/" })}
+            >
+              <FaGithub className='text-lg' />
+              {t("common.loginWithGithub")}
+            </Button>
           </div>
 
           <Button variant='contained' color='primary' disabled={isSubmitting} type='submit'>
